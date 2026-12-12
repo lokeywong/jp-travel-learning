@@ -1,0 +1,611 @@
+{
+  "scenarioId": "restaurant",
+  "title": "餐廳點餐",
+  "subtitle": "入座、點餐到埋單",
+  "icon": "🍜",
+  "dialogues": [
+    {
+      "id": "rest_01",
+      "situation": "入店或排隊時店員問幾多位",
+      "staffVariants": [
+        {
+          "style": "常見敬語",
+          "rubyHtml": "<ruby>何名様<rt>なんめいさま</rt></ruby>ですか。",
+          "plainJa": "何名様ですか。",
+          "romaji": "Nan-mei-sama desu ka?",
+          "cantonese": "請問幾多位？",
+          "listeningTip": "捉住「なんめい（幾多位）」就知係問人數。"
+        },
+        {
+          "style": "口語／親切講法",
+          "rubyHtml": "お<ruby>何人<rt>なんにん</rt></ruby>ですか。",
+          "plainJa": "お何人ですか。",
+          "romaji": "O-nan-nin desu ka?",
+          "cantonese": "請問有幾個人？",
+          "listeningTip": "聽到「なんにん」同樣係問人數，意思一樣。"
+        },
+        {
+          "style": "簡短確認",
+          "rubyHtml": "お<ruby>一人様<rt>ひとりさま</rt></ruby>ですか。",
+          "plainJa": "お一人様ですか。",
+          "romaji": "O-hitori-sama desu ka?",
+          "cantonese": "請問係咪一位？",
+          "listeningTip": "如果你自己一個入去，店員通常會直接估「ひとりさま（一位）」。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "一人",
+          "rubyHtml": "<ruby>一人<rt>ひとり</rt></ruby>です。",
+          "plainJa": "一人です。",
+          "romaji": "Hitori desu.",
+          "cantonese": "一位。",
+          "politeNote": "簡單禮貌，加句「すみません、」開頭會更柔和。"
+        },
+        {
+          "variationTag": "二人",
+          "rubyHtml": "<ruby>二人<rt>ふたり</rt></ruby>です。",
+          "plainJa": "二人です。",
+          "romaji": "Futari desu.",
+          "cantonese": "兩位。",
+          "politeNote": "最常用基本句，配合手指比劃更穩陣。"
+        },
+        {
+          "variationTag": "三人",
+          "rubyHtml": "<ruby>三人<rt>さんにん</rt></ruby>です。",
+          "plainJa": "三人です。",
+          "romaji": "San-nin desu.",
+          "cantonese": "三位。",
+          "politeNote": "三人以上直接用「數字＋にん（人）」，例如四人係「よにん」。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "何名様／何人",
+          "kana": "なんめいさま／なんにん",
+          "romaji": "nan-mei-sama / nan-nin",
+          "meaning": "幾多位／幾個人"
+        },
+        {
+          "word": "一人／二人",
+          "kana": "ひとり／ふたり",
+          "romaji": "hitori / futari",
+          "meaning": "一個人／兩個人"
+        }
+      ]
+    },
+    {
+      "id": "rest_02",
+      "situation": "店員問有無預約及等位",
+      "staffVariants": [
+        {
+          "style": "常見敬語",
+          "rubyHtml": "ご<ruby>予約<rt>よやく</rt></ruby>はありますか。",
+          "plainJa": "ご予約はありますか。",
+          "romaji": "Go-yoyaku wa arimasu ka?",
+          "cantonese": "請問有無預約？",
+          "listeningTip": "重點字係「よやく（預約）」，聽到就知問緊有無訂位。"
+        },
+        {
+          "style": "滿座要等位",
+          "rubyHtml": "<ruby>少<rt>すこ</rt></ruby>しお<ruby>待<rt>ま</rt></ruby>ちいただけますか。",
+          "plainJa": "少しお待ちいただけますか。",
+          "romaji": "Sukoshi o-machi itadakemasu ka?",
+          "cantonese": "可唔可以稍等一陣？",
+          "listeningTip": "捉住「すこし（少少）」同「おまち（等）」，代表要等位。"
+        },
+        {
+          "style": "帶位去吧枱",
+          "rubyHtml": "カウンター<ruby>席<rt>せき</rt></ruby>でもよろしいですか。",
+          "plainJa": "カウンター席でもよろしいですか。",
+          "romaji": "Kauntā-seki demo yoroshii desu ka?",
+          "cantonese": "坐吧枱位可唔可以？",
+          "listeningTip": "「カウンター（Counter）」即係吧枱，「よろしいですか」即係OK嗎。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "無預約（兩人）",
+          "rubyHtml": "いいえ、<ruby>二人<rt>ふたり</rt></ruby>です。",
+          "plainJa": "いいえ、二人です。",
+          "romaji": "Iie, futari desu.",
+          "cantonese": "無呀，兩位。",
+          "politeNote": "直接答「いいえ」再講人數，店員就會安排等位或入座。"
+        },
+        {
+          "variationTag": "有預約（報姓氏）",
+          "rubyHtml": "はい、<ruby>予約<rt>よやく</rt></ruby>した<ruby>陳<rt>ちん</rt></ruby>です。",
+          "plainJa": "はい、予約した陳です。",
+          "romaji": "Hai, yoyaku shita Chin desu.",
+          "cantonese": "有呀，我係預約咗嘅陳生／陳小姐。",
+          "politeNote": "將「陳（ちん）」換成你訂位時登記嘅英文拼音或姓氏。"
+        },
+        {
+          "variationTag": "可以等／無問題",
+          "rubyHtml": "はい、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+          "plainJa": "はい、大丈夫です。",
+          "romaji": "Hai, daijōbu desu.",
+          "cantonese": "好呀，無問題（可以等／坐吧枱都OK）。",
+          "politeNote": "「大丈夫です」萬用禮貌同意句，等位或接受吧枱都用得。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "予約",
+          "kana": "よやく",
+          "romaji": "yoyaku",
+          "meaning": "預約、訂位"
+        },
+        {
+          "word": "大丈夫",
+          "kana": "だいじょうぶ",
+          "romaji": "daijōbu",
+          "meaning": "無問題、可以"
+        }
+      ]
+    },
+    {
+      "id": "rest_03",
+      "situation": "睇唔明餐牌／想搵相片餐牌／平板點餐求助",
+      "staffVariants": [
+        {
+          "style": "指示用平板／QR碼",
+          "rubyHtml": "タッチパネルでご<ruby>注文<rt>ちゅうもん</rt></ruby>ください。",
+          "plainJa": "タッチパネルでご注文ください。",
+          "romaji": "Tatchi paneru de go-chūmon kudasai.",
+          "cantonese": "請用平板電腦落單。",
+          "listeningTip": "「タッチパネル（Touch panel）」係平板，「ちゅうもん（注文）」係點餐。"
+        },
+        {
+          "style": "指示掃碼點餐",
+          "rubyHtml": "QRコードからご<ruby>注文<rt>ちゅうもん</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "QRコードからご注文お願いします。",
+          "romaji": "Kyūāru kōdo kara go-chūmon onegaishimasu.",
+          "cantonese": "麻煩掃 QR code 落單。",
+          "listeningTip": "聽到「QRコード」就知要用手機掃碼。"
+        },
+        {
+          "style": "遞上餐牌",
+          "rubyHtml": "こちらがメニューです。",
+          "plainJa": "こちらがメニューです。",
+          "romaji": "Kochira ga menyū desu.",
+          "cantonese": "呢份係餐牌。",
+          "listeningTip": "「メニュー（Menu）」就係餐牌，好易聽得出。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "問有無相片餐牌",
+          "rubyHtml": "すみません、<ruby>写真<rt>しゃしん</rt></ruby>のメニューはありますか。",
+          "plainJa": "すみません、写真のメニューはありますか。",
+          "romaji": "Sumimasen, shashin no menyū wa arimasu ka?",
+          "cantonese": "唔該，請問有無有相片嘅餐牌？",
+          "politeNote": "全日文文字餐牌睇唔明時，問有無「写真のメニュー」最實際。"
+        },
+        {
+          "variationTag": "問有無中文／英文餐牌",
+          "rubyHtml": "<ruby>中国語<rt>ちゅうごくご</rt></ruby>のメニューはありますか。",
+          "plainJa": "中国語のメニューはありますか。",
+          "romaji": "Chūgokugo no menyū wa arimasu ka?",
+          "cantonese": "請問有無中文餐牌？",
+          "politeNote": "想問英文餐牌可將「中国語」換成「英語（えいご）」。"
+        },
+        {
+          "variationTag": "平板／掃碼搞唔掂叫店員幫手",
+          "rubyHtml": "すみません、これがわかりません。<ruby>注文<rt>ちゅうもん</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いできますか。",
+          "plainJa": "すみません、これがわかりません。注文お願いできますか。",
+          "romaji": "Sumimasen, kore ga wakarimasen. Chūmon onegai dekimasu ka?",
+          "cantonese": "唔該，我唔識用呢個。可唔可以幫我落單？",
+          "politeNote": "指住部平板或 QR code 紙講呢句，店員通常會直接幫你落單。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "写真",
+          "kana": "しゃしん",
+          "romaji": "shashin",
+          "meaning": "相片"
+        },
+        {
+          "word": "注文",
+          "kana": "ちゅうもん",
+          "romaji": "chūmon",
+          "meaning": "點餐、落單"
+        },
+        {
+          "word": "わかりません",
+          "kana": "わかりません",
+          "romaji": "wakarimasen",
+          "meaning": "唔明白、唔識"
+        }
+      ]
+    },
+    {
+      "id": "rest_04",
+      "situation": "正式點餐與基本口味要求（走蔥／少冰）",
+      "staffVariants": [
+        {
+          "style": "常見敬語",
+          "rubyHtml": "ご<ruby>注文<rt>ちゅうもん</rt></ruby>はお<ruby>決<rt>き</rt></ruby>まりですか。",
+          "plainJa": "ご注文はお決まりですか。",
+          "romaji": "Go-chūmon wa o-kimari desu ka?",
+          "cantonese": "請問決定好點咩未？",
+          "listeningTip": "聽到「ちゅうもん（點餐）」同「きまり（決定）」就知可以開始點菜。"
+        },
+        {
+          "style": "確認數量",
+          "rubyHtml": "おいくつですか。",
+          "plainJa": "おいくつですか。",
+          "romaji": "O-ikutsu desu ka?",
+          "cantonese": "請問要幾多份？",
+          "listeningTip": "「いくつ」係問數量，用「ひとつ（一份）、ふたつ（兩份）」答。"
+        },
+        {
+          "style": "確認飲品凍熱",
+          "rubyHtml": "アイスとホット、どちらになさいますか。",
+          "plainJa": "アイスとホット、どちらになさいますか。",
+          "romaji": "Aisu to hotto, dochira ni nasaimasu ka?",
+          "cantonese": "凍定熱，請問要邊樣？",
+          "listeningTip": "捉住英文外來語「アイス（Iced 凍）」同「ホット（Hot 熱）」。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "指住餐牌點餐（一份）",
+          "rubyHtml": "これと、これをひとつずつお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "これと、これをひとつずつお願いします。",
+          "romaji": "Kore to, kore o hitotsu zutsu onegaishimasu.",
+          "cantonese": "唔該要呢個，同埋呢個各一份。",
+          "politeNote": "「ひとつずつ」解「各一份」，指住餐牌相片點餐最穩陣。"
+        },
+        {
+          "variationTag": "要求走蔥",
+          "rubyHtml": "すみません、ネギぬきでお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "すみません、ネギぬきでお願いします。",
+          "romaji": "Sumimasen, negi-nuki de onegaishimasu.",
+          "cantonese": "唔該，請走蔥。",
+          "politeNote": "「食物名＋ぬき（抜き）」即係走某樣配料，例如走芫荽係「パクチーぬき」。"
+        },
+        {
+          "variationTag": "凍飲少冰",
+          "rubyHtml": "アイスで、<ruby>氷<rt>こおり</rt></ruby><ruby>少<rt>すく</rt></ruby>なめでお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "アイスで、氷少なめでお願いします。",
+          "romaji": "Aisu de, kōri sukuname de onegaishimasu.",
+          "cantonese": "要凍嘅，唔該少冰。",
+          "politeNote": "「氷（こおり）」係冰，「少なめ（すくなめ）」係少啲。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "ひとつ／ふたつ",
+          "kana": "ひとつ／ふたつ",
+          "romaji": "hitotsu / futatsu",
+          "meaning": "一個（份）／兩個（份）"
+        },
+        {
+          "word": "〜ぬき",
+          "kana": "〜ぬき",
+          "romaji": "~nuki",
+          "meaning": "走〜（唔要某配料）"
+        },
+        {
+          "word": "氷少なめ",
+          "kana": "こおりすくなめ",
+          "romaji": "kōri sukuname",
+          "meaning": "少冰"
+        }
+      ]
+    },
+    {
+      "id": "rest_05",
+      "situation": "用餐中途要小碗、餐具或加水",
+      "staffVariants": [
+        {
+          "style": "回應呼喚",
+          "rubyHtml": "はい、<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。",
+          "plainJa": "はい、少々お待ちください。",
+          "romaji": "Hai, shōshō o-machi kudasai.",
+          "cantonese": "好嘅，請稍等一陣。",
+          "listeningTip": "你舉手講「すみません」之後，店員通常會咁答，代表收到你嘅要求。"
+        },
+        {
+          "style": "確認數量",
+          "rubyHtml": "<ruby>何枚<rt>なんまい</rt></ruby>お<ruby>使<rt>つか</rt></ruby>いになりますか。",
+          "plainJa": "何枚お使いになりますか。",
+          "romaji": "Nan-mai o-tsukai ni narimasu ka?",
+          "cantonese": "請問要用幾多隻（小碗／碟）？",
+          "listeningTip": "「なんまい（何枚）」係問幾多隻平底碟或小碗。"
+        },
+        {
+          "style": "問仲有無其他需要",
+          "rubyHtml": "ほかにご<ruby>注文<rt>ちゅうもん</rt></ruby>はよろしいですか。",
+          "plainJa": "ほかにご注文はよろしいですか。",
+          "romaji": "Hoka ni go-chūmon wa yoroshii desu ka?",
+          "cantonese": "請問仲需唔需要其他嘢？",
+          "listeningTip": "「ほかに（其他）」同「よろしいですか（OK嗎）」代表問你仲有無嘢加。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "拎分食用小碗",
+          "rubyHtml": "すみません、<ruby>取<rt>と</rt></ruby>り<ruby>皿<rt>ざら</rt></ruby>を<ruby>二枚<rt>にまい</rt></ruby>ください。",
+          "plainJa": "すみません、取り皿を二枚ください。",
+          "romaji": "Sumimasen, torizara o ni-mai kudasai.",
+          "cantonese": "唔該，請俾兩隻分食小碗／小碟我。",
+          "politeNote": "「取り皿（とりざら）」專指分菜用嘅小碗碟；一隻係「一枚（いちまい）」。"
+        },
+        {
+          "variationTag": "拎筷子／叉／匙羹",
+          "rubyHtml": "すみません、お<ruby>箸<rt>はし</rt></ruby>をもう<ruby>一膳<rt>いちぜん</rt></ruby>ください。",
+          "plainJa": "すみません、お箸をもう一膳ください。",
+          "romaji": "Sumimasen, o-hashi o mō ichi-zen kudasai.",
+          "cantonese": "唔該，請再俾一對筷子我。",
+          "politeNote": "要叉可講「フォークをください」，要匙羹可講「スプーンをください」。"
+        },
+        {
+          "variationTag": "加水／濕紙巾",
+          "rubyHtml": "すみません、お<ruby>水<rt>みず</rt></ruby>をください。",
+          "plainJa": "すみません、お水をください。",
+          "romaji": "Sumimasen, o-mizu o kudasai.",
+          "cantonese": "唔該，請俾杯水我。",
+          "politeNote": "要濕紙巾可講「おしぼりをください」，講「〜をください」萬用又禮貌。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "取り皿",
+          "kana": "とりざら",
+          "romaji": "torizara",
+          "meaning": "分食用的小碗、小碟"
+        },
+        {
+          "word": "お箸",
+          "kana": "おはし",
+          "romaji": "o-hashi",
+          "meaning": "筷子"
+        },
+        {
+          "word": "お水",
+          "kana": "おみず",
+          "romaji": "o-mizu",
+          "meaning": "水"
+        }
+      ]
+    },
+    {
+      "id": "rest_06",
+      "situation": "突發狀況：叫咗好耐未上齊／上錯嘢",
+      "staffVariants": [
+        {
+          "style": "道歉並確認",
+          "rubyHtml": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ございません。すぐ<ruby>確認<rt>かくにん</rt></ruby>します。",
+          "plainJa": "申し訳ございません。すぐ確認します。",
+          "romaji": "Mōshiwake gozaimasen. Sugu kakunin shimasu.",
+          "cantonese": "非常抱歉，我即刻幫你確認。",
+          "listeningTip": "聽到「もうしわけございません（對唔住）」同「かくにん（確認）」就知店員去緊跟進。"
+        },
+        {
+          "style": "解釋仲整緊",
+          "rubyHtml": "ただいまお<ruby>作<rt>つく</rt></ruby>りしております。",
+          "plainJa": "ただいまお作りしております。",
+          "romaji": "Tadaima o-tsukuri shite orimasu.",
+          "cantonese": "依家整緊㗎喇。",
+          "listeningTip": "捉住「つくり（整／製作）」，代表廚房仲煮緊，好快上。"
+        },
+        {
+          "style": "承認上錯並更換",
+          "rubyHtml": "<ruby>失礼<rt>しつれい</rt></ruby>いたしました。すぐお<ruby>取<rt>と</rt></ruby>り<ruby>替<rt>か</rt></ruby>えします。",
+          "plainJa": "失礼いたしました。すぐお取り替えします。",
+          "romaji": "Shitsurei itashimashita. Sugu o-torikae shimasu.",
+          "cantonese": "唔好意思，我即刻幫你換返啱嗰份。",
+          "listeningTip": "聽到「とりかえ（更換）」就知佢會換返啱嘅菜式俾你。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "催單（仲未嚟）",
+          "rubyHtml": "すみません、これはまだですか。",
+          "plainJa": "すみません、これはまだですか。",
+          "romaji": "Sumimasen, kore wa mada desu ka?",
+          "cantonese": "唔該，請問呢個仲未嚟嘅？",
+          "politeNote": "指住餐牌或單據上面未上嘅菜講「これはまだですか」，簡短又清楚。"
+        },
+        {
+          "variationTag": "上錯嘢（同我點嘅唔同）",
+          "rubyHtml": "すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>と<ruby>違<rt>ちが</rt></ruby>います。",
+          "plainJa": "すみません、注文と違います。",
+          "romaji": "Sumimasen, chūmon to chigaimasu.",
+          "cantonese": "唔該，呢個同我點嘅唔同。",
+          "politeNote": "「違います（ちがいます）」解「唔同／錯咗」，非常實用。"
+        },
+        {
+          "variationTag": "上錯嘢（我無點呢個）",
+          "rubyHtml": "すみません、これは<ruby>注文<rt>ちゅうもん</rt></ruby>していません。",
+          "plainJa": "すみません、これは注文していません。",
+          "romaji": "Sumimasen, kore wa chūmon shite imasen.",
+          "cantonese": "唔該，我無點過呢個。",
+          "politeNote": "如果店員放低咗一碟你完全無叫過嘅嘢，可以用呢句提醒。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "まだ",
+          "kana": "まだ",
+          "romaji": "mada",
+          "meaning": "仲未"
+        },
+        {
+          "word": "違います",
+          "kana": "ちがいます",
+          "romaji": "chigaimasu",
+          "meaning": "唔同、錯咗"
+        }
+      ]
+    },
+    {
+      "id": "rest_07",
+      "situation": "埋單、付款方式（現金／IC卡）與收據",
+      "staffVariants": [
+        {
+          "style": "報金額",
+          "rubyHtml": "お<ruby>会計<rt>かいけい</rt></ruby>は<ruby>三千円<rt>さんぜんえん</rt></ruby>になります。",
+          "plainJa": "お会計は三千円になります。",
+          "romaji": "O-kaikei wa san-zen-en ni narimasu.",
+          "cantonese": "埋單總共三千円。",
+          "listeningTip": "「おかいけい（會計）」即係埋單，後面個數字就係總金額。"
+        },
+        {
+          "style": "只收現金提示",
+          "rubyHtml": "<ruby>現金<rt>げんきん</rt></ruby>のみとなります。",
+          "plainJa": "現金のみとなります。",
+          "romaji": "Genkin nomi to narimasu.",
+          "cantonese": "我哋只收現金。",
+          "listeningTip": "聽到「げんきん（現金）」加「のみ（只限）」，即係唔收卡。"
+        },
+        {
+          "style": "問要唔要收據",
+          "rubyHtml": "レシートはご<ruby>利用<rt>りよう</rt></ruby>ですか。",
+          "plainJa": "レシートはご利用ですか。",
+          "romaji": "Reshīto wa go-riyō desu ka?",
+          "cantonese": "請問需唔需要收據？",
+          "listeningTip": "「レシート（Receipt）」就係普通收據，要就答「はい」。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "叫埋單",
+          "rubyHtml": "すみません、お<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "すみません、お会計お願いします。",
+          "romaji": "Sumimasen, o-kaikei onegaishimasu.",
+          "cantonese": "唔該埋單。",
+          "politeNote": "坐喺位度講或者行去收銀處講都適用。"
+        },
+        {
+          "variationTag": "問可唔可以用 IC 卡／信用卡",
+          "rubyHtml": "Suicaは<ruby>使<rt>つか</rt></ruby>えますか。",
+          "plainJa": "Suicaは使えますか。",
+          "romaji": "Suica wa tsukaemasu ka?",
+          "cantonese": "請問可唔可以用 Suica（西瓜卡）？",
+          "politeNote": "想問信用卡可講「カードは使えますか」，IC卡可講「ICカードは使えますか」。"
+        },
+        {
+          "variationTag": "要拎收據＋道謝離開",
+          "rubyHtml": "レシートをください。ごちそうさまでした。",
+          "plainJa": "レシートをください。ごちそうさまでした。",
+          "romaji": "Reshīto o kudasai. Gochisōsama deshita.",
+          "cantonese": "請俾收據我。多謝款待！",
+          "politeNote": "如需公司報銷用嘅正式發票，可將「レシート」換成「領収書（りょうしゅうしょ）」。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "お会計",
+          "kana": "おかいけい",
+          "romaji": "o-kaikei",
+          "meaning": "埋單、結帳"
+        },
+        {
+          "word": "現金",
+          "kana": "げんきん",
+          "romaji": "genkin",
+          "meaning": "現金"
+        },
+        {
+          "word": "使えますか",
+          "kana": "つかえますか",
+          "romaji": "tsukaemasu ka",
+          "meaning": "可唔可以用？"
+        },
+        {
+          "word": "ごちそうさまでした",
+          "kana": "ごちそうさまでした",
+          "romaji": "gochisōsama deshita",
+          "meaning": "多謝款待（食完飯道謝）"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "rest_q01",
+      "type": "listening",
+      "promptCantonese": "聽店員講呢句，佢問緊咩？",
+      "audioText": "お何人ですか。",
+      "options": ["請問有幾多人？", "請問有無預約？", "請問幾點埋單？"],
+      "answerIndex": 0,
+      "explanation": "就算店員用「お何人ですか」而唔係「何名様」，核心都係問人數。"
+    },
+    {
+      "id": "rest_q02",
+      "type": "listening",
+      "promptCantonese": "埋單時聽到店員講呢句，代表咩意思？",
+      "audioText": "現金のみとなります。",
+      "options": ["只收現金", "可以用信用卡", "需要收據嗎"],
+      "answerIndex": 0,
+      "explanation": "「現金（げんきん）」係現金，「のみ」係「只限」，即係唔收信用卡或 IC 卡。"
+    },
+    {
+      "id": "rest_q03",
+      "type": "response",
+      "promptCantonese": "店員問有無預約，你想簡潔禮貌咁答「無預約，兩位。」應該揀邊句？",
+      "audioText": "ご予約はありますか。",
+      "options": [
+        "いいえ、二人です。",
+        "はい、お会計お願いします。",
+        "すみません、メニューください。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「いいえ」表示無預約，接住「二人です」直接講人數，簡短又清楚。"
+    },
+    {
+      "id": "rest_q04",
+      "type": "response",
+      "promptCantonese": "餐牌全部日文睇唔明，想問店員「有無有相片嘅餐牌？」，應該點講？",
+      "audioText": "こちらがメニューです。",
+      "options": [
+        "すみません、写真のメニューはありますか。",
+        "すみません、注文と違います。",
+        "すみません、取り皿を二枚ください。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「写真（しゃしん）」係相片，「〜はありますか」係問「有無〜？」。"
+    },
+    {
+      "id": "rest_q05",
+      "type": "response",
+      "promptCantonese": "店員放低一碟菜，但同你點嘅唔同，應該點樣禮貌反映？",
+      "audioText": "お待たせいたしました。",
+      "options": [
+        "すみません、注文と違います。",
+        "すみません、お水ください。",
+        "はい、大丈夫です。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「注文と違います」解「同我點嘅唔同」，店員聽完就會幫你確認同更換。"
+    },
+    {
+      "id": "rest_q06",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成禮貌簡單嘅句子：「唔該，兩位。」",
+      "targetPlainJa": "すみません、二人です。",
+      "targetRomaji": "Sumimasen, futari desu.",
+      "blocks": ["二人です。", "すみません、"]
+    },
+    {
+      "id": "rest_q07",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成句子：「唔該，請俾兩隻分食小碗我。」",
+      "targetPlainJa": "すみません、取り皿を二枚ください。",
+      "targetRomaji": "Sumimasen, torizara o ni-mai kudasai.",
+      "blocks": ["取り皿を", "二枚ください。", "すみません、"]
+    },
+    {
+      "id": "rest_q08",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成句子：「請問可唔可以用 Suica（西瓜卡）？」",
+      "targetPlainJa": "Suicaは使えますか。",
+      "targetRomaji": "Suica wa tsukaemasu ka?",
+      "blocks": ["使えますか。", "Suicaは"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "files": [
+    "restaurant.json",
+    "hotel.json",
+    "station.json",
+    "attractions.json",
+    "shopping.json"
+  ]
+}

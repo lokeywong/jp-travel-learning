@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <title>日本旅遊日文對答學習網</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部導覽與全域控制列 -->
+    <header class="app-header">
+      <!-- 簡約富士山線條裝飾（不遮擋文字與按鈕） -->
+      <svg class="fuji-decor" width="220" height="76" viewBox="0 0 220 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="164" cy="22" r="10" fill="#E9B8BD" fill-opacity="0.45" />
+        <path d="M18 72C48 70 76 46 98 16C101 12 104 11 110 11C116 11 119 12 122 16C144 46 172 70 202 72" stroke="#5B7B9A" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.38" />
+        <path d="M90 27L99 31L107 25L114 31L123 26L129 29" stroke="#5B7B9A" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.35" />
+        <path d="M6 72H214" stroke="#A67C52" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.22" />
+      </svg>
+
+      <div class="header-inner">
+        <div class="brand-row">
+          <button type="button" class="brand-btn" id="brand-home-btn" aria-label="返回首頁">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="10" fill="#EEF3F7" />
+                <circle cx="22.5" cy="9.5" r="3" fill="#E09DA4" />
+                <path d="M5 24.5C9.5 23.8 12.5 17.5 15 12.5C15.5 11.6 16.5 11.6 17 12.5C19.5 17.5 22.5 23.8 27 24.5H5Z" fill="#5B7B9A" />
+                <path d="M13.2 16L15.1 17.3L16.3 15.8L17.6 17.3L18.9 16L17 12.5C16.5 11.6 15.5 11.6 15 12.5L13.2 16Z" fill="#FFFFFF" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">日本旅遊日文對答學習網</span>
+              <span class="brand-sub">旅日 N5 實戰聽說手帖</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 全域控制列：假名、羅馬拼音、語速 -->
+        <div class="global-controls" role="group" aria-label="顯示與語音設定">
+          <button type="button" class="ctrl-pill" id="toggle-furigana" aria-pressed="true">
+            <span class="ctrl-dot" aria-hidden="true"></span>
+            <span class="ctrl-label">假名</span>
+            <span class="ctrl-state" id="furigana-state">開</span>
+          </button>
+
+          <button type="button" class="ctrl-pill" id="toggle-romaji" aria-pressed="true">
+            <span class="ctrl-dot" aria-hidden="true"></span>
+            <span class="ctrl-label">拼音</span>
+            <span class="ctrl-state" id="romaji-state">開</span>
+          </button>
+
+          <button type="button" class="ctrl-pill ctrl-pill--speed" id="toggle-speed" aria-pressed="false" aria-label="切換朗讀語速">
+            <span class="ctrl-icon" aria-hidden="true">🔊</span>
+            <span class="ctrl-label">語速</span>
+            <span class="ctrl-state" id="speed-state">1.0x</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="app-main" id="app-main">
+      <div id="view-root" class="view-root">
+        <div class="loading-card">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p>正在載入旅遊日文情景資料…</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- 底部導覽列（iPad / 手機單手操作優先） -->
+    <nav class="bottom-nav" aria-label="主要導覽">
+      <button type="button" class="nav-item is-active" data-nav="home">
+        <span class="nav-icon" aria-hidden="true">⛩️</span>
+        <span class="nav-label">首頁</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="learn">
+        <span class="nav-icon" aria-hidden="true">💬</span>
+        <span class="nav-label">情景對答</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="quiz">
+        <span class="nav-icon" aria-hidden="true">✍️</span>
+        <span class="nav-label">互動測驗</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="review">
+        <span class="nav-icon" aria-hidden="true">📌</span>
+        <span class="nav-label">弱項重溫</span>
+        <span class="nav-badge" id="nav-review-badge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

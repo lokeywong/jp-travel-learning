@@ -1,0 +1,390 @@
+{
+  "scenarioId": "shopping",
+  "title": "商店購物",
+  "subtitle": "問價、免稅、結帳要求",
+  "icon": "🛍️",
+  "dialogues": [
+    {
+      "id": "shop_01",
+      "situation": "入店自由瀏覽、搵貨品同問價錢",
+      "staffVariants": [
+        {
+          "style": "主動招呼問法",
+          "rubyHtml": "<ruby>何<rt>なに</rt></ruby>かお<ruby>探<rt>さが</rt></ruby>しですか。",
+          "plainJa": "何かお探しですか。",
+          "romaji": "Nani ka o-sagashi desu ka?",
+          "cantonese": "請問有冇搵緊啲咩？",
+          "listeningTip": "捉住「おさがし（搵緊）」就知店員問你需要咩協助。"
+        },
+        {
+          "style": "指引貨架位置",
+          "rubyHtml": "あちらの<ruby>棚<rt>たな</rt></ruby>にございます。",
+          "plainJa": "あちらの棚にございます。",
+          "romaji": "Achira no tana ni gozaimasu.",
+          "cantonese": "喺嗰邊個貨架度。",
+          "listeningTip": "「あちら（嗰邊）」加「たな（貨架）」，跟住店員手勢行就啱。"
+        },
+        {
+          "style": "報價錢（含稅）",
+          "rubyHtml": "<ruby>税込<rt>ぜいこ</rt></ruby>みで<ruby>二千円<rt>にせんえん</rt></ruby>です。",
+          "plainJa": "税込みで二千円です。",
+          "romaji": "Zeikomi de ni-sen-en desu.",
+          "cantonese": "連稅總共二千円。",
+          "listeningTip": "「ぜいこみ（稅込）」係連稅價，「ぜいぬき（稅拔）」係未連稅價。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "想自己慢慢睇",
+          "rubyHtml": "ありがとうございます。<ruby>見<rt>み</rt></ruby>ているだけです。",
+          "plainJa": "ありがとうございます。見ているだけです。",
+          "romaji": "Arigatō gozaimasu. Mite iru dake desu.",
+          "cantonese": "多謝，我淨係睇下先。",
+          "politeNote": "唔想店員跟住介紹時，笑住講「見ているだけです（淨係睇下）」最自然。"
+        },
+        {
+          "variationTag": "拎相片問件貨喺邊",
+          "rubyHtml": "すみません、これはどこですか。",
+          "plainJa": "すみません、これはどこですか。",
+          "romaji": "Sumimasen, kore wa doko desu ka?",
+          "cantonese": "唔該，請問呢個喺邊度？",
+          "politeNote": "直接打開手機相片指住件產品講呢句，最快搵到貨。"
+        },
+        {
+          "variationTag": "問幾多錢",
+          "rubyHtml": "すみません、これはいくらですか。",
+          "plainJa": "すみません、これはいくらですか。",
+          "romaji": "Sumimasen, kore wa ikura desu ka?",
+          "cantonese": "唔該，請問呢個幾多錢？",
+          "politeNote": "「いくらですか」係 N5 必學問價錢基本句。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "お探し",
+          "kana": "おさがし",
+          "romaji": "o-sagashi",
+          "meaning": "尋找（敬語）"
+        },
+        {
+          "word": "いくら",
+          "kana": "いくら",
+          "romaji": "ikura",
+          "meaning": "幾多錢"
+        },
+        {
+          "word": "税込",
+          "kana": "ぜいこみ",
+          "romaji": "zeikomi",
+          "meaning": "連稅價格"
+        }
+      ]
+    },
+    {
+      "id": "shop_02",
+      "situation": "揀尺碼、顏色、問新貨同試穿",
+      "staffVariants": [
+        {
+          "style": "問需要幾多件",
+          "rubyHtml": "<ruby>何点<rt>なんてん</rt></ruby>お<ruby>持<rt>も</rt></ruby>ちですか。",
+          "plainJa": "何点お持ちですか。",
+          "romaji": "Nan-ten o-mochi desu ka?",
+          "cantonese": "請問你拎咗幾多件入去試？",
+          "listeningTip": "試身室門口店員一定會問「なんてん（幾多件）」，用「一点（いってん）／二点（にてん）」答。"
+        },
+        {
+          "style": "表示無貨／賣晒",
+          "rubyHtml": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません、<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れです。",
+          "plainJa": "申し訳ありません、売り切れです。",
+          "romaji": "Mōshiwake arimasen, urikire desu.",
+          "cantonese": "唔好意思，已經賣晒喇。",
+          "listeningTip": "聽到「うりきれ（売り切れ）」就代表斷貨、賣晒。"
+        },
+        {
+          "style": "表示架上係最後一件",
+          "rubyHtml": "こちらが<ruby>最後<rt>さいご</rt></ruby>の<ruby>一点<rt>いってん</rt></ruby>になります。",
+          "plainJa": "こちらが最後の一点になります。",
+          "romaji": "Kochira ga saigo no itten ni narimasu.",
+          "cantonese": "呢件已經係最後一件。",
+          "listeningTip": "「さいご（最後）」＋「いってん（一件）」＝無新貨，只剩眼前呢件。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "問可唔可以試着",
+          "rubyHtml": "すみません、<ruby>試着<rt>しちゃく</rt></ruby>してもいいですか。",
+          "plainJa": "すみません、試着してもいいですか。",
+          "romaji": "Sumimasen, shichaku shite mo ii desu ka?",
+          "cantonese": "唔該，請問可唔可以試着？",
+          "politeNote": "「試着（しちゃく）」解試穿，去服飾店必用。"
+        },
+        {
+          "variationTag": "問有無大一碼／細一碼",
+          "rubyHtml": "もっと<ruby>大<rt>おお</rt></ruby>きいサイズはありますか。",
+          "plainJa": "もっと大きいサイズはありますか。",
+          "romaji": "Motto ōkii saizu wa arimasu ka?",
+          "cantonese": "請問有無大少少嘅尺碼？",
+          "politeNote": "想要細一碼可將「大きい（大）」換成「小さい（ちいさい・細）」。"
+        },
+        {
+          "variationTag": "問有無新貨（未拆封）",
+          "rubyHtml": "すみません、<ruby>新<rt>あたら</rt></ruby>しいのはありますか。",
+          "plainJa": "すみません、新しいのはありますか。",
+          "romaji": "Sumimasen, atarashii no wa arimasu ka?",
+          "cantonese": "唔該，請問有無全新（未拆開）嘅？",
+          "politeNote": "買袋、鞋或陳列品時，想拎倉底新貨可以用呢句。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "試着",
+          "kana": "しちゃく",
+          "romaji": "shichaku",
+          "meaning": "試穿"
+        },
+        {
+          "word": "売り切れ",
+          "kana": "うりきれ",
+          "romaji": "urikire",
+          "meaning": "賣晒、售罄"
+        },
+        {
+          "word": "サイズ",
+          "kana": "さいず",
+          "romaji": "saizu",
+          "meaning": "尺碼、Size"
+        }
+      ]
+    },
+    {
+      "id": "shop_03",
+      "situation": "辦理免稅（Tax-free）與出示護照",
+      "staffVariants": [
+        {
+          "style": "要求出示護照正本",
+          "rubyHtml": "<ruby>免税<rt>めんぜい</rt></ruby>にはパスポートが<ruby>必要<rt>ひつよう</rt></ruby>です。",
+          "plainJa": "免税にはパスポートが必要です。",
+          "romaji": "Menzei ni wa pasupōto ga hitsuyō desu.",
+          "cantonese": "辦理免稅需要出示護照。",
+          "listeningTip": "「めんぜい（免稅）」＋「パスポート（護照）」，記得拎護照正本出嚟。"
+        },
+        {
+          "style": "指引去免稅專櫃",
+          "rubyHtml": "<ruby>免税<rt>めんぜい</rt></ruby>カウンターはあちらです。",
+          "plainJa": "免税カウンターはあちらです。",
+          "romaji": "Menzei kauntā wa achira desu.",
+          "cantonese": "免稅專櫃喺嗰邊。",
+          "listeningTip": "百貨公司或大型藥妝店有時要行去專門「免税カウンター」排隊。"
+        },
+        {
+          "style": "提醒日本境內唔可以拆封",
+          "rubyHtml": "<ruby>日本<rt>にほん</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>は<ruby>開<rt>あ</rt></ruby>けないでください。",
+          "plainJa": "日本にいる間は開けないでください。",
+          "romaji": "Nihon ni iru aida wa akenaide kudasai.",
+          "cantonese": "喺日本期間請唔好拆開個密封袋。",
+          "listeningTip": "買藥妝零食免稅時店員必講，「あけないで（唔好打開）」係重點。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "結帳前問可唔可以免稅",
+          "rubyHtml": "すみません、<ruby>免税<rt>めんぜい</rt></ruby>できますか。",
+          "plainJa": "すみません、免税できますか。",
+          "romaji": "Sumimasen, menzei dekimasu ka?",
+          "cantonese": "唔該，請問可唔可以辦理免稅？",
+          "politeNote": "擺低貨品準備俾錢前第一句講呢句，店員就會即刻按免稅模式掃碼。"
+        },
+        {
+          "variationTag": "問幾多錢先可以免稅",
+          "rubyHtml": "<ruby>いくらから<rt>いくらから</rt></ruby><ruby>免税<rt>めんぜい</rt></ruby>ですか。",
+          "plainJa": "いくらから免税ですか。",
+          "romaji": "Ikura kara menzei desu ka?",
+          "cantonese": "請問買滿幾多錢先可以免稅？",
+          "politeNote": "日本一般規定未稅滿 5,000 円可免稅，唔肯定門檻時可以問呢句。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "免税",
+          "kana": "めんぜい",
+          "romaji": "menzei",
+          "meaning": "免稅（Tax-free）"
+        },
+        {
+          "word": "開けないで",
+          "kana": "あけないで",
+          "romaji": "akenaide",
+          "meaning": "請勿打開／拆封"
+        }
+      ]
+    },
+    {
+      "id": "shop_04",
+      "situation": "結帳時問膠袋、分開埋單、積分卡同付款方式",
+      "staffVariants": [
+        {
+          "style": "問要不要膠袋",
+          "rubyHtml": "<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+          "plainJa": "袋は必要ですか。",
+          "romaji": "Fukuro wa hitsuyō desu ka?",
+          "cantonese": "請問需要膠袋／購物袋嗎？",
+          "listeningTip": "捉住「ふくろ（袋）」就知問緊要不要買膠袋。"
+        },
+        {
+          "style": "問有無積分卡",
+          "rubyHtml": "ポイントカードはお<ruby>持<rt>も</rt></ruby>ちですか。",
+          "plainJa": "ポイントカードはお持ちですか。",
+          "romaji": "Pointo kādo wa o-mochi desu ka?",
+          "cantonese": "請問有無會員積分卡？",
+          "listeningTip": "「ポイントカード（Point card）」係積分卡，無就答「ないです」或「大丈夫です」。"
+        },
+        {
+          "style": "問只貼膠紙唔要袋得唔得",
+          "rubyHtml": "シールでよろしいですか。",
+          "plainJa": "シールでよろしいですか。",
+          "romaji": "Shīru de yoroshii desu ka?",
+          "cantonese": "淨係貼張已付款膠紙喺上面得唔得？",
+          "listeningTip": "「シール（Seal 貼紙）」係便利店同藥妝店常見問法，同意就答「はい」。"
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "唔使膠袋／無積分卡",
+          "rubyHtml": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+          "plainJa": "大丈夫です。",
+          "romaji": "Daijōbu desu.",
+          "cantonese": "唔使喇／無呀。",
+          "politeNote": "「大丈夫です」喺日本結帳時超萬用，代表「唔使袋／無積分卡／貼膠紙OK」。"
+        },
+        {
+          "variationTag": "要膠袋",
+          "rubyHtml": "<ruby>袋<rt>ふくろ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "袋をお願いします。",
+          "romaji": "Fukuro o onegai shimasu.",
+          "cantonese": "唔該要個袋。",
+          "politeNote": "想幫手信分開細袋裝，可以講「小分けの袋をください（こわけのふくろをください）」。"
+        },
+        {
+          "variationTag": "用信用卡／IC 卡付款",
+          "rubyHtml": "カードでお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "カードでお願いします。",
+          "romaji": "Kādo de onegai shimasu.",
+          "cantonese": "唔該用信用卡（拍卡）俾錢。",
+          "politeNote": "想用西瓜卡可講「Suicaでお願いします」，現金可講「現金で（げんきんで）」。"
+        },
+        {
+          "variationTag": "幫朋友代購：分開埋單",
+          "rubyHtml": "<ruby>別々<rt>べつべつ</rt></ruby>でお<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "別々でお会計お願いします。",
+          "romaji": "Betsubetsu de o-kaikei onegai shimasu.",
+          "cantonese": "唔該分開兩張單結帳。",
+          "politeNote": "「別々（べつべつ）」解「分開、各自」，代購拆單超實用。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "袋",
+          "kana": "ふくろ",
+          "romaji": "fukuro",
+          "meaning": "袋／膠袋"
+        },
+        {
+          "word": "別々",
+          "kana": "べつべつ",
+          "romaji": "betsubetsu",
+          "meaning": "分開、各自"
+        },
+        {
+          "word": "カード",
+          "kana": "かーど",
+          "romaji": "kādo",
+          "meaning": "信用卡／卡"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "shop_q01",
+      "type": "listening",
+      "promptCantonese": "結帳時聽到店員問「袋は必要ですか」，佢問緊咩？",
+      "audioText": "袋は必要ですか。",
+      "options": ["問你要唔要袋", "問你免唔免稅", "問你幾點關門"],
+      "answerIndex": 0,
+      "explanation": "「ふくろ（袋）」係結帳高頻詞，問你要唔要膠袋或購物袋。"
+    },
+    {
+      "id": "shop_q02",
+      "type": "listening",
+      "promptCantonese": "你問店員有無大一碼，佢答呢句，代表咩意思？",
+      "audioText": "申し訳ありません、売り切れです。",
+      "options": ["唔好意思，已經賣晒喇", "喺嗰邊個貨架度", "只剩最後一件"],
+      "answerIndex": 0,
+      "explanation": "「売り切れ（うりきれ）」就係賣晒、售罄嘅意思。"
+    },
+    {
+      "id": "shop_q03",
+      "type": "listening",
+      "promptCantonese": "辦理藥妝免稅時，店員講「日本にいる間は開けないでください」，佢提醒你咩？",
+      "audioText": "日本にいる間は開けないでください。",
+      "options": ["喺日本期間唔好拆開個密封袋", "唔好影相", "唔好用信用卡"],
+      "answerIndex": 0,
+      "explanation": "「開けないで（あけないで）」解「請勿打開」，免稅消耗品離開日本前唔可以拆封。"
+    },
+    {
+      "id": "shop_q04",
+      "type": "response",
+      "promptCantonese": "店員問你要唔要袋，你想表達「唔使喇」，最常用邊句？",
+      "audioText": "袋は必要ですか。",
+      "options": [
+        "大丈夫です。",
+        "予約しています。",
+        "何番線ですか。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「大丈夫です」喺呢個語境表示「唔使／不用」。"
+    },
+    {
+      "id": "shop_q05",
+      "type": "response",
+      "promptCantonese": "行服飾店睇中一件衫，想問店員「可唔可以試着？」，應該點講？",
+      "audioText": "何かお探しですか。",
+      "options": [
+        "すみません、試着してもいいですか。",
+        "すみません、免税できますか。",
+        "別々でお会計お願いします。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「試着（しちゃく）」係試穿，「〜てもいいですか」解「可唔可以〜」。"
+    },
+    {
+      "id": "shop_q06",
+      "type": "response",
+      "promptCantonese": "幫朋友買藥妝想分開兩張單結帳，應該點同收銀員講？",
+      "audioText": "いらっしゃいませ。",
+      "options": [
+        "別々でお会計お願いします。",
+        "見ているだけです。",
+        "もっと大きいサイズはありますか。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「別々（べつべつ）」解「分開」，加上「お会計お願いします」就係分開埋單。"
+    },
+    {
+      "id": "shop_q07",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該要個袋。」",
+      "targetPlainJa": "袋をお願いします。",
+      "targetRomaji": "Fukuro o onegai shimasu.",
+      "blocks": ["をお願いします。", "袋を"]
+    },
+    {
+      "id": "shop_q08",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該，請問可唔可以辦理免稅？」",
+      "targetPlainJa": "すみません、免税できますか。",
+      "targetRomaji": "Sumimasen, menzei dekimasu ka?",
+      "blocks": ["免税できますか。", "すみません、"]
+    }
+  ]
+}
