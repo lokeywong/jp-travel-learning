@@ -155,6 +155,12 @@
           "kana": "ぜいこみ",
           "romaji": "zeikomi",
           "meaning": "連稅價格"
+        },
+        {
+          "word": "棚",
+          "kana": "たな",
+          "romaji": "tana",
+          "meaning": "貨架"
         }
       ]
     },
@@ -309,6 +315,18 @@
           "kana": "さいず",
           "romaji": "saizu",
           "meaning": "尺碼、Size"
+        },
+        {
+          "word": "在庫",
+          "kana": "ざいこ",
+          "romaji": "zaiko",
+          "meaning": "存貨、庫存"
+        },
+        {
+          "word": "最後の一点",
+          "kana": "さいごのいってん",
+          "romaji": "saigo no itten",
+          "meaning": "最後一件"
         }
       ]
     },
@@ -449,6 +467,12 @@
           "kana": "あけないで",
           "romaji": "akenaide",
           "meaning": "請勿打開／拆封"
+        },
+        {
+          "word": "原本",
+          "kana": "げんぽん",
+          "romaji": "genpon",
+          "meaning": "正本（護照正本）"
         }
       ]
     },
@@ -611,6 +635,24 @@
           "kana": "かーど",
           "romaji": "kādo",
           "meaning": "信用卡／卡"
+        },
+        {
+          "word": "レジ袋",
+          "kana": "れじぶくろ",
+          "romaji": "rejibukuro",
+          "meaning": "購物膠袋"
+        },
+        {
+          "word": "ポイントカード",
+          "kana": "ぽいんとかーど",
+          "romaji": "pointo kādo",
+          "meaning": "會員積分卡"
+        },
+        {
+          "word": "シール／テープ",
+          "kana": "しーる／てーぷ",
+          "romaji": "shīru / tēpu",
+          "meaning": "已付款貼紙／膠紙"
         }
       ]
     }

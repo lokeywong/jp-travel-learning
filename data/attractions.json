@@ -155,6 +155,12 @@
           "kana": "〜から〜まで",
           "romaji": "~kara ~made",
           "meaning": "由〜至〜（時間或地點）"
+        },
+        {
+          "word": "セット券",
+          "kana": "せっとけん",
+          "romaji": "setto-ken",
+          "meaning": "共通套票"
         }
       ]
     },
@@ -301,6 +307,12 @@
           "kana": "ひきかえ",
           "romaji": "hikikae",
           "meaning": "兌換（換領實體票）"
+        },
+        {
+          "word": "予約番号",
+          "kana": "よやくばんごう",
+          "romaji": "yoyaku bangō",
+          "meaning": "預約編號"
         }
       ]
     },
@@ -455,6 +467,18 @@
           "kana": "なんじまで",
           "romaji": "nan-ji made",
           "meaning": "到幾點"
+        },
+        {
+          "word": "受付",
+          "kana": "うけつけ",
+          "romaji": "uketsuke",
+          "meaning": "受理處／售票截止"
+        },
+        {
+          "word": "最終入場",
+          "kana": "さいしゅうにゅうじょう",
+          "romaji": "saishū nyūjō",
+          "meaning": "最後入場時間"
         }
       ]
     },
@@ -609,6 +633,18 @@
           "kana": "こいんろっかー",
           "romaji": "koin rokkā",
           "meaning": "投幣式儲物櫃"
+        },
+        {
+          "word": "半券",
+          "kana": "はんけん",
+          "romaji": "hanken",
+          "meaning": "票尾（再入場憑證）"
+        },
+        {
+          "word": "撮影禁止",
+          "kana": "さつえいきんし",
+          "romaji": "satsuei kinshi",
+          "meaning": "禁止影相"
         }
       ]
     },

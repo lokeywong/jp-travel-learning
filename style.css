@@ -1114,7 +1114,72 @@ body.hide-romaji .romaji-text {
 .keyword-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 8px;
+  gap: 10px;
+}
+
+.keyword-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-washi);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.keyword-card.is-in-book {
+  border-color: var(--sakura-border);
+  background: #FFFBFB;
+}
+
+.keyword-card.is-mastered-kw {
+  border-color: var(--matcha-border);
+}
+
+.keyword-card__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px 8px;
+  border: none;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.keyword-card__main:hover {
+  background: var(--fuji-blue-bg);
+}
+
+.keyword-card__main.is-speaking {
+  background: var(--fuji-blue-bg);
+}
+
+.keyword-card__star {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-top: 1px dashed var(--border-subtle);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.keyword-card__star:hover {
+  background: var(--wood-bg);
+  color: var(--wood);
+}
+
+.keyword-card__star.is-active {
+  background: var(--sakura-bg);
+  color: var(--sakura-dark);
+  border-top-color: var(--sakura-border);
 }
 
 .keyword-chip {
@@ -1690,6 +1755,269 @@ body.hide-romaji .romaji-text {
   margin: 0;
   font-size: 0.9rem;
   color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Plan A: Vocab Book, Flashcards SRS & 2x-Streak Quiz
+   ========================================================================== */
+
+.feedback-vocab {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(47, 43, 40, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedback-vocab__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.feedback-vocab__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-vocab__btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
+.vocab-subnav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vocab-subnav .btn {
+  flex: 1 1 130px;
+}
+
+.vocab-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flashcard-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flashcard-card.is-flipped {
+  border-color: var(--fuji-blue-border);
+}
+
+.flashcard-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.flashcard-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 18px 8px 8px;
+}
+
+.flashcard-prompt-hint {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.flashcard-big-speak {
+  min-height: 54px;
+  padding: 0 24px;
+  font-size: 1.02rem;
+}
+
+.flashcard-meaning-big {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--wood-bg);
+  border: 1px solid var(--wood-border);
+  width: 100%;
+}
+
+.flashcard-sit-hint {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.flashcard-flip-btn {
+  width: 100%;
+  min-height: 50px;
+  font-size: 0.98rem;
+}
+
+.flashcard-back {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flashcard-answer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-washi);
+  border: 1px solid var(--border-subtle);
+}
+
+.flashcard-word-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.flashcard-word-ja {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.flashcard-word-kana {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--fuji-blue-dark);
+  margin-top: 2px;
+}
+
+.flashcard-word-meaning {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 6px;
+}
+
+.flashcard-example {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #F6F9FB;
+  border: 1px solid var(--fuji-blue-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.flashcard-example__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.flashcard-example__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--fuji-blue-dark);
+}
+
+.flashcard-example__ja {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.flashcard-example__cantonese {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.flashcard-srs-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.flashcard-srs-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.srs-btn {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 6px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+.srs-btn__sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.srs-btn--again {
+  background: var(--sakura-bg);
+  border-color: var(--sakura-border);
+  color: var(--sakura-dark);
+}
+
+.srs-btn--hard {
+  background: var(--wood-bg);
+  border-color: var(--wood-border);
+  color: var(--wood);
+}
+
+.srs-btn--good {
+  background: var(--matcha-bg);
+  border-color: var(--matcha-border);
+  color: var(--matcha);
+}
+
+.vocab-list-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vocab-list-item__word {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.vocab-list-item__meaning {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-top: 4px;
 }
 
 /* ==========================================================================

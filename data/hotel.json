@@ -155,6 +155,12 @@
           "kana": "こんや",
           "romaji": "kon'ya",
           "meaning": "今晚"
+        },
+        {
+          "word": "お預かり",
+          "kana": "おあずかり",
+          "romaji": "o-azukari",
+          "meaning": "代為寄存、保管"
         }
       ]
     },
@@ -309,6 +315,12 @@
           "kana": "にはく",
           "romaji": "ni-haku",
           "meaning": "兩晚"
+        },
+        {
+          "word": "パスポート",
+          "kana": "ぱすぽーと",
+          "romaji": "pasupōto",
+          "meaning": "護照"
         }
       ]
     },
@@ -463,6 +475,12 @@
           "kana": "どこ",
           "romaji": "doko",
           "meaning": "邊度"
+        },
+        {
+          "word": "パスワード",
+          "kana": "ぱすわーど",
+          "romaji": "pasuwādo",
+          "meaning": "密碼"
         }
       ]
     },
@@ -617,6 +635,12 @@
           "kana": "うごきません",
           "romaji": "ugokimasen",
           "meaning": "唔識郁／唔正常運作"
+        },
+        {
+          "word": "部屋番号",
+          "kana": "へやばんごう",
+          "romaji": "heya bangō",
+          "meaning": "房間號碼"
         }
       ]
     },
@@ -771,6 +795,12 @@
           "kana": "あと",
           "romaji": "ato",
           "meaning": "之後"
+        },
+        {
+          "word": "ルームキー／カードキー",
+          "kana": "るーむきー／かーどきー",
+          "romaji": "rūmu-kī / kādo-kī",
+          "meaning": "房卡、房間鎖匙"
         }
       ]
     }

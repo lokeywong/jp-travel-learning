@@ -155,6 +155,12 @@
           "kana": "かたみち／おうふく",
           "romaji": "katamichi / ōfuku",
           "meaning": "單程／來回"
+        },
+        {
+          "word": "行き先",
+          "kana": "いきさき",
+          "romaji": "ikisaki",
+          "meaning": "目的地"
         }
       ]
     },
@@ -309,6 +315,12 @@
           "kana": "ひつよう",
           "romaji": "hitsuyō",
           "meaning": "需要、必須"
+        },
+        {
+          "word": "乗車券",
+          "kana": "じょうしゃけん",
+          "romaji": "jōshaken",
+          "meaning": "普通車票"
         }
       ]
     },
@@ -463,6 +475,12 @@
           "kana": "〜ばんのりば",
           "romaji": "~ban noriba",
           "meaning": "〜號乘車處／巴士站牌"
+        },
+        {
+          "word": "ホーム",
+          "kana": "ほーむ",
+          "romaji": "hōmu",
+          "meaning": "月台"
         }
       ]
     },
@@ -617,6 +635,18 @@
           "kana": "とおれません",
           "romaji": "tōremasen",
           "meaning": "過唔到（閘機）"
+        },
+        {
+          "word": "精算機",
+          "kana": "せいさんき",
+          "romaji": "seisanki",
+          "meaning": "補票機／增值機"
+        },
+        {
+          "word": "乗り越しました",
+          "kana": "のりこしました",
+          "romaji": "norikoshimashita",
+          "meaning": "坐過咗站"
         }
       ]
     }

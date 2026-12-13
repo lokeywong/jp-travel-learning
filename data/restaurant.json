@@ -141,6 +141,12 @@
           "kana": "だいじょうぶ",
           "romaji": "daijōbu",
           "meaning": "無問題、可以"
+        },
+        {
+          "word": "カウンター席",
+          "kana": "かうんたーせき",
+          "romaji": "kauntā-seki",
+          "meaning": "吧枱位"
         }
       ]
     },
@@ -217,6 +223,12 @@
           "kana": "わかりません",
           "romaji": "wakarimasen",
           "meaning": "唔明白、唔識"
+        },
+        {
+          "word": "タッチパネル",
+          "kana": "たっちぱねる",
+          "romaji": "tatchi paneru",
+          "meaning": "觸控點餐平板"
         }
       ]
     },
@@ -439,6 +451,12 @@
           "kana": "ちがいます",
           "romaji": "chigaimasu",
           "meaning": "唔同、錯咗"
+        },
+        {
+          "word": "確認",
+          "kana": "かくにん",
+          "romaji": "kakunin",
+          "meaning": "確認、查核"
         }
       ]
     },
@@ -521,6 +539,12 @@
           "kana": "ごちそうさまでした",
           "romaji": "gochisōsama deshita",
           "meaning": "多謝款待（食完飯道謝）"
+        },
+        {
+          "word": "レシート",
+          "kana": "れしーと",
+          "romaji": "reshīto",
+          "meaning": "普通收據"
         }
       ]
     }
