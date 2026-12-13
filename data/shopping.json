@@ -627,7 +627,10 @@
         "問你幾點關門"
       ],
       "answerIndex": 0,
-      "explanation": "「ふくろ（袋）」係結帳高頻詞，問你要唔要膠袋或購物袋。"
+      "explanation": "「ふくろ（袋）」係結帳高頻詞，問你要唔要膠袋或購物袋。",
+      "promptRubyHtml": "結帳時聽到店員問「<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ですか」，佢問緊咩？",
+      "audioRubyHtml": "<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+      "audioRomaji": "Fukuro wa hitsuyō desu ka?"
     },
     {
       "id": "shop_q02",
@@ -640,7 +643,9 @@
         "只剩最後一件"
       ],
       "answerIndex": 0,
-      "explanation": "「売り切れ（うりきれ）」就係賣晒、售罄嘅意思。"
+      "explanation": "「売り切れ（うりきれ）」就係賣晒、售罄嘅意思。",
+      "audioRubyHtml": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありません、<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れです。",
+      "audioRomaji": "Mōshiwake arimasen, urikire desu."
     },
     {
       "id": "shop_q03",
@@ -653,7 +658,10 @@
         "唔好用信用卡"
       ],
       "answerIndex": 0,
-      "explanation": "「開けないで（あけないで）」解「請勿打開」，免稅消耗品離開日本前唔可以拆封。"
+      "explanation": "「開けないで（あけないで）」解「請勿打開」，免稅消耗品離開日本前唔可以拆封。",
+      "promptRubyHtml": "辦理藥妝免稅時，店員講「<ruby>日本<rt>にほん</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>は<ruby>開<rt>あ</rt></ruby>けないでください」，佢提醒你咩？",
+      "audioRubyHtml": "<ruby>日本<rt>にほん</rt></ruby>にいる<ruby>間<rt>あいだ</rt></ruby>は<ruby>開<rt>あ</rt></ruby>けないでください。",
+      "audioRomaji": "Nihon ni iru aida wa akenaide kudasai."
     },
     {
       "id": "shop_q04",
@@ -666,7 +674,23 @@
         "何番線ですか。"
       ],
       "answerIndex": 0,
-      "explanation": "「大丈夫です」喺呢個語境表示「唔使／不用」。"
+      "explanation": "「大丈夫です」喺呢個語境表示「唔使／不用」。",
+      "audioRubyHtml": "<ruby>袋<rt>ふくろ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+      "audioRomaji": "Fukuro wa hitsuyō desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+          "romaji": "Daijōbu desu."
+        },
+        {
+          "rubyHtml": "<ruby>予約<rt>よやく</rt></ruby>しています。",
+          "romaji": "Yoyaku shite imasu."
+        },
+        {
+          "rubyHtml": "<ruby>何番線<rt>なんばんせん</rt></ruby>ですか。",
+          "romaji": "Nan-bansen desu ka?"
+        }
+      ]
     },
     {
       "id": "shop_q05",
@@ -679,7 +703,23 @@
         "別々でお会計お願いします。"
       ],
       "answerIndex": 0,
-      "explanation": "「試着（しちゃく）」係試穿，「〜てもいいですか」解「可唔可以〜」。"
+      "explanation": "「試着（しちゃく）」係試穿，「〜てもいいですか」解「可唔可以〜」。",
+      "audioRubyHtml": "<ruby>何<rt>なに</rt></ruby>かお<ruby>探<rt>さが</rt></ruby>しですか。",
+      "audioRomaji": "Nani ka o-sagashi desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>試着<rt>しちゃく</rt></ruby>してもいいですか。",
+          "romaji": "Sumimasen, shichaku shite mo ii desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、<ruby>免税<rt>めんぜい</rt></ruby>できますか。",
+          "romaji": "Sumimasen, menzei dekimasu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>別々<rt>べつべつ</rt></ruby>でお<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Betsubetsu de o-kaikei onegai shimasu."
+        }
+      ]
     },
     {
       "id": "shop_q06",
@@ -692,7 +732,23 @@
         "もっと大きいサイズはありますか。"
       ],
       "answerIndex": 0,
-      "explanation": "「別々（べつべつ）」解「分開」，加上「お会計お願いします」就係分開埋單。"
+      "explanation": "「別々（べつべつ）」解「分開」，加上「お会計お願いします」就係分開埋單。",
+      "audioRubyHtml": "いらっしゃいませ。",
+      "audioRomaji": "Irasshaimase.",
+      "optionDetails": [
+        {
+          "rubyHtml": "<ruby>別々<rt>べつべつ</rt></ruby>でお<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Betsubetsu de o-kaikei onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>見<rt>み</rt></ruby>ているだけです。",
+          "romaji": "Mite iru dake desu."
+        },
+        {
+          "rubyHtml": "もっと<ruby>大<rt>おお</rt></ruby>きいサイズはありますか。",
+          "romaji": "Motto ōkii saizu wa arimasu ka?"
+        }
+      ]
     },
     {
       "id": "shop_q07",
@@ -703,6 +759,17 @@
       "blocks": [
         "をお願いします。",
         "袋を"
+      ],
+      "targetRubyHtml": "<ruby>袋<rt>ふくろ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
+      "blockDetails": [
+        {
+          "rubyHtml": "をお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "o onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>袋<rt>ふくろ</rt></ruby>を",
+          "romaji": "Fukuro o"
+        }
       ]
     },
     {
@@ -714,6 +781,17 @@
       "blocks": [
         "免税できますか。",
         "すみません、"
+      ],
+      "targetRubyHtml": "すみません、<ruby>免税<rt>めんぜい</rt></ruby>できますか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>免税<rt>めんぜい</rt></ruby>できますか。",
+          "romaji": "menzei dekimasu ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        }
       ]
     },
     {
@@ -727,7 +805,9 @@
         "呢件貨已經做緊半價"
       ],
       "answerIndex": 0,
-      "explanation": "「出ているだけ（只剩擺出嚟嘅）」係日本商店超地道講法，表示架上就係最後存貨。"
+      "explanation": "「出ているだけ（只剩擺出嚟嘅）」係日本商店超地道講法，表示架上就係最後存貨。",
+      "audioRubyHtml": "<ruby>出<rt>で</rt></ruby>ているだけになります。",
+      "audioRomaji": "Dete iru dake ni narimasu."
     },
     {
       "id": "shop_q10",
@@ -740,7 +820,9 @@
         "問你要唔要叮熱"
       ],
       "answerIndex": 1,
-      "explanation": "「レジ袋（れじぶくろ）」就係收銀處嘅購物膠袋，唔要答「大丈夫です」。"
+      "explanation": "「レジ袋（れじぶくろ）」就係收銀處嘅購物膠袋，唔要答「大丈夫です」。",
+      "audioRubyHtml": "レジ<ruby>袋<rt>ぶくろ</rt></ruby>はご<ruby>利用<rt>りよう</rt></ruby>になりますか。",
+      "audioRomaji": "Rejibukuro wa go-riyō ni narimasu ka?"
     },
     {
       "id": "shop_q11",
@@ -753,7 +835,10 @@
         "問你唔入袋、淨係貼張已付款膠紙得唔得"
       ],
       "answerIndex": 2,
-      "explanation": "「テープ（膠紙）」＋「お貼りして（貼上去）」，唔需要膠袋時答「はい、大丈夫です」。"
+      "explanation": "「テープ（膠紙）」＋「お貼りして（貼上去）」，唔需要膠袋時答「はい、大丈夫です」。",
+      "promptRubyHtml": "拎住一兩件細嘢埋單時，店員講「テープをお<ruby>貼<rt>は</rt></ruby>りしてよろしいですか」，意思係？",
+      "audioRubyHtml": "テープをお<ruby>貼<rt>は</rt></ruby>りしてよろしいですか。",
+      "audioRomaji": "Tēpu o o-hari shite yoroshii desu ka?"
     },
     {
       "id": "shop_q12",
@@ -766,7 +851,10 @@
         "請去二樓免稅專櫃結帳"
       ],
       "answerIndex": 0,
-      "explanation": "「在庫（ざいこ）」係存貨，「切らして（缺貨）」，係較禮貌嘅「売り切れ（賣晒）」講法。"
+      "explanation": "「在庫（ざいこ）」係存貨，「切らして（缺貨）」，係較禮貌嘅「売り切れ（賣晒）」講法。",
+      "promptRubyHtml": "問店員有無 M 碼時聽到「あいにく<ruby>在庫<rt>ざいこ</rt></ruby>を<ruby>切<rt>き</rt></ruby>らしておりまして」，代表咩？",
+      "audioRubyHtml": "あいにく<ruby>在庫<rt>ざいこ</rt></ruby>を<ruby>切<rt>き</rt></ruby>らしておりまして。",
+      "audioRomaji": "Ainiku zaiko o kirashite orimashite."
     },
     {
       "id": "shop_q13",
@@ -779,7 +867,23 @@
         "カードでお願いします。"
       ],
       "answerIndex": 1,
-      "explanation": "先講「ありがとうございます（多謝）」再接「見ているだけです（淨係睇下）」，禮貌又自然。"
+      "explanation": "先講「ありがとうございます（多謝）」再接「見ているだけです（淨係睇下）」，禮貌又自然。",
+      "audioRubyHtml": "<ruby>何<rt>なに</rt></ruby>かお<ruby>探<rt>さが</rt></ruby>しですか。",
+      "audioRomaji": "Nani ka o-sagashi desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、これはいくらですか。",
+          "romaji": "Sumimasen, kore wa ikura desu ka?"
+        },
+        {
+          "rubyHtml": "ありがとうございます。<ruby>見<rt>み</rt></ruby>ているだけです。",
+          "romaji": "Arigatō gozaimasu. Mite iru dake desu."
+        },
+        {
+          "rubyHtml": "カードでお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Kādo de onegai shimasu."
+        }
+      ]
     },
     {
       "id": "shop_q14",
@@ -791,6 +895,21 @@
         "いくらですか。",
         "すみません、",
         "これは"
+      ],
+      "targetRubyHtml": "すみません、これはいくらですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "いくらですか。",
+          "romaji": "ikura desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "これは",
+          "romaji": "kore wa"
+        }
       ]
     },
     {
@@ -803,6 +922,21 @@
         "お願いします。",
         "お会計",
         "別々で"
+      ],
+      "targetRubyHtml": "<ruby>別々<rt>べつべつ</rt></ruby>でお<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+      "blockDetails": [
+        {
+          "rubyHtml": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "onegai shimasu."
+        },
+        {
+          "rubyHtml": "お<ruby>会計<rt>かいけい</rt></ruby>",
+          "romaji": "o-kaikei"
+        },
+        {
+          "rubyHtml": "<ruby>別々<rt>べつべつ</rt></ruby>で",
+          "romaji": "Betsubetsu de"
+        }
       ]
     }
   ]

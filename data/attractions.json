@@ -773,7 +773,10 @@
         "想唔想買套票"
       ],
       "answerIndex": 0,
-      "explanation": "「なんじのかい（幾點嘅場次）」係問你想預約邊個時間段入場。"
+      "explanation": "「なんじのかい（幾點嘅場次）」係問你想預約邊個時間段入場。",
+      "promptRubyHtml": "售票員問「<ruby>何時<rt>なんじ</rt></ruby>の<ruby>回<rt>かい</rt></ruby>になさいますか」，佢問緊咩？",
+      "audioRubyHtml": "<ruby>何時<rt>なんじ</rt></ruby>の<ruby>回<rt>かい</rt></ruby>になさいますか。",
+      "audioRomaji": "Nan-ji no kai ni nasaimasu ka?"
     },
     {
       "id": "attr_q02",
@@ -786,7 +789,9 @@
         "下一班船五點開"
       ],
       "answerIndex": 0,
-      "explanation": "「天候（天氣）」＋「中止（暫停／取消）」代表今日無開。"
+      "explanation": "「天候（天氣）」＋「中止（暫停／取消）」代表今日無開。",
+      "audioRubyHtml": "<ruby>天候<rt>てんこう</rt></ruby>のため、<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>です。",
+      "audioRomaji": "Tenkō no tame, honjitsu wa chūshi desu."
     },
     {
       "id": "attr_q03",
@@ -799,7 +804,23 @@
         "再入場できますか。"
       ],
       "answerIndex": 0,
-      "explanation": "「〜から〜まで」解「由幾點至幾點」。"
+      "explanation": "「〜から〜まで」解「由幾點至幾點」。",
+      "audioRubyHtml": "<ruby>何時<rt>なんじ</rt></ruby>の<ruby>回<rt>かい</rt></ruby>になさいますか。",
+      "audioRomaji": "Nan-ji no kai ni nasaimasu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "<ruby>二時<rt>にじ</rt></ruby>から<ruby>三時<rt>さんじ</rt></ruby>まででお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Ni-ji kara san-ji made de onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby><ruby>二人<rt>ふたり</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Otona futari onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>再入場<rt>さいにゅうじょう</rt></ruby>できますか。",
+          "romaji": "Sainyūjō dekimasu ka?"
+        }
+      ]
     },
     {
       "id": "attr_q04",
@@ -812,7 +833,23 @@
         "コインロッカーはどこですか。"
       ],
       "answerIndex": 0,
-      "explanation": "「船は出ていますか」直接問「船有冇開出／行駛」。"
+      "explanation": "「船は出ていますか」直接問「船有冇開出／行駛」。",
+      "audioRubyHtml": "いらっしゃいませ。",
+      "audioRomaji": "Irasshaimase.",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>今日<rt>きょう</rt></ruby>は<ruby>船<rt>ふね</rt></ruby>は<ruby>出<rt>で</rt></ruby>ていますか。",
+          "romaji": "Sumimasen, kyō wa fune wa dete imasu ka?"
+        },
+        {
+          "rubyHtml": "すみません、ここで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか。",
+          "romaji": "Sumimasen, koko de shashin o totte mo ii desu ka?"
+        },
+        {
+          "rubyHtml": "コインロッカーはどこですか。",
+          "romaji": "Koin rokkā wa doko desu ka?"
+        }
+      ]
     },
     {
       "id": "attr_q05",
@@ -825,7 +862,23 @@
         "チケットに引き換えたいです。"
       ],
       "answerIndex": 0,
-      "explanation": "「写真を撮っていただけませんか」係最禮貌自然請人幫手影相嘅講法。"
+      "explanation": "「写真を撮っていただけませんか」係最禮貌自然請人幫手影相嘅講法。",
+      "audioRubyHtml": "こんにちは。",
+      "audioRomaji": "Konnichiwa.",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っていただけませんか。",
+          "romaji": "Sumimasen, shashin o totte itadakemasen ka?"
+        },
+        {
+          "rubyHtml": "すみません、<ruby>予約<rt>よやく</rt></ruby><ruby>画面<rt>がめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。",
+          "romaji": "Sumimasen, yoyaku gamen o misete kudasai."
+        },
+        {
+          "rubyHtml": "チケットに<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えたいです。",
+          "romaji": "Chiketto ni hikikaetai desu."
+        }
+      ]
     },
     {
       "id": "attr_q06",
@@ -837,6 +890,21 @@
         "お願いします。",
         "大人",
         "二人"
+      ],
+      "targetRubyHtml": "<ruby>大人<rt>おとな</rt></ruby><ruby>二人<rt>ふたり</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+      "blockDetails": [
+        {
+          "rubyHtml": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby>",
+          "romaji": "Otona"
+        },
+        {
+          "rubyHtml": "<ruby>二人<rt>ふたり</rt></ruby>",
+          "romaji": "futari"
+        }
       ]
     },
     {
@@ -849,6 +917,21 @@
         "船は出ていますか。",
         "すみません、",
         "今日は"
+      ],
+      "targetRubyHtml": "すみません、<ruby>今日<rt>きょう</rt></ruby>は<ruby>船<rt>ふね</rt></ruby>は<ruby>出<rt>で</rt></ruby>ていますか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>船<rt>ふね</rt></ruby>は<ruby>出<rt>で</rt></ruby>ていますか。",
+          "romaji": "fune wa dete imasu ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "<ruby>今日<rt>きょう</rt></ruby>は",
+          "romaji": "kyō wa"
+        }
       ]
     },
     {
@@ -861,6 +944,21 @@
         "撮っていただけませんか。",
         "すみません、",
         "写真を"
+      ],
+      "targetRubyHtml": "すみません、<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っていただけませんか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>撮<rt>と</rt></ruby>っていただけませんか。",
+          "romaji": "totte itadakemasen ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "<ruby>写真<rt>しゃしん</rt></ruby>を",
+          "romaji": "shashin o"
+        }
       ]
     },
     {
@@ -874,7 +972,9 @@
         "熄咗手機閃光燈"
       ],
       "answerIndex": 0,
-      "explanation": "日本人超常用擬聲詞「ピッと（嗶一聲）」示意掃 QR Code 或拍卡。"
+      "explanation": "日本人超常用擬聲詞「ピッと（嗶一聲）」示意掃 QR Code 或拍卡。",
+      "audioRubyHtml": "こちらにピッとしてください。",
+      "audioRomaji": "Kochira ni pitto shite kudasai."
     },
     {
       "id": "attr_q10",
@@ -887,7 +987,9 @@
         "只可以用手機影相"
       ],
       "answerIndex": 1,
-      "explanation": "日文「ご遠慮ください（請克制／請勿）」係委婉但明確嘅禁止提示，代表入面唔可以影相。"
+      "explanation": "日文「ご遠慮ください（請克制／請勿）」係委婉但明確嘅禁止提示，代表入面唔可以影相。",
+      "audioRubyHtml": "すみません、この<ruby>中<rt>なか</rt></ruby>は<ruby>写真<rt>しゃしん</rt></ruby>をご<ruby>遠慮<rt>えんりょ</rt></ruby>ください。",
+      "audioRomaji": "Sumimasen, kono naka wa shashin o go-enryo kudasai."
     },
     {
       "id": "attr_q11",
@@ -900,7 +1002,9 @@
         "只要留住票尾就可以再入場"
       ],
       "answerIndex": 2,
-      "explanation": "「半券（はんけん）」係票尾，「また入れます（可以再入返嚟）」，千祈唔好掉咗張飛！"
+      "explanation": "「半券（はんけん）」係票尾，「また入れます（可以再入返嚟）」，千祈唔好掉咗張飛！",
+      "audioRubyHtml": "<ruby>半券<rt>はんけん</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていれば、また<ruby>入<rt>はい</rt></ruby>れますよ。",
+      "audioRomaji": "Hanken o motte ireba, mata hairemasu yo."
     },
     {
       "id": "attr_q12",
@@ -913,7 +1017,9 @@
         "今日因落雨已經停航"
       ],
       "answerIndex": 0,
-      "explanation": "「受付（うけつけ）」指接待／售票截止，四點半之後就買唔到飛或入唔到場。"
+      "explanation": "「受付（うけつけ）」指接待／售票截止，四點半之後就買唔到飛或入唔到場。",
+      "audioRubyHtml": "<ruby>受付<rt>うけつけ</rt></ruby>は<ruby>四時半<rt>よじはん</rt></ruby>までなのでお<ruby>気<rt>き</rt></ruby>をつけください。",
+      "audioRomaji": "Uketsuke wa yo-ji han made nanode o-ki o tsuke kudasai."
     },
     {
       "id": "attr_q13",
@@ -926,7 +1032,23 @@
         "すみません、ここで写真を撮ってもいいですか。"
       ],
       "answerIndex": 1,
-      "explanation": "「ネットで予約しました（網上預約咗）」＋「引き換えたいです（想兌換）」最準確。"
+      "explanation": "「ネットで予約しました（網上預約咗）」＋「引き換えたいです（想兌換）」最準確。",
+      "audioRubyHtml": "いらっしゃいませ。",
+      "audioRomaji": "Irasshaimase.",
+      "optionDetails": [
+        {
+          "rubyHtml": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>までですか。",
+          "romaji": "Kyō wa nan-ji made desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、ネットで<ruby>予約<rt>よやく</rt></ruby>しました。チケットに<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えたいです。",
+          "romaji": "Sumimasen, netto de yoyaku shimashita. Chiketto ni hikikaetai desu."
+        },
+        {
+          "rubyHtml": "すみません、ここで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか。",
+          "romaji": "Sumimasen, koko de shashin o totte mo ii desu ka?"
+        }
+      ]
     },
     {
       "id": "attr_q14",
@@ -939,6 +1061,25 @@
         "すみません、",
         "いいですか。",
         "ここで"
+      ],
+      "targetRubyHtml": "すみません、ここで<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>っても",
+          "romaji": "shashin o totte mo"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "いいですか。",
+          "romaji": "ii desu ka?"
+        },
+        {
+          "rubyHtml": "ここで",
+          "romaji": "koko de"
+        }
       ]
     },
     {
@@ -950,6 +1091,17 @@
       "blocks": [
         "何時までですか。",
         "今日は"
+      ],
+      "targetRubyHtml": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>までですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>何時<rt>なんじ</rt></ruby>までですか。",
+          "romaji": "nan-ji made desu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>今日<rt>きょう</rt></ruby>は",
+          "romaji": "kyō wa"
+        }
       ]
     }
   ]

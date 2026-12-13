@@ -633,7 +633,10 @@
         "幾點開車"
       ],
       "answerIndex": 0,
-      "explanation": "「なんまい」係問薄片物件（如車票）有幾多張。"
+      "explanation": "「なんまい」係問薄片物件（如車票）有幾多張。",
+      "promptRubyHtml": "售票員問「<ruby>何枚<rt>なんまい</rt></ruby>ですか」，佢想知咩？",
+      "audioRubyHtml": "<ruby>何枚<rt>なんまい</rt></ruby>ですか。",
+      "audioRomaji": "Nan-mai desu ka?"
     },
     {
       "id": "stat_q02",
@@ -646,7 +649,9 @@
         "呢架車唔停嗰個站"
       ],
       "answerIndex": 0,
-      "explanation": "「乗車券（普通車票）」＋「だけ（淨係）」＋「乗れます（搭得）」，代表唔使額外加錢。"
+      "explanation": "「乗車券（普通車票）」＋「だけ（淨係）」＋「乗れます（搭得）」，代表唔使額外加錢。",
+      "audioRubyHtml": "<ruby>乗車券<rt>じょうしゃけん</rt></ruby>だけで<ruby>乗<rt>の</rt></ruby>れます。",
+      "audioRomaji": "Jōshaken dake de noremasu."
     },
     {
       "id": "stat_q03",
@@ -659,7 +664,10 @@
         "2 號出口"
       ],
       "answerIndex": 0,
-      "explanation": "巴士乘車處通常叫「〜番のりば（〜ばんのりば）」。"
+      "explanation": "巴士乘車處通常叫「〜番のりば（〜ばんのりば）」。",
+      "promptRubyHtml": "問巴士站牌時聽到「<ruby>二番<rt>にばん</rt></ruby>のりばから<ruby>出<rt>で</rt></ruby>ます」，你應該去邊度等車？",
+      "audioRubyHtml": "<ruby>二番<rt>にばん</rt></ruby>のりばから<ruby>出<rt>で</rt></ruby>ます。",
+      "audioRomaji": "Ni-ban noriba kara demasu."
     },
     {
       "id": "stat_q04",
@@ -672,7 +680,23 @@
         "片道でお願いします。"
       ],
       "answerIndex": 0,
-      "explanation": "買飛張數用「〜まい」，兩張大人飛係「大人二枚お願いします」。"
+      "explanation": "買飛張數用「〜まい」，兩張大人飛係「大人二枚お願いします」。",
+      "audioRubyHtml": "<ruby>切符<rt>きっぷ</rt></ruby>は<ruby>何枚<rt>なんまい</rt></ruby>ですか。",
+      "audioRomaji": "Kippu wa nan-mai desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby><ruby>二枚<rt>にまい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Otona ni-mai onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby><ruby>二人<rt>ふたり</rt></ruby>です。",
+          "romaji": "Otona futari desu."
+        },
+        {
+          "rubyHtml": "<ruby>片道<rt>かたみち</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Katamichi de onegai shimasu."
+        }
+      ]
     },
     {
       "id": "stat_q05",
@@ -685,7 +709,23 @@
         "すみません、カードで通れません。"
       ],
       "answerIndex": 0,
-      "explanation": "「特急券が必要ですか」直接問「需唔需要特急券」。"
+      "explanation": "「特急券が必要ですか」直接問「需唔需要特急券」。",
+      "audioRubyHtml": "まもなく<ruby>発車<rt>はっしゃ</rt></ruby>します。",
+      "audioRomaji": "Mamonaku hassha shimasu.",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>特急券<rt>とっきゅうけん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+          "romaji": "Sumimasen, kono densha wa tokkyūken ga hitsuyō desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、Suicaのチャージはどこですか。",
+          "romaji": "Sumimasen, Suica no chāji wa doko desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、カードで<ruby>通<rt>とお</rt></ruby>れません。",
+          "romaji": "Sumimasen, kādo de tōremasen."
+        }
+      ]
     },
     {
       "id": "stat_q06",
@@ -698,7 +738,23 @@
         "博多まで一枚お願いします。"
       ],
       "answerIndex": 0,
-      "explanation": "「カードで通れません」解「用張卡過唔到閘」，簡單直接。"
+      "explanation": "「カードで通れません」解「用張卡過唔到閘」，簡單直接。",
+      "audioRubyHtml": "どうなさいましたか。",
+      "audioRomaji": "Dō nasaimashita ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、カードで<ruby>通<rt>とお</rt></ruby>れません。",
+          "romaji": "Sumimasen, kādo de tōremasen."
+        },
+        {
+          "rubyHtml": "<ruby>指定席<rt>していせき</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Shiteiseki de onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>博多<rt>はかた</rt></ruby>まで<ruby>一枚<rt>いちまい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Hakata made ichi-mai onegai shimasu."
+        }
+      ]
     },
     {
       "id": "stat_q07",
@@ -710,6 +766,21 @@
         "空港行きのバスは",
         "すみません、",
         "何番のりばですか。"
+      ],
+      "targetRubyHtml": "すみません、<ruby>空港<rt>くうこう</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きのバスは<ruby>何番<rt>なんばん</rt></ruby>のりばですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>空港<rt>くうこう</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きのバスは",
+          "romaji": "kūkō-yuki no basu wa"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "<ruby>何番<rt>なんばん</rt></ruby>のりばですか。",
+          "romaji": "nan-ban noriba desu ka?"
+        }
       ]
     },
     {
@@ -722,6 +793,21 @@
         "特急券が必要ですか。",
         "すみません、",
         "この電車は"
+      ],
+      "targetRubyHtml": "すみません、この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>特急券<rt>とっきゅうけん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>特急券<rt>とっきゅうけん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+          "romaji": "tokkyūken ga hitsuyō desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "この<ruby>電車<rt>でんしゃ</rt></ruby>は",
+          "romaji": "kono densha wa"
+        }
       ]
     },
     {
@@ -735,7 +821,9 @@
         "第 3 卡車廂"
       ],
       "answerIndex": 0,
-      "explanation": "除咗「番線」，日本車站亦好常叫月台做「ホーム（Home）」，「三番ホーム」即 3 號月台。"
+      "explanation": "除咗「番線」，日本車站亦好常叫月台做「ホーム（Home）」，「三番ホーム」即 3 號月台。",
+      "audioRubyHtml": "<ruby>三番<rt>さんばん</rt></ruby>ホームから<ruby>出<rt>で</rt></ruby>ますよ。",
+      "audioRomaji": "San-ban hōmu kara demasu yo."
     },
     {
       "id": "stat_q10",
@@ -748,7 +836,9 @@
         "呢個站唔收紙飛"
       ],
       "answerIndex": 1,
-      "explanation": "「チャージ（增值額／餘額）」＋「足りない（唔夠）」，去精算機入返錢就出到閘。"
+      "explanation": "「チャージ（增值額／餘額）」＋「足りない（唔夠）」，去精算機入返錢就出到閘。",
+      "audioRubyHtml": "チャージが<ruby>足<rt>た</rt></ruby>りないみたいですね。",
+      "audioRomaji": "Chāji ga tarinai mitai desu ne."
     },
     {
       "id": "stat_q11",
@@ -761,7 +851,9 @@
         "唔使特急券，就咁上車就搭得"
       ],
       "answerIndex": 2,
-      "explanation": "「いりません（唔需要）」＋「そのまま乗れます（就咁搭得）」，可以放心直接上車。"
+      "explanation": "「いりません（唔需要）」＋「そのまま乗れます（就咁搭得）」，可以放心直接上車。",
+      "audioRubyHtml": "<ruby>特急券<rt>とっきゅうけん</rt></ruby>はいりませんよ。そのまま<ruby>乗<rt>の</rt></ruby>れます。",
+      "audioRomaji": "Tokkyūken wa irimasen yo. Sono mama noremasu."
     },
     {
       "id": "stat_q12",
@@ -774,7 +866,10 @@
         "確認係咪坐過站"
       ],
       "answerIndex": 0,
-      "explanation": "「片道（かたみち）」係單程，「よろしいですか」係確認「可以嗎？」。"
+      "explanation": "「片道（かたみち）」係單程，「よろしいですか」係確認「可以嗎？」。",
+      "promptRubyHtml": "買車票時聽到站員簡短問「<ruby>片道<rt>かたみち</rt></ruby>でよろしいですか」，佢確認緊咩？",
+      "audioRubyHtml": "<ruby>片道<rt>かたみち</rt></ruby>でよろしいですか。",
+      "audioRomaji": "Katamichi de yoroshii desu ka?"
     },
     {
       "id": "stat_q13",
@@ -787,7 +882,23 @@
         "自由席でお願いします。"
       ],
       "answerIndex": 1,
-      "explanation": "「チャージ（Charge）」就係增值，「〜はどこですか」係問「喺邊度？」。"
+      "explanation": "「チャージ（Charge）」就係增值，「〜はどこですか」係問「喺邊度？」。",
+      "audioRubyHtml": "<ruby>何<rt>なに</rt></ruby>かお<ruby>困<rt>こま</rt></ruby>りですか。",
+      "audioRomaji": "Nani ka o-komari desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>しました。",
+          "romaji": "Sumimasen, norikoshimashita."
+        },
+        {
+          "rubyHtml": "すみません、Suicaのチャージはどこですか。",
+          "romaji": "Sumimasen, Suica no chāji wa doko desu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>自由席<rt>じゆうせき</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Jiyūseki de onegai shimasu."
+        }
+      ]
     },
     {
       "id": "stat_q14",
@@ -799,6 +910,21 @@
         "何番線ですか。",
         "すみません、",
         "熊本行きは"
+      ],
+      "targetRubyHtml": "すみません、<ruby>熊本<rt>くまもと</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きは<ruby>何番線<rt>なんばんせん</rt></ruby>ですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>何番線<rt>なんばんせん</rt></ruby>ですか。",
+          "romaji": "nan-bansen desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "<ruby>熊本<rt>くまもと</rt></ruby><ruby>行<rt>ゆ</rt></ruby>きは",
+          "romaji": "Kumamoto-yuki wa"
+        }
       ]
     },
     {
@@ -811,6 +937,21 @@
         "通れません。",
         "カードで",
         "すみません、"
+      ],
+      "targetRubyHtml": "すみません、カードで<ruby>通<rt>とお</rt></ruby>れません。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>通<rt>とお</rt></ruby>れません。",
+          "romaji": "tōremasen."
+        },
+        {
+          "rubyHtml": "カードで",
+          "romaji": "kādo de"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        }
       ]
     }
   ]

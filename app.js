@@ -141,8 +141,16 @@
     return arr;
   }
 
-  function buildShuffledBlocks(blocks, targetPlainJa) {
-    const indexed = blocks.map((text, origIdx) => ({ id: origIdx, text }));
+  function buildShuffledBlocks(blocks, targetPlainJa, blockDetails = []) {
+    const indexed = blocks.map((text, origIdx) => {
+      const detail = Array.isArray(blockDetails) ? blockDetails[origIdx] : null;
+      return {
+        id: origIdx,
+        text,
+        rubyHtml: detail && detail.rubyHtml ? detail.rubyHtml : '',
+        romaji: detail && detail.romaji ? detail.romaji : '',
+      };
+    });
     if (indexed.length <= 1) return indexed;
     let shuffled = shuffleArray(indexed);
     // 盡量避免洗牌後剛好與正確答案順序完全一致
@@ -471,6 +479,7 @@
       isCorrect: null,
       chosenIndex: null,
       wrongBookNotice: '',
+      showHint: false,
       displayOptions: [],
       correctDisplayIndex: 0,
       shuffledBlocks: [],
@@ -479,12 +488,21 @@
     };
 
     if ((quiz.type === 'listening' || quiz.type === 'response' || quiz.type === 'vocab') && Array.isArray(quiz.options)) {
-      const indexed = quiz.options.map((text, origIdx) => ({ text, origIdx }));
+      const details = Array.isArray(quiz.optionDetails) ? quiz.optionDetails : [];
+      const indexed = quiz.options.map((text, origIdx) => {
+        const d = details[origIdx] || null;
+        return {
+          text,
+          rubyHtml: d && d.rubyHtml ? d.rubyHtml : '',
+          romaji: d && d.romaji ? d.romaji : '',
+          origIdx,
+        };
+      });
       const shuffled = shuffleArray(indexed);
-      item.displayOptions = shuffled.map((o) => o.text);
+      item.displayOptions = shuffled.map(({ text, rubyHtml, romaji }) => ({ text, rubyHtml, romaji }));
       item.correctDisplayIndex = shuffled.findIndex((o) => o.origIdx === quiz.answerIndex);
     } else if (quiz.type === 'reorder' && Array.isArray(quiz.blocks)) {
-      item.shuffledBlocks = buildShuffledBlocks(quiz.blocks, quiz.targetPlainJa);
+      item.shuffledBlocks = buildShuffledBlocks(quiz.blocks, quiz.targetPlainJa, quiz.blockDetails || []);
     }
 
     return item;
@@ -514,10 +532,23 @@
     return picked;
   }
 
+  function pickDistinctDistractorObjects(candidates, excludeKeyValues, count) {
+    const seen = new Set(excludeKeyValues.map((v) => String(v || '').trim()));
+    const picked = [];
+    for (const cand of shuffleArray(candidates)) {
+      const key = String(cand.text || '').trim();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      picked.push(cand);
+      if (picked.length >= count) break;
+    }
+    return picked;
+  }
+
   function buildDynamicQuestionPool(targetScenarios) {
     const allScenarios = state.scenarios;
     const allStaffCantonese = [];
-    const allTouristPlainJa = [];
+    const allTouristItems = [];
     const allKeywordMeanings = [];
 
     for (const sc of allScenarios) {
@@ -529,7 +560,15 @@
           }
         }
         for (const tv of dlg.touristVariations || []) {
-          if (tv.plainJa) allTouristPlainJa.push({ text: tv.plainJa, scenarioId: sc.scenarioId, dialogueId: dlg.id });
+          if (tv.plainJa) {
+            allTouristItems.push({
+              text: tv.plainJa,
+              rubyHtml: tv.rubyHtml || tv.plainJa,
+              romaji: tv.romaji || '',
+              scenarioId: sc.scenarioId,
+              dialogueId: dlg.id,
+            });
+          }
         }
         for (const kw of dlg.keywords || []) {
           if (kw.meaning) allKeywordMeanings.push({ text: kw.meaning, scenarioId: sc.scenarioId, word: kw.word });
@@ -568,8 +607,8 @@
                 isDynamic: true,
                 promptCantonese: `聽當地人呢句「${ph.label || sv.style}」，佢意思係咩？`,
                 audioText: ph.plainJa,
-                rubyHtml: ph.rubyHtml || '',
-                romaji: ph.romaji || '',
+                audioRubyHtml: ph.rubyHtml || ph.plainJa,
+                audioRomaji: ph.romaji || '',
                 options: [ph.cantonese, ...distractors],
                 answerIndex: 0,
                 explanation: ph.listeningTip || `原文「${ph.plainJa}」解「${ph.cantonese}」。`,
@@ -578,19 +617,15 @@
           });
         });
 
-        // 2) 情景回應題（由對話變化生成）
+        // 2) 情景回應題（由對話變化生成，附完整假名與羅馬拼音）
         const touristVars = dlg.touristVariations || [];
         const firstStaff = variants[0];
         touristVars.forEach((tv, tvIdx) => {
           if (!tv.plainJa || !tv.cantonese) return;
-          const sameScResp = allTouristPlainJa
-            .filter((c) => c.scenarioId === sc.scenarioId && c.dialogueId !== dlg.id)
-            .map((c) => c.text);
-          const otherScResp = allTouristPlainJa
-            .filter((c) => c.scenarioId !== sc.scenarioId)
-            .map((c) => c.text);
+          const sameScResp = allTouristItems.filter((c) => c.scenarioId === sc.scenarioId && c.dialogueId !== dlg.id);
+          const otherScResp = allTouristItems.filter((c) => c.scenarioId !== sc.scenarioId);
 
-          const distractors = pickDistinctDistractors([...sameScResp, ...otherScResp], [tv.plainJa], 2);
+          const distractors = pickDistinctDistractorObjects([...sameScResp, ...otherScResp], [tv.plainJa], 2);
           if (distractors.length < 2) return;
 
           const staffPool = firstStaff && Array.isArray(firstStaff.phrasings) && firstStaff.phrasings.length > 0
@@ -600,6 +635,11 @@
             : [];
           const pickedStaff = staffPool.length > 0 ? staffPool[tvIdx % staffPool.length] : null;
 
+          const optionObjs = [
+            { text: tv.plainJa, rubyHtml: tv.rubyHtml || tv.plainJa, romaji: tv.romaji || '' },
+            ...distractors,
+          ];
+
           dynamicEntries.push({
             scenario: sc,
             quiz: {
@@ -608,7 +648,10 @@
               isDynamic: true,
               promptCantonese: `情境「${dlg.situation}」：想禮貌表達「${tv.cantonese}」，應該講邊句？`,
               audioText: pickedStaff ? pickedStaff.plainJa : dlg.situation,
-              options: [tv.plainJa, ...distractors],
+              audioRubyHtml: pickedStaff ? (pickedStaff.rubyHtml || pickedStaff.plainJa) : '',
+              audioRomaji: pickedStaff ? (pickedStaff.romaji || '') : '',
+              options: optionObjs.map((o) => o.text),
+              optionDetails: optionObjs.map((o) => ({ rubyHtml: o.rubyHtml, romaji: o.romaji })),
               answerIndex: 0,
               explanation: tv.politeNote || `「${tv.plainJa}（${tv.romaji}）」解「${tv.cantonese}」。`,
             },
@@ -630,6 +673,11 @@
           const distractors = pickDistinctDistractors([...sameScKw, ...otherScKw], [kw.meaning], 2);
           if (distractors.length < 2) return;
 
+          const hasKanji = /[\u4e00-\u9faf]/.test(kw.word);
+          const vocabRuby = hasKanji && kw.kana && kw.kana !== kw.word
+            ? `<ruby>${kw.word}<rt>${kw.kana}</rt></ruby>`
+            : kw.word;
+
           dynamicEntries.push({
             scenario: sc,
             quiz: {
@@ -638,9 +686,10 @@
               isDynamic: true,
               promptCantonese: '聽呢個旅遊高頻關鍵詞，佢解咩意思？',
               audioText: speechText,
+              audioRubyHtml: vocabRuby,
+              audioRomaji: kw.romaji || '',
               vocabWord: kw.word,
               vocabKana: kw.kana,
-              romaji: kw.romaji,
               options: [kw.meaning, ...distractors],
               answerIndex: 0,
               explanation: `「${kw.word}（${kw.kana} / ${kw.romaji}）」意思係「${kw.meaning}」。`,
@@ -1480,42 +1529,69 @@
     let bodyHtml = '';
 
     if (quiz.type === 'listening' || quiz.type === 'response' || quiz.type === 'vocab') {
-      const options = item.displayOptions.length ? item.displayOptions : (quiz.options || []);
+      const options = item.displayOptions.length
+        ? item.displayOptions
+        : (quiz.options || []).map((text) => ({ text, rubyHtml: '', romaji: '' }));
+
+      const audioRuby = quiz.audioRubyHtml || quiz.rubyHtml || '';
+      const audioRomaji = quiz.audioRomaji || quiz.romaji || '';
+      const showAudioTextNow = quiz.type === 'response' || item.answered || item.showHint;
+
       const audioSection =
         quiz.type === 'listening' || quiz.type === 'vocab'
           ? `
             <div class="quiz-audio-box">
-              <div>
-                <div class="quiz-audio-box__text">${
-                  item.answered
-                    ? quiz.rubyHtml
-                      ? sanitizeRubyHtml(quiz.rubyHtml)
-                      : escapeHtml(quiz.vocabWord || quiz.audioText)
-                    : quiz.type === 'vocab'
-                    ? '點擊右側按鈕聆聽單字讀音'
-                    : '點擊右側按鈕聆聽當地人日文語音'
-                }</div>
+              <div class="quiz-audio-box__content">
                 ${
-                  item.answered && quiz.romaji
-                    ? `<div class="romaji-text">${escapeHtml(quiz.romaji)}</div>`
+                  showAudioTextNow
+                    ? `
+                      <div class="quiz-audio-box__text quiz-ja-ruby">${
+                        audioRuby ? sanitizeRubyHtml(audioRuby) : escapeHtml(quiz.vocabWord || quiz.audioText)
+                      }</div>
+                      ${audioRomaji ? `<div class="romaji-text">${escapeHtml(audioRomaji)}</div>` : ''}
+                    `
+                    : `
+                      <div class="quiz-audio-box__placeholder">${
+                        quiz.type === 'vocab' ? '點擊播放聆聽單字讀音（或點「睇提示」顯示假名與拼音）' : '點擊播放聆聽當地人語音（或點「睇提示」顯示假名與拼音）'
+                      }</div>
+                    `
+                }
+              </div>
+              <div class="quiz-audio-box__actions">
+                <button
+                  type="button"
+                  class="btn btn--speak"
+                  data-action="speak"
+                  data-text="${escapeHtml(quiz.audioText)}"
+                >
+                  🔊 播放（${state.speechRate === 0.7 ? '0.7x' : '1.0x'}）
+                </button>
+                ${
+                  !item.answered
+                    ? `
+                      <button
+                        type="button"
+                        class="btn ${item.showHint ? 'btn--soft-wood' : ''}"
+                        data-action="toggle-quiz-hint"
+                        data-scope="${scope}"
+                        aria-pressed="${item.showHint}"
+                      >
+                        ${item.showHint ? '🙈 隱藏日文' : '👀 睇假名／拼音'}
+                      </button>
+                    `
                     : ''
                 }
               </div>
-              <button
-                type="button"
-                class="btn btn--speak"
-                data-action="speak"
-                data-text="${escapeHtml(quiz.audioText)}"
-              >
-                🔊 播放語音（${state.speechRate === 0.7 ? '0.7x' : '1.0x'}）
-              </button>
             </div>
           `
           : `
             <div class="quiz-audio-box">
-              <div>
+              <div class="quiz-audio-box__content">
                 <div style="font-size:0.78rem;color:var(--fuji-blue-dark);font-weight:600;margin-bottom:2px;">情境語音</div>
-                <div class="quiz-audio-box__text">${escapeHtml(quiz.audioText)}</div>
+                <div class="quiz-audio-box__text quiz-ja-ruby">${
+                  audioRuby ? sanitizeRubyHtml(audioRuby) : escapeHtml(quiz.audioText)
+                }</div>
+                ${audioRomaji ? `<div class="romaji-text">${escapeHtml(audioRomaji)}</div>` : ''}
               </div>
               <button
                 type="button"
@@ -1536,6 +1612,15 @@
             if (optIdx === item.correctDisplayIndex) cls += ' is-correct';
             else if (optIdx === item.chosenIndex) cls += ' is-wrong';
           }
+          const optionInner = opt.rubyHtml
+            ? `
+              <span class="quiz-option__body">
+                <span class="quiz-option__ja quiz-ja-ruby">${sanitizeRubyHtml(opt.rubyHtml)}</span>
+                ${opt.romaji ? `<span class="quiz-option__romaji romaji-text">${escapeHtml(opt.romaji)}</span>` : ''}
+              </span>
+            `
+            : `<span>${escapeHtml(opt.text)}</span>`;
+
           return `
             <button
               type="button"
@@ -1546,7 +1631,7 @@
               ${item.answered ? 'disabled' : ''}
             >
               <span class="quiz-option__idx">${optionLetters[optIdx] || optIdx + 1}</span>
-              <span>${escapeHtml(opt)}</span>
+              ${optionInner}
             </button>
           `;
         })
@@ -1560,6 +1645,11 @@
       const selectedBlocks = item.selectedBlockIds
         .map((bid) => item.shuffledBlocks.find((b) => b.id === bid))
         .filter(Boolean);
+
+      const renderBlockInner = (b) => `
+        <span class="reorder-chip__ja quiz-ja-ruby">${b.rubyHtml ? sanitizeRubyHtml(b.rubyHtml) : escapeHtml(b.text)}</span>
+        ${b.romaji ? `<span class="reorder-chip__romaji romaji-text">${escapeHtml(b.romaji)}</span>` : ''}
+      `;
 
       const dropzoneHtml =
         selectedBlocks.length === 0
@@ -1578,7 +1668,7 @@
                   ${item.answered ? 'disabled' : ''}
                   aria-label="退回字塊 ${escapeHtml(b.text)}"
                 >
-                  ${escapeHtml(b.text)}
+                  ${renderBlockInner(b)}
                 </button>
               `
                 )
@@ -1598,7 +1688,7 @@
               data-block-id="${b.id}"
               ${used || item.answered ? 'disabled' : ''}
             >
-              ${escapeHtml(b.text)}
+              ${renderBlockInner(b)}
             </button>
           `;
         })
@@ -1641,13 +1731,21 @@
       const fbClass = item.isCorrect ? 'quiz-feedback--correct' : 'quiz-feedback--wrong';
       const headText = item.isCorrect ? '✓ 答對了！' : '✕ 再試試看，留意正確講法：';
 
-      const correctOptionText = item.displayOptions[item.correctDisplayIndex] || (quiz.options ? quiz.options[quiz.answerIndex] : '');
+      const correctOpt = item.displayOptions[item.correctDisplayIndex] || null;
+      const correctOptionText = correctOpt ? correctOpt.text : (quiz.options ? quiz.options[quiz.answerIndex] : '');
+      const correctOptionRuby = correctOpt && correctOpt.rubyHtml ? correctOpt.rubyHtml : '';
+      const correctOptionRomaji = correctOpt && correctOpt.romaji ? correctOpt.romaji : '';
+      const audioRubyFb = quiz.audioRubyHtml || quiz.rubyHtml || '';
+      const audioRomajiFb = quiz.audioRomaji || quiz.romaji || '';
+
       const targetBlock =
         quiz.type === 'reorder'
           ? `
             <div class="quiz-feedback__target">
               <div>
-                <div class="quiz-feedback__ja">${escapeHtml(quiz.targetPlainJa)}</div>
+                <div class="quiz-feedback__ja quiz-ja-ruby">${
+                  quiz.targetRubyHtml ? sanitizeRubyHtml(quiz.targetRubyHtml) : escapeHtml(quiz.targetPlainJa)
+                }</div>
                 <div class="romaji-text ${item.isCorrect ? '' : 'romaji-text--always'}">${escapeHtml(quiz.targetRomaji || '')}</div>
               </div>
               <button type="button" class="btn btn--speak" data-action="speak" data-text="${escapeHtml(quiz.targetPlainJa)}">🔊 朗讀</button>
@@ -1658,7 +1756,10 @@
             <div class="quiz-feedback__target">
               <div>
                 <div style="font-size:0.78rem;color:var(--ink-secondary);">正確回應</div>
-                <div class="quiz-feedback__ja">${escapeHtml(correctOptionText)}</div>
+                <div class="quiz-feedback__ja quiz-ja-ruby">${
+                  correctOptionRuby ? sanitizeRubyHtml(correctOptionRuby) : escapeHtml(correctOptionText)
+                }</div>
+                ${correctOptionRomaji ? `<div class="romaji-text">${escapeHtml(correctOptionRomaji)}</div>` : ''}
               </div>
               <button type="button" class="btn btn--speak" data-action="speak" data-text="${escapeHtml(correctOptionText)}">🔊 朗讀</button>
             </div>
@@ -1667,8 +1768,10 @@
             <div class="quiz-feedback__target">
               <div>
                 <div style="font-size:0.78rem;color:var(--ink-secondary);">原文與讀音</div>
-                <div class="quiz-feedback__ja">${quiz.rubyHtml ? sanitizeRubyHtml(quiz.rubyHtml) : escapeHtml(quiz.vocabWord || quiz.audioText)}</div>
-                ${quiz.romaji ? `<div class="romaji-text">${escapeHtml(quiz.romaji)}</div>` : ''}
+                <div class="quiz-feedback__ja quiz-ja-ruby">${
+                  audioRubyFb ? sanitizeRubyHtml(audioRubyFb) : escapeHtml(quiz.vocabWord || quiz.audioText)
+                }</div>
+                ${audioRomajiFb ? `<div class="romaji-text">${escapeHtml(audioRomajiFb)}</div>` : ''}
               </div>
               <button type="button" class="btn btn--speak" data-action="speak" data-text="${escapeHtml(quiz.audioText)}">🔊 再聽一次</button>
             </div>
@@ -1769,7 +1872,7 @@
 
         ${!session.isEndless ? `<div class="quiz-progress-dots" aria-label="題目進度">${dotsHtml}</div>` : ''}
 
-        <h2 class="quiz-prompt">${escapeHtml(quiz.promptCantonese)}</h2>
+        <h2 class="quiz-prompt">${quiz.promptRubyHtml ? sanitizeRubyHtml(quiz.promptRubyHtml) : escapeHtml(quiz.promptCantonese)}</h2>
 
         ${bodyHtml}
         ${feedbackHtml}
@@ -2256,6 +2359,17 @@
         if (state.reviewTab === 'mistakes') {
           ensureReviewQuizSession(true);
         }
+        render();
+        break;
+      }
+
+      case 'toggle-quiz-hint': {
+        const scope = btn.getAttribute('data-scope');
+        const session = getSessionByScope(scope);
+        if (!session) break;
+        const item = session.entries[session.currentIndex];
+        if (!item) break;
+        item.showHint = !item.showHint;
         render();
         break;
       }

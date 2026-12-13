@@ -537,7 +537,9 @@
         "請問幾點埋單？"
       ],
       "answerIndex": 0,
-      "explanation": "就算店員用「お何人ですか」而唔係「何名様」，核心都係問人數。"
+      "explanation": "就算店員用「お何人ですか」而唔係「何名様」，核心都係問人數。",
+      "audioRubyHtml": "お<ruby>何人<rt>なんにん</rt></ruby>ですか。",
+      "audioRomaji": "O-nan-nin desu ka?"
     },
     {
       "id": "rest_q02",
@@ -550,7 +552,9 @@
         "需要收據嗎"
       ],
       "answerIndex": 0,
-      "explanation": "「現金（げんきん）」係現金，「のみ」係「只限」，即係唔收信用卡或 IC 卡。"
+      "explanation": "「現金（げんきん）」係現金，「のみ」係「只限」，即係唔收信用卡或 IC 卡。",
+      "audioRubyHtml": "<ruby>現金<rt>げんきん</rt></ruby>のみとなります。",
+      "audioRomaji": "Genkin nomi to narimasu."
     },
     {
       "id": "rest_q03",
@@ -563,7 +567,23 @@
         "すみません、メニューください。"
       ],
       "answerIndex": 0,
-      "explanation": "「いいえ」表示無預約，接住「二人です」直接講人數，簡短又清楚。"
+      "explanation": "「いいえ」表示無預約，接住「二人です」直接講人數，簡短又清楚。",
+      "audioRubyHtml": "ご<ruby>予約<rt>よやく</rt></ruby>はありますか。",
+      "audioRomaji": "Go-yoyaku wa arimasu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "いいえ、<ruby>二人<rt>ふたり</rt></ruby>です。",
+          "romaji": "Iie, futari desu."
+        },
+        {
+          "rubyHtml": "はい、お<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Hai, o-kaikei onegaishimasu."
+        },
+        {
+          "rubyHtml": "すみません、メニューください。",
+          "romaji": "Sumimasen, menyū kudasai."
+        }
+      ]
     },
     {
       "id": "rest_q04",
@@ -576,7 +596,23 @@
         "すみません、取り皿を二枚ください。"
       ],
       "answerIndex": 0,
-      "explanation": "「写真（しゃしん）」係相片，「〜はありますか」係問「有無〜？」。"
+      "explanation": "「写真（しゃしん）」係相片，「〜はありますか」係問「有無〜？」。",
+      "audioRubyHtml": "こちらがメニューです。",
+      "audioRomaji": "Kochira ga menyū desu.",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>写真<rt>しゃしん</rt></ruby>のメニューはありますか。",
+          "romaji": "Sumimasen, shashin no menyū wa arimasu ka?"
+        },
+        {
+          "rubyHtml": "すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>と<ruby>違<rt>ちが</rt></ruby>います。",
+          "romaji": "Sumimasen, chūmon to chigaimasu."
+        },
+        {
+          "rubyHtml": "すみません、<ruby>取<rt>と</rt></ruby>り<ruby>皿<rt>ざら</rt></ruby>を<ruby>二枚<rt>にまい</rt></ruby>ください。",
+          "romaji": "Sumimasen, torizara o ni-mai kudasai."
+        }
+      ]
     },
     {
       "id": "rest_q05",
@@ -589,7 +625,23 @@
         "はい、大丈夫です。"
       ],
       "answerIndex": 0,
-      "explanation": "「注文と違います」解「同我點嘅唔同」，店員聽完就會幫你確認同更換。"
+      "explanation": "「注文と違います」解「同我點嘅唔同」，店員聽完就會幫你確認同更換。",
+      "audioRubyHtml": "お<ruby>待<rt>ま</rt></ruby>たせいたしました。",
+      "audioRomaji": "O-matase itashimashita.",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>と<ruby>違<rt>ちが</rt></ruby>います。",
+          "romaji": "Sumimasen, chūmon to chigaimasu."
+        },
+        {
+          "rubyHtml": "すみません、お<ruby>水<rt>みず</rt></ruby>ください。",
+          "romaji": "Sumimasen, o-mizu kudasai."
+        },
+        {
+          "rubyHtml": "はい、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+          "romaji": "Hai, daijōbu desu."
+        }
+      ]
     },
     {
       "id": "rest_q06",
@@ -600,6 +652,17 @@
       "blocks": [
         "二人です。",
         "すみません、"
+      ],
+      "targetRubyHtml": "すみません、<ruby>二人<rt>ふたり</rt></ruby>です。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>二人<rt>ふたり</rt></ruby>です。",
+          "romaji": "futari desu."
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        }
       ]
     },
     {
@@ -612,6 +675,21 @@
         "取り皿を",
         "二枚ください。",
         "すみません、"
+      ],
+      "targetRubyHtml": "すみません、<ruby>取<rt>と</rt></ruby>り<ruby>皿<rt>ざら</rt></ruby>を<ruby>二枚<rt>にまい</rt></ruby>ください。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>取<rt>と</rt></ruby>り<ruby>皿<rt>ざら</rt></ruby>を",
+          "romaji": "torizara o"
+        },
+        {
+          "rubyHtml": "<ruby>二枚<rt>にまい</rt></ruby>ください。",
+          "romaji": "ni-mai kudasai."
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        }
       ]
     },
     {
@@ -623,6 +701,17 @@
       "blocks": [
         "使えますか。",
         "Suicaは"
+      ],
+      "targetRubyHtml": "Suicaは<ruby>使<rt>つか</rt></ruby>えますか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>使<rt>つか</rt></ruby>えますか。",
+          "romaji": "tsukaemasu ka?"
+        },
+        {
+          "rubyHtml": "Suicaは",
+          "romaji": "Suica wa"
+        }
       ]
     },
     {
@@ -636,7 +725,9 @@
         "請問要唔要收據？"
       ],
       "answerIndex": 0,
-      "explanation": "「カウンター（Counter）」係吧枱位，「でもよろしいですか」即係問你接唔接受。"
+      "explanation": "「カウンター（Counter）」係吧枱位，「でもよろしいですか」即係問你接唔接受。",
+      "audioRubyHtml": "カウンター<ruby>席<rt>せき</rt></ruby>でもよろしいですか。",
+      "audioRomaji": "Kauntā-seki demo yoroshii desu ka?"
     },
     {
       "id": "rest_q10",
@@ -649,7 +740,9 @@
         "請先喺門口買食券"
       ],
       "answerIndex": 1,
-      "explanation": "「タッチパネル（Touch panel）」係平板電腦，「ご注文（ちゅうもん）」係點餐落單。"
+      "explanation": "「タッチパネル（Touch panel）」係平板電腦，「ご注文（ちゅうもん）」係點餐落單。",
+      "audioRubyHtml": "タッチパネルでご<ruby>注文<rt>ちゅうもん</rt></ruby>ください。",
+      "audioRomaji": "Tatchi paneru de go-chūmon kudasai."
     },
     {
       "id": "rest_q11",
@@ -662,7 +755,9 @@
         "廚房依家整緊㗎喇"
       ],
       "answerIndex": 2,
-      "explanation": "捉住「お作り（整／製作）」就知道廚房仲煮緊，好快會上。"
+      "explanation": "捉住「お作り（整／製作）」就知道廚房仲煮緊，好快會上。",
+      "audioRubyHtml": "ただいまお<ruby>作<rt>つく</rt></ruby>りしております。",
+      "audioRomaji": "Tadaima o-tsukuri shite orimasu."
     },
     {
       "id": "rest_q12",
@@ -675,7 +770,23 @@
         "すみません、これはまだですか。"
       ],
       "answerIndex": 1,
-      "explanation": "「食物名＋ぬき（抜き）」即係走某樣配料，走蔥就係「ネギぬき」。"
+      "explanation": "「食物名＋ぬき（抜き）」即係走某樣配料，走蔥就係「ネギぬき」。",
+      "audioRubyHtml": "ご<ruby>注文<rt>ちゅうもん</rt></ruby>はお<ruby>決<rt>き</rt></ruby>まりですか。",
+      "audioRomaji": "Go-chūmon wa o-kimari desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、お<ruby>水<rt>みず</rt></ruby>をください。",
+          "romaji": "Sumimasen, o-mizu o kudasai."
+        },
+        {
+          "rubyHtml": "すみません、ネギぬきでお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Sumimasen, negi-nuki de onegaishimasu."
+        },
+        {
+          "rubyHtml": "すみません、これはまだですか。",
+          "romaji": "Sumimasen, kore wa mada desu ka?"
+        }
+      ]
     },
     {
       "id": "rest_q13",
@@ -688,7 +799,23 @@
         "はい、予約した陳です。"
       ],
       "answerIndex": 0,
-      "explanation": "「アイス（Iced 凍）」＋「氷少なめ（こおりすくなめ・少冰）」係超實用飲品要求。"
+      "explanation": "「アイス（Iced 凍）」＋「氷少なめ（こおりすくなめ・少冰）」係超實用飲品要求。",
+      "audioRubyHtml": "アイスとホット、どちらになさいますか。",
+      "audioRomaji": "Aisu to hotto, dochira ni nasaimasu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "アイスで、<ruby>氷<rt>こおり</rt></ruby><ruby>少<rt>すく</rt></ruby>なめでお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Aisu de, kōri sukuname de onegaishimasu."
+        },
+        {
+          "rubyHtml": "すみません、お<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Sumimasen, o-kaikei onegaishimasu."
+        },
+        {
+          "rubyHtml": "はい、<ruby>予約<rt>よやく</rt></ruby>した<ruby>陳<rt>ちん</rt></ruby>です。",
+          "romaji": "Hai, yoyaku shita Chin desu."
+        }
+      ]
     },
     {
       "id": "rest_q14",
@@ -700,6 +827,21 @@
         "まだですか。",
         "すみません、",
         "これは"
+      ],
+      "targetRubyHtml": "すみません、これはまだですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "まだですか。",
+          "romaji": "mada desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "これは",
+          "romaji": "kore wa"
+        }
       ]
     },
     {
@@ -712,6 +854,21 @@
         "お願いします。",
         "お会計",
         "すみません、"
+      ],
+      "targetRubyHtml": "すみません、お<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+      "blockDetails": [
+        {
+          "rubyHtml": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "onegai shimasu."
+        },
+        {
+          "rubyHtml": "お<ruby>会計<rt>かいけい</rt></ruby>",
+          "romaji": "o-kaikei"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        }
       ]
     }
   ]

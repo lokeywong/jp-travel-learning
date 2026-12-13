@@ -787,7 +787,9 @@
         "問幾點食早餐"
       ],
       "answerIndex": 0,
-      "explanation": "「にもつ（行李）」＋「あずかり（寄存）」係問幫唔幫手寄存行李。"
+      "explanation": "「にもつ（行李）」＋「あずかり（寄存）」係問幫唔幫手寄存行李。",
+      "audioRubyHtml": "<ruby>荷物<rt>にもつ</rt></ruby>をお<ruby>預<rt>あず</rt></ruby>かりしましょうか。",
+      "audioRomaji": "Nimotsu o o-azukari shimashō ka?"
     },
     {
       "id": "hotel_q02",
@@ -800,7 +802,9 @@
         "拎返寄存行李"
       ],
       "answerIndex": 0,
-      "explanation": "聽到「パスポート（Passport）」就知職員想睇你嘅護照。"
+      "explanation": "聽到「パスポート（Passport）」就知職員想睇你嘅護照。",
+      "audioRubyHtml": "パスポートを<ruby>見<rt>み</rt></ruby>せていただけますか。",
+      "audioRomaji": "Pasupōto o misete itadakemasu ka?"
     },
     {
       "id": "hotel_q03",
@@ -813,7 +817,23 @@
         "すみません、領収書をください。"
       ],
       "answerIndex": 0,
-      "explanation": "「荷物だけ預けたいです」直接表達「只係想寄存行李」，簡單又禮貌。"
+      "explanation": "「荷物だけ預けたいです」直接表達「只係想寄存行李」，簡單又禮貌。",
+      "audioRubyHtml": "チェックインはまだですか。",
+      "audioRomaji": "Chekkuin wa mada desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>荷物<rt>にもつ</rt></ruby>だけ<ruby>預<rt>あず</rt></ruby>けたいです。",
+          "romaji": "Sumimasen, nimotsu dake azuketai desu."
+        },
+        {
+          "rubyHtml": "すみません、チェックアウトをお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Sumimasen, chekkuauto o onegai shimasu."
+        },
+        {
+          "rubyHtml": "すみません、<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>をください。",
+          "romaji": "Sumimasen, ryōshūsho o kudasai."
+        }
+      ]
     },
     {
       "id": "hotel_q04",
@@ -826,7 +846,23 @@
         "はい、二泊です。"
       ],
       "answerIndex": 0,
-      "explanation": "「パスワードは何ですか」就係問「密碼係咩？」。"
+      "explanation": "「パスワードは何ですか」就係問「密碼係咩？」。",
+      "audioRubyHtml": "こちらがご<ruby>案内<rt>あんない</rt></ruby>です。",
+      "audioRomaji": "Kochira ga go-annai desu.",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、Wi-Fiのパスワードは<ruby>何<rt>なん</rt></ruby>ですか。",
+          "romaji": "Sumimasen, Wi-Fi no pasuwādo wa nan desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、<ruby>傘<rt>かさ</rt></ruby>を<ruby>借<rt>か</rt></ruby>りられますか。",
+          "romaji": "Sumimasen, kasa o kariraremasu ka?"
+        },
+        {
+          "rubyHtml": "はい、<ruby>二泊<rt>にはく</rt></ruby>です。",
+          "romaji": "Hai, ni-haku desu."
+        }
+      ]
     },
     {
       "id": "hotel_q05",
@@ -839,7 +875,23 @@
         "今夜、取りに来ます。"
       ],
       "answerIndex": 0,
-      "explanation": "「傘（かさ）」係雨傘，「借りられますか」係禮貌問可唔可以借。"
+      "explanation": "「傘（かさ）」係雨傘，「借りられますか」係禮貌問可唔可以借。",
+      "audioRubyHtml": "お<ruby>出<rt>で</rt></ruby>かけですか。",
+      "audioRomaji": "O-dekake desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>傘<rt>かさ</rt></ruby>を<ruby>借<rt>か</rt></ruby>りられますか。",
+          "romaji": "Sumimasen, kasa o kariraremasu ka?"
+        },
+        {
+          "rubyHtml": "すみません、チェックインをお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "Sumimasen, chekkuin o onegai shimasu."
+        },
+        {
+          "rubyHtml": "<ruby>今夜<rt>こんや</rt></ruby>、<ruby>取<rt>と</rt></ruby>りに<ruby>来<rt>き</rt></ruby>ます。",
+          "romaji": "Kon'ya, tori ni kimasu."
+        }
+      ]
     },
     {
       "id": "hotel_q06",
@@ -851,6 +903,21 @@
         "チェックインを",
         "すみません、",
         "お願いします。"
+      ],
+      "targetRubyHtml": "すみません、チェックインをお<ruby>願<rt>ねが</rt></ruby>いします。",
+      "blockDetails": [
+        {
+          "rubyHtml": "チェックインを",
+          "romaji": "chekkuin o"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "onegai shimasu."
+        }
       ]
     },
     {
@@ -863,6 +930,21 @@
         "お願いします。",
         "チェックアウトを",
         "すみません、"
+      ],
+      "targetRubyHtml": "すみません、チェックアウトをお<ruby>願<rt>ねが</rt></ruby>いします。",
+      "blockDetails": [
+        {
+          "rubyHtml": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+          "romaji": "onegai shimasu."
+        },
+        {
+          "rubyHtml": "チェックアウトを",
+          "romaji": "chekkuauto o"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        }
       ]
     },
     {
@@ -874,6 +956,17 @@
       "blocks": [
         "ください。",
         "領収書を"
+      ],
+      "targetRubyHtml": "<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>をください。",
+      "blockDetails": [
+        {
+          "rubyHtml": "ください。",
+          "romaji": "kudasai."
+        },
+        {
+          "rubyHtml": "<ruby>領収書<rt>りょうしゅうしょ</rt></ruby>を",
+          "romaji": "Ryōshūsho o"
+        }
       ]
     },
     {
@@ -887,7 +980,9 @@
         "提你七點食早餐"
       ],
       "answerIndex": 0,
-      "explanation": "「お荷物（にもつ）」係行李，「お預かりしますね」係親切講法嘅「我幫你寄存啦」。"
+      "explanation": "「お荷物（にもつ）」係行李，「お預かりしますね」係親切講法嘅「我幫你寄存啦」。",
+      "audioRubyHtml": "お<ruby>荷物<rt>にもつ</rt></ruby>、お<ruby>預<rt>あず</rt></ruby>かりしますね。",
+      "audioRomaji": "O-nimotsu, o-azukari shimasu ne."
     },
     {
       "id": "hotel_q10",
@@ -900,7 +995,9 @@
         "簽收行李牌"
       ],
       "answerIndex": 1,
-      "explanation": "「お名前（名字）」＋「お伺い（詢問）」，無論點包裝，聽到「おなまえ」就係報預約名。"
+      "explanation": "「お名前（名字）」＋「お伺い（詢問）」，無論點包裝，聽到「おなまえ」就係報預約名。",
+      "audioRubyHtml": "お<ruby>名前<rt>なまえ</rt></ruby>をお<ruby>伺<rt>うかが</rt></ruby>いしてもよろしいですか。",
+      "audioRomaji": "Onamae o o-ukagai shite mo yoroshii desu ka?"
     },
     {
       "id": "hotel_q11",
@@ -913,7 +1010,9 @@
         "間房部電視畫面"
       ],
       "answerIndex": 2,
-      "explanation": "日本商務酒店好常將 Wi-Fi 密碼顯示喺「お部屋のテレビ（房內電視）」開機畫面。"
+      "explanation": "日本商務酒店好常將 Wi-Fi 密碼顯示喺「お部屋のテレビ（房內電視）」開機畫面。",
+      "audioRubyHtml": "お<ruby>部屋<rt>へや</rt></ruby>のテレビにも<ruby>出<rt>で</rt></ruby>ています。",
+      "audioRomaji": "O-heya no terebi ni mo dete imasu."
     },
     {
       "id": "hotel_q12",
@@ -926,7 +1025,10 @@
         "用信用卡補交房費"
       ],
       "answerIndex": 0,
-      "explanation": "「カードキー（Card key）」即係房卡，「こちらへどうぞ」叫你交返／放入回收托盤。"
+      "explanation": "「カードキー（Card key）」即係房卡，「こちらへどうぞ」叫你交返／放入回收托盤。",
+      "promptRubyHtml": "退房時聽到職員講「カードキーはこちらへどうぞ」，佢想你點做？",
+      "audioRubyHtml": "カードキーはこちらへどうぞ。",
+      "audioRomaji": "Kādo-kī wa kochira e dōzo."
     },
     {
       "id": "hotel_q13",
@@ -939,7 +1041,23 @@
         "チェックアウトのあと、荷物を預けられますか。"
       ],
       "answerIndex": 1,
-      "explanation": "「エアコン（冷氣）」＋「動きません（唔識郁／唔運作）」最直接清楚。"
+      "explanation": "「エアコン（冷氣）」＋「動きません（唔識郁／唔運作）」最直接清楚。",
+      "audioRubyHtml": "どうなさいましたか。",
+      "audioRomaji": "Dō nasaimashita ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からですか。",
+          "romaji": "Sumimasen, chōshoku wa nan-ji kara desu ka?"
+        },
+        {
+          "rubyHtml": "すみません、<ruby>部屋<rt>へや</rt></ruby>のエアコンが<ruby>動<rt>うご</rt></ruby>きません。",
+          "romaji": "Sumimasen, heya no eakon ga ugokimasen."
+        },
+        {
+          "rubyHtml": "チェックアウトのあと、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>けられますか。",
+          "romaji": "Chekkuauto no ato, nimotsu o azukeraremasu ka?"
+        }
+      ]
     },
     {
       "id": "hotel_q14",
@@ -951,6 +1069,21 @@
         "荷物を",
         "預けられますか。",
         "チェックアウトのあと、"
+      ],
+      "targetRubyHtml": "チェックアウトのあと、<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>預<rt>あず</rt></ruby>けられますか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>荷物<rt>にもつ</rt></ruby>を",
+          "romaji": "nimotsu o"
+        },
+        {
+          "rubyHtml": "<ruby>預<rt>あず</rt></ruby>けられますか。",
+          "romaji": "azukeraremasu ka?"
+        },
+        {
+          "rubyHtml": "チェックアウトのあと、",
+          "romaji": "Chekkuauto no ato,"
+        }
       ]
     },
     {
@@ -962,6 +1095,17 @@
       "blocks": [
         "何時からですか。",
         "朝食は"
+      ],
+      "targetRubyHtml": "<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>からですか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>何時<rt>なんじ</rt></ruby>からですか。",
+          "romaji": "nan-ji kara desu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>朝食<rt>ちょうしょく</rt></ruby>は",
+          "romaji": "Chōshoku wa"
+        }
       ]
     }
   ]
