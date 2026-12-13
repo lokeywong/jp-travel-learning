@@ -578,6 +578,16 @@ body.hide-romaji .romaji-text {
   color: var(--sakura-dark);
 }
 
+.hero-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-cta-row .btn {
+  width: 100%;
+}
+
 /* 弱項重溫專區入口卡 */
 .weak-entry-card {
   background: linear-gradient(135deg, #FFFFFF 0%, #FDF6F6 100%);
@@ -989,6 +999,52 @@ body.hide-romaji .romaji-text {
   background: var(--wood);
   border-color: var(--wood);
   color: #FFFFFF;
+}
+
+.phrasing-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px dashed var(--fuji-blue-border);
+}
+
+.phrasing-switcher__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fuji-blue-dark);
+  letter-spacing: 0.02em;
+}
+
+.phrasing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.phrasing-tab {
+  min-height: 44px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--fuji-blue-border);
+  background: var(--bg-card);
+  color: var(--fuji-blue-dark);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.phrasing-tab:active {
+  transform: scale(0.97);
+}
+
+.phrasing-tab.is-active {
+  background: var(--fuji-blue-bg);
+  border-color: var(--fuji-blue);
+  color: var(--fuji-blue-dark);
+  box-shadow: inset 0 0 0 1px var(--fuji-blue);
 }
 
 .phrase-box {
@@ -1415,6 +1471,48 @@ body.hide-romaji .romaji-text {
   justify-content: space-between;
   gap: 10px;
   padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.quiz-nav-footer--endless .btn {
+  flex: 1 1 100px;
+}
+
+.endless-hud {
+  background: var(--bg-card);
+  border: 1px solid var(--fuji-blue-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.endless-hud__stats {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.endless-stat strong {
+  color: var(--ink-primary);
+}
+
+.endless-stat--streak strong {
+  color: var(--sakura-dark);
+}
+
+.quiz-extra-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 /* Summary Card */

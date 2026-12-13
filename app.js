@@ -11,6 +11,8 @@
     showFurigana: true,
     showRomaji: true,
     speechRate: 1.0,
+    autoPlayQuizAudio: false,
+    bestStreak: 0,
     masteredDialogues: [],
     wrongQuizzes: [],
   };
@@ -24,6 +26,8 @@
         showFurigana: typeof parsed.showFurigana === 'boolean' ? parsed.showFurigana : true,
         showRomaji: typeof parsed.showRomaji === 'boolean' ? parsed.showRomaji : true,
         speechRate: parsed.speechRate === 0.7 ? 0.7 : 1.0,
+        autoPlayQuizAudio: typeof parsed.autoPlayQuizAudio === 'boolean' ? parsed.autoPlayQuizAudio : false,
+        bestStreak: typeof parsed.bestStreak === 'number' && parsed.bestStreak > 0 ? Math.floor(parsed.bestStreak) : 0,
         masteredDialogues: Array.isArray(parsed.masteredDialogues)
           ? [...new Set(parsed.masteredDialogues.filter((x) => typeof x === 'string'))]
           : [],
@@ -42,6 +46,8 @@
         showFurigana: state.showFurigana,
         showRomaji: state.showRomaji,
         speechRate: state.speechRate,
+        autoPlayQuizAudio: state.autoPlayQuizAudio,
+        bestStreak: state.bestStreak,
         masteredDialogues: state.masteredDialogues,
         wrongQuizzes: state.wrongQuizzes,
       };
@@ -60,9 +66,10 @@
     loadError: null,
     currentView: 'home', // 'home' | 'learn' | 'quiz' | 'review'
     activeScenarioId: null,
+    quizScenarioId: 'all', // 'all' | scenarioId
     learnFilter: 'all', // 'all' | 'unmastered'
-    variantSelections: {}, // { [dialogueId]: { staffIdx: 0, touristIdx: 0 } }
-    quizMode: 'all', // 'all' | 'wrong'
+    variantSelections: {}, // { [dialogueId]: { staffIdx: 0, phrasingIdx: 0, touristIdx: 0 } }
+    quizMode: 'endless', // 'endless' | 'all' | 'wrong'
     quizSession: null,
     reviewTab: 'unmastered', // 'unmastered' | 'mistakes'
     reviewQuizSession: null,
@@ -446,57 +453,325 @@
 
   function getVariantSelection(dialogueId) {
     if (!state.variantSelections[dialogueId]) {
-      state.variantSelections[dialogueId] = { staffIdx: 0, touristIdx: 0 };
+      state.variantSelections[dialogueId] = { staffIdx: 0, phrasingIdx: 0, touristIdx: 0 };
     }
     return state.variantSelections[dialogueId];
   }
 
   /* ========================================================================
-     6. 測驗 Session 建構（共用於「互動測驗」與「弱項重溫錯題本」）
+     6. 測驗 Session 與無限刷題動態題庫引擎
      ======================================================================== */
 
-  function createQuizSession(entries, title) {
+  function prepareQuizItem(entry, extra = {}) {
+    const quiz = entry.quiz;
+    const item = {
+      quiz,
+      scenario: entry.scenario,
+      answered: false,
+      isCorrect: null,
+      chosenIndex: null,
+      wrongBookNotice: '',
+      displayOptions: [],
+      correctDisplayIndex: 0,
+      shuffledBlocks: [],
+      selectedBlockIds: [],
+      isRetry: Boolean(extra.isRetry),
+    };
+
+    if ((quiz.type === 'listening' || quiz.type === 'response' || quiz.type === 'vocab') && Array.isArray(quiz.options)) {
+      const indexed = quiz.options.map((text, origIdx) => ({ text, origIdx }));
+      const shuffled = shuffleArray(indexed);
+      item.displayOptions = shuffled.map((o) => o.text);
+      item.correctDisplayIndex = shuffled.findIndex((o) => o.origIdx === quiz.answerIndex);
+    } else if (quiz.type === 'reorder' && Array.isArray(quiz.blocks)) {
+      item.shuffledBlocks = buildShuffledBlocks(quiz.blocks, quiz.targetPlainJa);
+    }
+
+    return item;
+  }
+
+  function createQuizSession(entries, title, options = {}) {
+    const orderedEntries = options.shuffleOrder ? shuffleArray(entries) : entries;
     return {
       title,
-      entries: entries.map((entry) => {
-        const quiz = entry.quiz;
-        const item = {
-          quiz,
-          scenario: entry.scenario,
-          answered: false,
-          isCorrect: null,
-          chosenIndex: null,
-          wrongBookNotice: '',
-          shuffledBlocks: [],
-          selectedBlockIds: [],
-        };
-        if (quiz.type === 'reorder' && Array.isArray(quiz.blocks)) {
-          item.shuffledBlocks = buildShuffledBlocks(quiz.blocks, quiz.targetPlainJa);
-        }
-        return item;
-      }),
+      isEndless: false,
+      entries: orderedEntries.map((entry) => prepareQuizItem(entry)),
       currentIndex: 0,
       completed: false,
     };
   }
 
-  function ensureScenarioQuizSession(forceReset = false) {
-    const scenario = getScenarioById(state.activeScenarioId);
-    if (!scenario) {
+  function pickDistinctDistractors(candidates, excludeValues, count) {
+    const seen = new Set(excludeValues.map((v) => String(v || '').trim()));
+    const picked = [];
+    for (const cand of shuffleArray(candidates)) {
+      const text = String(cand || '').trim();
+      if (!text || seen.has(text)) continue;
+      seen.add(text);
+      picked.push(text);
+      if (picked.length >= count) break;
+    }
+    return picked;
+  }
+
+  function buildDynamicQuestionPool(targetScenarios) {
+    const allScenarios = state.scenarios;
+    const allStaffCantonese = [];
+    const allTouristPlainJa = [];
+    const allKeywordMeanings = [];
+
+    for (const sc of allScenarios) {
+      for (const dlg of sc.dialogues) {
+        for (const sv of dlg.staffVariants || []) {
+          const phs = Array.isArray(sv.phrasings) && sv.phrasings.length > 0 ? sv.phrasings : [sv];
+          for (const p of phs) {
+            if (p.cantonese) allStaffCantonese.push({ text: p.cantonese, scenarioId: sc.scenarioId, dialogueId: dlg.id, style: sv.style });
+          }
+        }
+        for (const tv of dlg.touristVariations || []) {
+          if (tv.plainJa) allTouristPlainJa.push({ text: tv.plainJa, scenarioId: sc.scenarioId, dialogueId: dlg.id });
+        }
+        for (const kw of dlg.keywords || []) {
+          if (kw.meaning) allKeywordMeanings.push({ text: kw.meaning, scenarioId: sc.scenarioId, word: kw.word });
+        }
+      }
+    }
+
+    const dynamicEntries = [];
+
+    for (const sc of targetScenarios) {
+      // 1) 當地人多種講法聽力題（包含常見敬語／口語親切／簡短講法）
+      for (const dlg of sc.dialogues) {
+        const variants = dlg.staffVariants || [];
+        variants.forEach((sv, svIdx) => {
+          const phrasings = Array.isArray(sv.phrasings) && sv.phrasings.length > 0
+            ? sv.phrasings
+            : [{ label: sv.style || '常見說法', ...sv }];
+
+          phrasings.forEach((ph, phIdx) => {
+            if (!ph.plainJa || !ph.cantonese) return;
+            const sameScCands = allStaffCantonese
+              .filter((c) => c.scenarioId === sc.scenarioId && !(c.dialogueId === dlg.id && c.style === sv.style))
+              .map((c) => c.text);
+            const otherScCands = allStaffCantonese
+              .filter((c) => c.scenarioId !== sc.scenarioId)
+              .map((c) => c.text);
+
+            const distractors = pickDistinctDistractors([...sameScCands, ...otherScCands], [ph.cantonese], 2);
+            if (distractors.length < 2) return;
+
+            dynamicEntries.push({
+              scenario: sc,
+              quiz: {
+                id: `dyn_listen_${dlg.id}_${svIdx}_${phIdx}`,
+                type: 'listening',
+                isDynamic: true,
+                promptCantonese: `聽當地人呢句「${ph.label || sv.style}」，佢意思係咩？`,
+                audioText: ph.plainJa,
+                rubyHtml: ph.rubyHtml || '',
+                romaji: ph.romaji || '',
+                options: [ph.cantonese, ...distractors],
+                answerIndex: 0,
+                explanation: ph.listeningTip || `原文「${ph.plainJa}」解「${ph.cantonese}」。`,
+              },
+            });
+          });
+        });
+
+        // 2) 情景回應題（由對話變化生成）
+        const touristVars = dlg.touristVariations || [];
+        const firstStaff = variants[0];
+        touristVars.forEach((tv, tvIdx) => {
+          if (!tv.plainJa || !tv.cantonese) return;
+          const sameScResp = allTouristPlainJa
+            .filter((c) => c.scenarioId === sc.scenarioId && c.dialogueId !== dlg.id)
+            .map((c) => c.text);
+          const otherScResp = allTouristPlainJa
+            .filter((c) => c.scenarioId !== sc.scenarioId)
+            .map((c) => c.text);
+
+          const distractors = pickDistinctDistractors([...sameScResp, ...otherScResp], [tv.plainJa], 2);
+          if (distractors.length < 2) return;
+
+          const staffPool = firstStaff && Array.isArray(firstStaff.phrasings) && firstStaff.phrasings.length > 0
+            ? firstStaff.phrasings
+            : firstStaff
+            ? [firstStaff]
+            : [];
+          const pickedStaff = staffPool.length > 0 ? staffPool[tvIdx % staffPool.length] : null;
+
+          dynamicEntries.push({
+            scenario: sc,
+            quiz: {
+              id: `dyn_resp_${dlg.id}_${tvIdx}`,
+              type: 'response',
+              isDynamic: true,
+              promptCantonese: `情境「${dlg.situation}」：想禮貌表達「${tv.cantonese}」，應該講邊句？`,
+              audioText: pickedStaff ? pickedStaff.plainJa : dlg.situation,
+              options: [tv.plainJa, ...distractors],
+              answerIndex: 0,
+              explanation: tv.politeNote || `「${tv.plainJa}（${tv.romaji}）」解「${tv.cantonese}」。`,
+            },
+          });
+        });
+
+        // 3) 重點單字聽力速記題
+        (dlg.keywords || []).forEach((kw, kwIdx) => {
+          if (!kw.word || !kw.meaning) return;
+          const speechText = cleanKeywordForSpeech(kw);
+          if (!speechText) return;
+          const sameScKw = allKeywordMeanings
+            .filter((c) => c.scenarioId === sc.scenarioId && c.word !== kw.word)
+            .map((c) => c.text);
+          const otherScKw = allKeywordMeanings
+            .filter((c) => c.scenarioId !== sc.scenarioId)
+            .map((c) => c.text);
+
+          const distractors = pickDistinctDistractors([...sameScKw, ...otherScKw], [kw.meaning], 2);
+          if (distractors.length < 2) return;
+
+          dynamicEntries.push({
+            scenario: sc,
+            quiz: {
+              id: `dyn_vocab_${dlg.id}_${kwIdx}`,
+              type: 'vocab',
+              isDynamic: true,
+              promptCantonese: '聽呢個旅遊高頻關鍵詞，佢解咩意思？',
+              audioText: speechText,
+              vocabWord: kw.word,
+              vocabKana: kw.kana,
+              romaji: kw.romaji,
+              options: [kw.meaning, ...distractors],
+              answerIndex: 0,
+              explanation: `「${kw.word}（${kw.kana} / ${kw.romaji}）」意思係「${kw.meaning}」。`,
+            },
+          });
+        });
+      }
+    }
+
+    return dynamicEntries;
+  }
+
+  function pullNextEndlessItem(session) {
+    if (!session || !session.isEndless || !session.pool.length) return null;
+    const lastEntry = session.entries[session.entries.length - 1];
+    const lastId = lastEntry ? lastEntry.quiz.id : null;
+
+    // 優先檢查是否有答錯過並到期重考的題目
+    const dueIdx = session.retryQueue.findIndex(
+      (r) => r.dueAtStep <= session.entries.length && r.entry.quiz.id !== lastId
+    );
+    if (dueIdx !== -1) {
+      const [due] = session.retryQueue.splice(dueIdx, 1);
+      const item = prepareQuizItem(due.entry, { isRetry: true });
+      session.entries.push(item);
+      session.currentIndex = session.entries.length - 1;
+      return item;
+    }
+
+    // 從洗牌袋抽下一題，袋空就自動重新洗牌（真正無限刷題）
+    if (session.bag.length === 0) {
+      session.bag = shuffleArray(session.pool.map((_, i) => i));
+    }
+
+    let pickedPoolIdx = session.bag.pop();
+    if (session.pool.length > 1 && session.pool[pickedPoolIdx].quiz.id === lastId) {
+      if (session.bag.length === 0) {
+        session.bag = shuffleArray(session.pool.map((_, i) => i));
+      }
+      const altIdx = session.bag.pop();
+      session.bag.unshift(pickedPoolIdx);
+      pickedPoolIdx = altIdx;
+    }
+
+    const item = prepareQuizItem(session.pool[pickedPoolIdx]);
+    session.entries.push(item);
+    session.currentIndex = session.entries.length - 1;
+    return item;
+  }
+
+  function createEndlessSession(targetScenarios, title) {
+    const handcrafted = [];
+    const wrongPriority = [];
+    for (const sc of targetScenarios) {
+      for (const quiz of sc.quizzes) {
+        const entry = { quiz, scenario: sc };
+        handcrafted.push(entry);
+        if (isQuizWrong(quiz.id)) {
+          wrongPriority.push(entry);
+        }
+      }
+    }
+    const dynamic = buildDynamicQuestionPool(targetScenarios);
+    // 讓精選題與動態實戰題混合並平衡比例
+    const pool = [...handcrafted, ...dynamic];
+
+    const session = {
+      title,
+      isEndless: true,
+      pool,
+      poolBreakdown: {
+        handcrafted: handcrafted.length,
+        dynamic: dynamic.length,
+      },
+      bag: shuffleArray(pool.map((_, i) => i)),
+      retryQueue: wrongPriority.slice(0, 6).map((entry, idx) => ({
+        entry,
+        dueAtStep: idx * 3 + 1,
+      })),
+      entries: [],
+      currentIndex: 0,
+      answeredCount: 0,
+      correctCount: 0,
+      streak: 0,
+      maxSessionStreak: 0,
+      completed: false,
+    };
+
+    pullNextEndlessItem(session);
+    return session;
+  }
+
+  function getQuizTargetScenarios() {
+    if (state.quizScenarioId === 'all') {
+      return state.scenarios;
+    }
+    const sc = getScenarioById(state.quizScenarioId);
+    return sc ? [sc] : state.scenarios;
+  }
+
+  function ensureScenarioQuizSession(forceReset = false, shuffleHandcrafted = false) {
+    const targetScenarios = getQuizTargetScenarios();
+    if (!targetScenarios.length) {
       state.quizSession = null;
       return;
     }
-    const key = `${scenario.scenarioId}::${state.quizMode}`;
+    const scopeLabel = state.quizScenarioId === 'all' ? '全情景綜合' : targetScenarios[0].title;
+    const key = `${state.quizScenarioId}::${state.quizMode}`;
     if (!forceReset && state.quizSession && state.quizSession.key === key) {
       return;
     }
-    const filteredQuizzes =
-      state.quizMode === 'wrong'
-        ? scenario.quizzes.filter((q) => isQuizWrong(q.id))
-        : scenario.quizzes;
+
+    if (state.quizMode === 'endless') {
+      const session = createEndlessSession(targetScenarios, `${scopeLabel}無限刷題`);
+      session.key = key;
+      state.quizSession = session;
+      return;
+    }
+
+    const entries = [];
+    for (const sc of targetScenarios) {
+      const list = state.quizMode === 'wrong' ? sc.quizzes.filter((q) => isQuizWrong(q.id)) : sc.quizzes;
+      for (const quiz of list) {
+        entries.push({ quiz, scenario: sc });
+      }
+    }
+
     const session = createQuizSession(
-      filteredQuizzes.map((quiz) => ({ quiz, scenario })),
-      `${scenario.title}測驗`
+      entries,
+      state.quizMode === 'wrong' ? `${scopeLabel}錯題本` : `${scopeLabel}精選測驗`,
+      { shuffleOrder: shuffleHandcrafted || state.quizScenarioId === 'all' }
     );
     session.key = key;
     state.quizSession = session;
@@ -507,7 +782,7 @@
       return;
     }
     const wrongEntries = getAllWrongQuizEntries();
-    const session = createQuizSession(wrongEntries, '弱項錯題本重溫');
+    const session = createQuizSession(wrongEntries, '弱項錯題本重溫', { shuffleOrder: true });
     session.key = 'review::mistakes';
     state.reviewQuizSession = session;
   }
@@ -701,6 +976,11 @@
             <span class="stat-box__value ${overall.pendingWrongQuizzes > 0 ? 'stat-box__value--sakura' : ''}">${overall.pendingWrongQuizzes} 題</span>
           </div>
         </div>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn--primary" data-action="open-endless-all">
+            🔄 開始全情景無限刷題${state.bestStreak > 0 ? `（最高連對 🔥${state.bestStreak}）` : ''}
+          </button>
+        </div>
       </section>
 
       <section class="weak-entry-card" aria-label="弱項重溫專區入口">
@@ -733,12 +1013,31 @@
     `;
   }
 
-  function renderScenarioSwitcher(viewAction) {
+  function renderScenarioSwitcher(viewAction, options = {}) {
+    const includeAll = Boolean(options.includeAll);
+    const activeId = options.activeId !== undefined ? options.activeId : state.activeScenarioId;
     return `
       <div class="scenario-tabs" role="tablist" aria-label="切換情景">
+        ${
+          includeAll
+            ? `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${activeId === 'all'}"
+            class="scenario-tab ${activeId === 'all' ? 'is-active' : ''}"
+            data-action="${viewAction}"
+            data-scenario-id="all"
+          >
+            <span aria-hidden="true">🌏</span>
+            <span>全情景綜合</span>
+          </button>
+        `
+            : ''
+        }
         ${state.scenarios
           .map((sc) => {
-            const active = sc.scenarioId === state.activeScenarioId;
+            const active = sc.scenarioId === activeId;
             return `
               <button
                 type="button"
@@ -768,6 +1067,15 @@
     const touristIdx = Math.min(sel.touristIdx, Math.max(0, touristVariations.length - 1));
 
     const currentStaff = staffVariants[staffIdx];
+    const staffPhrasings =
+      currentStaff && Array.isArray(currentStaff.phrasings) && currentStaff.phrasings.length > 1
+        ? currentStaff.phrasings
+        : null;
+    const phrasingIdx = staffPhrasings
+      ? Math.min(sel.phrasingIdx || 0, staffPhrasings.length - 1)
+      : 0;
+    const activeStaffPhrase = staffPhrasings ? staffPhrasings[phrasingIdx] : currentStaff;
+
     const currentTourist = touristVariations[touristIdx];
     const mastered = isDialogueMastered(dialogue.id);
     const numStr = String(indexInScenario + 1).padStart(2, '0');
@@ -783,11 +1091,11 @@
         </div>
 
         ${
-          currentStaff
+          currentStaff && activeStaffPhrase
             ? `
           <div class="role-panel role-panel--staff">
             <div class="role-panel__label">🗣️ 當地人說法（店員／職員）</div>
-            <div class="variant-tabs" role="tablist" aria-label="當地人講法變化">
+            <div class="variant-tabs" role="tablist" aria-label="當地人情境說法">
               ${staffVariants
                 .map(
                   (v, idx) => `
@@ -807,17 +1115,46 @@
                 .join('')}
             </div>
 
+            ${
+              staffPhrasings
+                ? `
+              <div class="phrasing-switcher">
+                <div class="phrasing-switcher__label">🔄 同一意思不同講法版本</div>
+                <div class="phrasing-tabs" role="tablist" aria-label="當地人同意思不同講法">
+                  ${staffPhrasings
+                    .map(
+                      (p, pIdx) => `
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="${pIdx === phrasingIdx}"
+                      class="phrasing-tab ${pIdx === phrasingIdx ? 'is-active' : ''}"
+                      data-action="select-staff-phrasing"
+                      data-dialogue-id="${escapeHtml(dialogue.id)}"
+                      data-idx="${pIdx}"
+                    >
+                      ${escapeHtml(p.label)}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
             <div class="phrase-box">
               <div class="phrase-box__text">
-                <div class="ja-line">${sanitizeRubyHtml(currentStaff.rubyHtml)}</div>
-                <div class="romaji-text">${escapeHtml(currentStaff.romaji)}</div>
-                <div class="cantonese-line">${escapeHtml(currentStaff.cantonese)}</div>
+                <div class="ja-line">${sanitizeRubyHtml(activeStaffPhrase.rubyHtml)}</div>
+                <div class="romaji-text">${escapeHtml(activeStaffPhrase.romaji)}</div>
+                <div class="cantonese-line">${escapeHtml(activeStaffPhrase.cantonese)}</div>
               </div>
               <button
                 type="button"
                 class="btn btn--speak"
                 data-action="speak"
-                data-text="${escapeHtml(currentStaff.plainJa)}"
+                data-text="${escapeHtml(activeStaffPhrase.plainJa)}"
                 aria-label="播放當地人日文語音"
               >
                 🔊 朗讀
@@ -825,11 +1162,11 @@
             </div>
 
             ${
-              currentStaff.listeningTip
+              activeStaffPhrase.listeningTip
                 ? `
               <div class="tip-box tip-box--listen">
                 <span aria-hidden="true">👂</span>
-                <div><strong>聽耳仔捉字重點：</strong>${escapeHtml(currentStaff.listeningTip)}</div>
+                <div><strong>聽耳仔捉字重點：</strong>${escapeHtml(activeStaffPhrase.listeningTip)}</div>
               </div>
             `
                 : ''
@@ -1032,39 +1369,55 @@
           <section class="empty-state">
             <div class="empty-state__icon">✨</div>
             <h3>錯題本目前空空如也！</h3>
-            <p>所有練過的題目都答對了，或者尚未有答錯紀錄。去「互動測驗」挑戰更多題目吧！</p>
-            <button type="button" class="btn btn--primary" data-action="go-nav" data-nav="quiz">前往互動測驗</button>
+            <p>所有練過的題目都答對了，或者尚未有答錯紀錄。去「無限刷題」繼續磨練耳仔同反應吧！</p>
+            <button type="button" class="btn btn--primary" data-action="open-endless-all">🔄 開始無限刷題</button>
           </section>
         `;
       }
       return `
         <section class="empty-state">
           <div class="empty-state__icon">✨</div>
-          <h3>此情景目前沒有待重溫錯題</h3>
-          <p>可以切換至「全部題目」進行完整練習。</p>
-          <button type="button" class="btn btn--primary" data-action="set-quiz-mode" data-mode="all">練習全部題目</button>
+          <h3>此範圍目前沒有待重溫錯題</h3>
+          <p>可以切換至「無限刷題」或「精選測驗」繼續練習。</p>
+          <div class="quiz-summary__actions">
+            <button type="button" class="btn btn--primary" data-action="set-quiz-mode" data-mode="endless">🔄 開始無限刷題</button>
+            <button type="button" class="btn" data-action="set-quiz-mode" data-mode="all">做精選測驗</button>
+          </div>
         </section>
       `;
     }
 
     if (session.completed) {
-      const total = session.entries.length;
-      const correctCount = session.entries.filter((e) => e.isCorrect).length;
-      const wrongCount = total - correctCount;
-      const pct = Math.round((correctCount / total) * 100);
+      const answeredEntries = session.entries.filter((e) => e.answered);
+      const total = session.isEndless ? answeredEntries.length : session.entries.length;
+      const correctCount = answeredEntries.filter((e) => e.isCorrect).length;
+      const wrongCount = Math.max(0, total - correctCount);
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
       return `
         <section class="quiz-summary">
-          <div class="empty-state__icon">${pct === 100 ? '🏆' : pct >= 70 ? '👏' : '💪'}</div>
-          <h2>${escapeHtml(session.title)}完成！</h2>
+          <div class="empty-state__icon">${pct === 100 && total > 0 ? '🏆' : pct >= 70 ? '👏' : '💪'}</div>
+          <h2>${escapeHtml(session.title)}${session.isEndless ? '戰績結算' : '完成！'}</h2>
           <div class="quiz-summary__score">${correctCount} / ${total} 題答對（${pct}%）</div>
+          ${
+            session.isEndless
+              ? `<div class="scenario-card__badges" style="justify-content:center;">
+                  <span class="badge badge--wood">本次最高連對：🔥 ${session.maxSessionStreak}</span>
+                  <span class="badge badge--blue">歷史最高連對：🏆 ${state.bestStreak}</span>
+                </div>`
+              : ''
+          }
           <p>${
             wrongCount > 0
-              ? `本次共有 ${wrongCount} 題答錯，已自動加入錯題本方便隨時重溫。`
-              : '全數答對！所有相關題目均已掌握並保持錯題本清爽。'
+              ? `本次共有 ${wrongCount} 題答錯，相關精選題已收錄錯題本，多刷幾輪就會自然記實！`
+              : total > 0
+              ? '全數答對！手感非常穩陣，繼續保持！'
+              : '未有作答紀錄，隨時可以再開始練習。'
           }</p>
           <div class="quiz-summary__actions">
-            <button type="button" class="btn btn--primary" data-action="restart-quiz" data-scope="${scope}">再練一次</button>
+            <button type="button" class="btn btn--primary" data-action="restart-quiz" data-scope="${scope}">
+              ${session.isEndless ? '🔄 繼續無限刷題' : '🔀 打亂重練一次'}
+            </button>
             ${
               wrongCount > 0 && scope === 'quiz'
                 ? `<button type="button" class="btn btn--soft-sakura" data-action="set-quiz-mode" data-mode="wrong">只重練錯題</button>`
@@ -1085,28 +1438,68 @@
       listening: { label: '🎧 聽力理解', badgeClass: 'badge--blue' },
       response: { label: '💬 情景回應', badgeClass: 'badge--wood' },
       reorder: { label: '🧩 句子重組', badgeClass: 'badge--sakura' },
+      vocab: { label: '📖 單字聽力', badgeClass: 'badge--matcha' },
     }[quiz.type] || { label: '練習題', badgeClass: 'badge--blue' };
 
-    const dotsHtml = session.entries
-      .map((entry, i) => {
-        let cls = 'quiz-dot';
-        if (i === idx) cls += ' is-current';
-        else if (entry.answered && entry.isCorrect) cls += ' is-correct';
-        else if (entry.answered && !entry.isCorrect) cls += ' is-wrong';
-        return `<button type="button" class="${cls}" data-action="jump-quiz" data-scope="${scope}" data-idx="${i}" aria-label="第 ${i + 1} 題">${i + 1}</button>`;
-      })
-      .join('');
+    const endlessHudHtml = session.isEndless
+      ? (() => {
+          const acc = session.answeredCount > 0 ? Math.round((session.correctCount / session.answeredCount) * 100) : 0;
+          return `
+            <div class="endless-hud" aria-label="無限刷題進度">
+              <div class="endless-hud__stats">
+                <span class="endless-stat">已刷 <strong>${session.answeredCount}</strong> 題</span>
+                <span class="endless-stat endless-stat--streak">連對 <strong>🔥 ${session.streak}</strong></span>
+                <span class="endless-stat">準確率 <strong>${session.answeredCount > 0 ? `${acc}%` : '—'}</strong></span>
+                <span class="endless-stat">題庫 <strong>${session.pool.length}</strong> 題循環</span>
+              </div>
+              <button
+                type="button"
+                class="btn ${state.autoPlayQuizAudio ? 'btn--soft-blue' : ''}"
+                data-action="toggle-autoplay-audio"
+                aria-pressed="${state.autoPlayQuizAudio}"
+              >
+                🔊 自動播音：${state.autoPlayQuizAudio ? '開' : '關'}
+              </button>
+            </div>
+          `;
+        })()
+      : '';
+
+    const dotsHtml = !session.isEndless
+      ? session.entries
+          .map((entry, i) => {
+            let cls = 'quiz-dot';
+            if (i === idx) cls += ' is-current';
+            else if (entry.answered && entry.isCorrect) cls += ' is-correct';
+            else if (entry.answered && !entry.isCorrect) cls += ' is-wrong';
+            return `<button type="button" class="${cls}" data-action="jump-quiz" data-scope="${scope}" data-idx="${i}" aria-label="第 ${i + 1} 題">${i + 1}</button>`;
+          })
+          .join('')
+      : '';
 
     let bodyHtml = '';
 
-    if (quiz.type === 'listening' || quiz.type === 'response') {
-      const options = Array.isArray(quiz.options) ? quiz.options : [];
+    if (quiz.type === 'listening' || quiz.type === 'response' || quiz.type === 'vocab') {
+      const options = item.displayOptions.length ? item.displayOptions : (quiz.options || []);
       const audioSection =
-        quiz.type === 'listening'
+        quiz.type === 'listening' || quiz.type === 'vocab'
           ? `
             <div class="quiz-audio-box">
               <div>
-                <div class="quiz-audio-box__text">${item.answered ? escapeHtml(quiz.audioText) : '點擊右側按鈕聆聽店員日文語音'}</div>
+                <div class="quiz-audio-box__text">${
+                  item.answered
+                    ? quiz.rubyHtml
+                      ? sanitizeRubyHtml(quiz.rubyHtml)
+                      : escapeHtml(quiz.vocabWord || quiz.audioText)
+                    : quiz.type === 'vocab'
+                    ? '點擊右側按鈕聆聽單字讀音'
+                    : '點擊右側按鈕聆聽當地人日文語音'
+                }</div>
+                ${
+                  item.answered && quiz.romaji
+                    ? `<div class="romaji-text">${escapeHtml(quiz.romaji)}</div>`
+                    : ''
+                }
               </div>
               <button
                 type="button"
@@ -1140,7 +1533,7 @@
         .map((opt, optIdx) => {
           let cls = 'quiz-option';
           if (item.answered) {
-            if (optIdx === quiz.answerIndex) cls += ' is-correct';
+            if (optIdx === item.correctDisplayIndex) cls += ' is-correct';
             else if (optIdx === item.chosenIndex) cls += ' is-wrong';
           }
           return `
@@ -1248,6 +1641,7 @@
       const fbClass = item.isCorrect ? 'quiz-feedback--correct' : 'quiz-feedback--wrong';
       const headText = item.isCorrect ? '✓ 答對了！' : '✕ 再試試看，留意正確講法：';
 
+      const correctOptionText = item.displayOptions[item.correctDisplayIndex] || (quiz.options ? quiz.options[quiz.answerIndex] : '');
       const targetBlock =
         quiz.type === 'reorder'
           ? `
@@ -1264,12 +1658,21 @@
             <div class="quiz-feedback__target">
               <div>
                 <div style="font-size:0.78rem;color:var(--ink-secondary);">正確回應</div>
-                <div class="quiz-feedback__ja">${escapeHtml(quiz.options[quiz.answerIndex])}</div>
+                <div class="quiz-feedback__ja">${escapeHtml(correctOptionText)}</div>
               </div>
-              <button type="button" class="btn btn--speak" data-action="speak" data-text="${escapeHtml(quiz.options[quiz.answerIndex])}">🔊 朗讀</button>
+              <button type="button" class="btn btn--speak" data-action="speak" data-text="${escapeHtml(correctOptionText)}">🔊 朗讀</button>
             </div>
           `
-          : '';
+          : `
+            <div class="quiz-feedback__target">
+              <div>
+                <div style="font-size:0.78rem;color:var(--ink-secondary);">原文與讀音</div>
+                <div class="quiz-feedback__ja">${quiz.rubyHtml ? sanitizeRubyHtml(quiz.rubyHtml) : escapeHtml(quiz.vocabWord || quiz.audioText)}</div>
+                ${quiz.romaji ? `<div class="romaji-text">${escapeHtml(quiz.romaji)}</div>` : ''}
+              </div>
+              <button type="button" class="btn btn--speak" data-action="speak" data-text="${escapeHtml(quiz.audioText)}">🔊 再聽一次</button>
+            </div>
+          `;
 
       feedbackHtml = `
         <div class="quiz-feedback ${fbClass}" role="status">
@@ -1284,26 +1687,42 @@
     }
 
     const isLast = idx === total - 1;
-    const allAnswered = session.entries.every((e) => e.answered);
+    const allAnswered = !session.isEndless && session.entries.every((e) => e.answered);
 
-    return `
-      <section class="quiz-card">
-        <div class="quiz-meta">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="badge ${typeMeta.badgeClass}">${typeMeta.label}</span>
-            ${scope === 'review' ? `<span class="badge badge--wood">${escapeHtml(item.scenario.icon || '')} ${escapeHtml(item.scenario.title)}</span>` : ''}
-            <span style="font-size:0.86rem;color:var(--ink-secondary);font-weight:600;">第 ${idx + 1} / ${total} 題</span>
-          </div>
-          ${isQuizWrong(quiz.id) ? '<span class="badge badge--sakura">錯題本中</span>' : ''}
+    const footerHtml = session.isEndless
+      ? `
+        <div class="quiz-nav-footer quiz-nav-footer--endless">
+          <button
+            type="button"
+            class="btn"
+            data-action="prev-quiz"
+            data-scope="${scope}"
+            ${idx === 0 ? 'disabled' : ''}
+          >
+            ← 上一題
+          </button>
+
+          <button
+            type="button"
+            class="btn btn--soft-wood"
+            data-action="finish-quiz"
+            data-scope="${scope}"
+            ${session.answeredCount === 0 ? 'disabled' : ''}
+          >
+            結算成績
+          </button>
+
+          <button
+            type="button"
+            class="btn btn--primary"
+            data-action="next-quiz"
+            data-scope="${scope}"
+          >
+            ${item.answered ? '下一題 →' : '跳過下一題 →'}
+          </button>
         </div>
-
-        <div class="quiz-progress-dots" aria-label="題目進度">${dotsHtml}</div>
-
-        <h2 class="quiz-prompt">${escapeHtml(quiz.promptCantonese)}</h2>
-
-        ${bodyHtml}
-        ${feedbackHtml}
-
+      `
+      : `
         <div class="quiz-nav-footer">
           <button
             type="button"
@@ -1325,33 +1744,98 @@
                 </button>`
           }
         </div>
+      `;
+
+    return `
+      ${endlessHudHtml}
+      <section class="quiz-card">
+        <div class="quiz-meta">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge ${typeMeta.badgeClass}">${typeMeta.label}</span>
+            ${
+              scope === 'review' || state.quizScenarioId === 'all'
+                ? `<span class="badge badge--wood">${escapeHtml(item.scenario.icon || '')} ${escapeHtml(item.scenario.title)}</span>`
+                : ''
+            }
+            ${item.isRetry ? '<span class="badge badge--sakura">🔁 錯題再挑戰</span>' : ''}
+            ${
+              session.isEndless
+                ? `<span style="font-size:0.86rem;color:var(--ink-secondary);font-weight:600;">第 ${idx + 1} 題</span>`
+                : `<span style="font-size:0.86rem;color:var(--ink-secondary);font-weight:600;">第 ${idx + 1} / ${total} 題</span>`
+            }
+          </div>
+          ${!quiz.isDynamic && isQuizWrong(quiz.id) ? '<span class="badge badge--sakura">錯題本中</span>' : ''}
+        </div>
+
+        ${!session.isEndless ? `<div class="quiz-progress-dots" aria-label="題目進度">${dotsHtml}</div>` : ''}
+
+        <h2 class="quiz-prompt">${escapeHtml(quiz.promptCantonese)}</h2>
+
+        ${bodyHtml}
+        ${feedbackHtml}
+        ${footerHtml}
       </section>
     `;
   }
 
   function renderQuizView() {
-    const scenario = getScenarioById(state.activeScenarioId);
-    if (!scenario) {
+    const targetScenarios = getQuizTargetScenarios();
+    if (!targetScenarios.length) {
       return renderHomeView();
     }
     ensureScenarioQuizSession(false);
-    const wrongCount = scenario.quizzes.filter((q) => isQuizWrong(q.id)).length;
+
+    const isAllScenarios = state.quizScenarioId === 'all';
+    const headingIcon = isAllScenarios ? '🌏' : targetScenarios[0].icon || '';
+    const headingTitle = isAllScenarios ? '全情景綜合測驗' : `${targetScenarios[0].title}測驗`;
+    const totalHandcrafted = targetScenarios.reduce((sum, sc) => sum + sc.quizzes.length, 0);
+    const wrongCount = targetScenarios.reduce(
+      (sum, sc) => sum + sc.quizzes.filter((q) => isQuizWrong(q.id)).length,
+      0
+    );
+
+    const toolbarExtra =
+      state.quizMode === 'all'
+        ? `
+          <div class="quiz-extra-bar">
+            <button type="button" class="btn btn--soft-blue" data-action="shuffle-restart-quiz">
+              🔀 打亂題目重練
+            </button>
+            <button
+              type="button"
+              class="btn ${state.autoPlayQuizAudio ? 'btn--soft-blue' : ''}"
+              data-action="toggle-autoplay-audio"
+              aria-pressed="${state.autoPlayQuizAudio}"
+            >
+              🔊 自動播音：${state.autoPlayQuizAudio ? '開' : '關'}
+            </button>
+          </div>
+        `
+        : '';
 
     return `
-      ${renderScenarioSwitcher('switch-quiz-scenario')}
+      ${renderScenarioSwitcher('switch-quiz-scenario', { includeAll: true, activeId: state.quizScenarioId })}
 
       <div class="subbar">
         <div class="subbar__title">
-          <h1>${escapeHtml(scenario.icon || '')} ${escapeHtml(scenario.title)}測驗</h1>
+          <h1>${escapeHtml(headingIcon)} ${escapeHtml(headingTitle)}</h1>
         </div>
-        <div class="segmented" role="group" aria-label="測驗題目範圍">
+        <div class="segmented" role="group" aria-label="測驗模式">
+          <button
+            type="button"
+            class="segmented__btn ${state.quizMode === 'endless' ? 'is-active' : ''}"
+            data-action="set-quiz-mode"
+            data-mode="endless"
+          >
+            🔄 無限刷題
+          </button>
           <button
             type="button"
             class="segmented__btn ${state.quizMode === 'all' ? 'is-active' : ''}"
             data-action="set-quiz-mode"
             data-mode="all"
           >
-            全部題目（${scenario.quizzes.length}）
+            精選（${totalHandcrafted}）
           </button>
           <button
             type="button"
@@ -1364,6 +1848,7 @@
         </div>
       </div>
 
+      ${toolbarExtra}
       ${renderQuizEngine(state.quizSession, 'quiz')}
     `;
   }
@@ -1515,6 +2000,47 @@
     return scope === 'review' ? state.reviewQuizSession : state.quizSession;
   }
 
+  function recordQuizOutcome(session, item) {
+    if (session.isEndless) {
+      session.answeredCount += 1;
+      if (item.isCorrect) {
+        session.correctCount += 1;
+        session.streak += 1;
+        if (session.streak > session.maxSessionStreak) {
+          session.maxSessionStreak = session.streak;
+        }
+        if (session.streak > state.bestStreak) {
+          state.bestStreak = session.streak;
+          savePersistedState();
+        }
+      } else {
+        session.streak = 0;
+        // 錯題安排喺 2–4 題後再考一次加強記憶
+        const delay = 2 + Math.floor(Math.random() * 3);
+        session.retryQueue.push({
+          entry: { quiz: item.quiz, scenario: item.scenario },
+          dueAtStep: session.entries.length + delay,
+        });
+      }
+    }
+
+    if (item.isCorrect) {
+      if (!item.quiz.isDynamic) {
+        const removed = removeWrongQuiz(item.quiz.id);
+        item.wrongBookNotice = removed ? '已從錯題本移除' : '';
+      } else {
+        item.wrongBookNotice = item.isRetry ? '重考答對！' : '';
+      }
+    } else {
+      if (!item.quiz.isDynamic) {
+        addWrongQuiz(item.quiz.id);
+        item.wrongBookNotice = session.isEndless ? '已加入錯題本 · 稍後再考' : '已加入錯題本';
+      } else {
+        item.wrongBookNotice = session.isEndless ? '稍後會再考一次' : '';
+      }
+    }
+  }
+
   function handleQuizChoiceAnswer(scope, optIdx) {
     const session = getSessionByScope(scope);
     if (!session) return;
@@ -1523,16 +2049,9 @@
 
     item.answered = true;
     item.chosenIndex = optIdx;
-    item.isCorrect = optIdx === item.quiz.answerIndex;
+    item.isCorrect = optIdx === item.correctDisplayIndex;
 
-    if (item.isCorrect) {
-      const removed = removeWrongQuiz(item.quiz.id);
-      item.wrongBookNotice = removed ? '已從錯題本移除' : '';
-    } else {
-      addWrongQuiz(item.quiz.id);
-      item.wrongBookNotice = '已加入錯題本';
-    }
-
+    recordQuizOutcome(session, item);
     render();
   }
 
@@ -1549,15 +2068,16 @@
     item.answered = true;
     item.isCorrect = isReorderAnswerCorrect(selectedTexts, item.quiz.targetPlainJa);
 
-    if (item.isCorrect) {
-      const removed = removeWrongQuiz(item.quiz.id);
-      item.wrongBookNotice = removed ? '已從錯題本移除' : '';
-    } else {
-      addWrongQuiz(item.quiz.id);
-      item.wrongBookNotice = '已加入錯題本';
-    }
-
+    recordQuizOutcome(session, item);
     render();
+  }
+
+  function maybeAutoSpeakCurrentQuiz(session) {
+    if (!state.autoPlayQuizAudio || !session || session.completed) return;
+    const item = session.entries[session.currentIndex];
+    if (item && item.quiz && item.quiz.audioText) {
+      speakJapanese(item.quiz.audioText, null);
+    }
   }
 
   viewRoot.addEventListener('click', async (event) => {
@@ -1595,10 +2115,34 @@
 
       case 'open-quiz': {
         state.activeScenarioId = btn.getAttribute('data-scenario-id');
+        state.quizScenarioId = btn.getAttribute('data-scenario-id') || 'all';
         state.quizMode = 'all';
         state.currentView = 'quiz';
         ensureScenarioQuizSession(true);
         window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+        break;
+      }
+
+      case 'open-endless-all': {
+        state.quizScenarioId = 'all';
+        state.quizMode = 'endless';
+        state.currentView = 'quiz';
+        ensureScenarioQuizSession(true);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+        break;
+      }
+
+      case 'toggle-autoplay-audio': {
+        state.autoPlayQuizAudio = !state.autoPlayQuizAudio;
+        savePersistedState();
+        render();
+        break;
+      }
+
+      case 'shuffle-restart-quiz': {
+        ensureScenarioQuizSession(true, true);
         render();
         break;
       }
@@ -1649,6 +2193,16 @@
         const idx = Number(btn.getAttribute('data-idx')) || 0;
         const sel = getVariantSelection(did);
         sel.staffIdx = idx;
+        sel.phrasingIdx = 0;
+        render();
+        break;
+      }
+
+      case 'select-staff-phrasing': {
+        const did = btn.getAttribute('data-dialogue-id');
+        const idx = Number(btn.getAttribute('data-idx')) || 0;
+        const sel = getVariantSelection(did);
+        sel.phrasingIdx = idx;
         render();
         break;
       }
@@ -1681,8 +2235,10 @@
       }
 
       case 'switch-quiz-scenario': {
-        state.activeScenarioId = btn.getAttribute('data-scenario-id');
-        state.quizMode = 'all';
+        state.quizScenarioId = btn.getAttribute('data-scenario-id') || 'all';
+        if (state.quizScenarioId !== 'all') {
+          state.activeScenarioId = state.quizScenarioId;
+        }
         ensureScenarioQuizSession(true);
         render();
         break;
@@ -1770,9 +2326,15 @@
       case 'next-quiz': {
         const scope = btn.getAttribute('data-scope');
         const session = getSessionByScope(scope);
-        if (session && session.currentIndex < session.entries.length - 1) {
+        if (!session) break;
+        if (session.currentIndex < session.entries.length - 1) {
           session.currentIndex += 1;
           render();
+          maybeAutoSpeakCurrentQuiz(session);
+        } else if (session.isEndless) {
+          pullNextEndlessItem(session);
+          render();
+          maybeAutoSpeakCurrentQuiz(session);
         }
         break;
       }
@@ -1792,7 +2354,9 @@
         const scope = btn.getAttribute('data-scope');
         const session = getSessionByScope(scope);
         if (!session) break;
-        if (session.currentIndex < session.entries.length - 1 && !session.entries.every((e) => e.answered)) {
+        if (session.isEndless) {
+          session.completed = true;
+        } else if (session.currentIndex < session.entries.length - 1 && !session.entries.every((e) => e.answered)) {
           session.currentIndex += 1;
         } else {
           session.completed = true;
@@ -1806,7 +2370,7 @@
         if (scope === 'review') {
           ensureReviewQuizSession(true);
         } else {
-          ensureScenarioQuizSession(true);
+          ensureScenarioQuizSession(true, state.quizMode === 'all');
         }
         render();
         break;

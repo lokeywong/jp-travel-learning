@@ -9,12 +9,38 @@
       "situation": "售票處買車票：目的地與張數",
       "staffVariants": [
         {
-          "style": "常見問法",
+          "style": "詢問目的地",
           "rubyHtml": "どちらまでですか。",
           "plainJa": "どちらまでですか。",
           "romaji": "Dochira made desu ka?",
           "cantonese": "請問去到邊個站？",
-          "listeningTip": "「どちら（邊度）」加「まで（去到）」，就係問目的地站名。"
+          "listeningTip": "「どちら（邊度）」加「まで（去到）」，就係問目的地站名。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "どちらまでですか。",
+              "plainJa": "どちらまでですか。",
+              "romaji": "Dochira made desu ka?",
+              "cantonese": "請問去到邊個站？",
+              "listeningTip": "「どちら（邊度）」加「まで（去到）」，就係問目的地站名。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "どちらまで<ruby>行<rt>い</rt></ruby>かれますか。",
+              "plainJa": "どちらまで行かれますか。",
+              "romaji": "Dochira made ikaremasu ka?",
+              "cantonese": "請問你想去到邊個站呀？",
+              "listeningTip": "比「どちらまでですか」多咗動詞「いかれますか（去）」，意思完全一樣。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>行<rt>い</rt></ruby>き<ruby>先<rt>さき</rt></ruby>はどちらですか。",
+              "plainJa": "行き先はどちらですか。",
+              "romaji": "Ikisaki wa dochira desu ka?",
+              "cantonese": "目的地係邊度？",
+              "listeningTip": "「いきさき（目的地）」＋「どちら（邊度）」，直接講出站名就得。"
+            }
+          ]
         },
         {
           "style": "問買幾多張飛",
@@ -22,7 +48,33 @@
           "plainJa": "切符は何枚ですか。",
           "romaji": "Kippu wa nan-mai desu ka?",
           "cantonese": "請問車票要幾多張？",
-          "listeningTip": "「きっぷ」係車票，薄片票券用「なんまい（幾多張）」。"
+          "listeningTip": "「きっぷ」係車票，薄片票券用「なんまい（幾多張）」。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>切符<rt>きっぷ</rt></ruby>は<ruby>何枚<rt>なんまい</rt></ruby>ですか。",
+              "plainJa": "切符は何枚ですか。",
+              "romaji": "Kippu wa nan-mai desu ka?",
+              "cantonese": "請問車票要幾多張？",
+              "listeningTip": "「きっぷ」係車票，薄片票券用「なんまい（幾多張）」。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>何名様<rt>なんめいさま</rt></ruby>ですか。",
+              "plainJa": "何名様ですか。",
+              "romaji": "Nan-mei-sama desu ka?",
+              "cantonese": "請問有幾多位（搭車）？",
+              "listeningTip": "有時站員唔問「何枚」，改問「なんめいさま（幾多位）」，答人數或張數都明。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "お<ruby>一人様<rt>ひとりさま</rt></ruby>ですか。",
+              "plainJa": "お一人様ですか。",
+              "romaji": "O-hitori-sama desu ka?",
+              "cantonese": "請問係一位嗎？",
+              "listeningTip": "自己一個買飛時，站員經常直接估「ひとりさま（一位）」確認。"
+            }
+          ]
         },
         {
           "style": "確認單程定來回",
@@ -30,7 +82,33 @@
           "plainJa": "片道ですか、往復ですか。",
           "romaji": "Katamichi desu ka, ōfuku desu ka?",
           "cantonese": "請問係單程定來回？",
-          "listeningTip": "「かたみち（單程）」同「おうふく（來回）」，買單程答「片道で」就得。"
+          "listeningTip": "「かたみち（單程）」同「おうふく（來回）」，買單程答「片道で」就得。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>片道<rt>かたみち</rt></ruby>ですか、<ruby>往復<rt>おうふく</rt></ruby>ですか。",
+              "plainJa": "片道ですか、往復ですか。",
+              "romaji": "Katamichi desu ka, ōfuku desu ka?",
+              "cantonese": "請問係單程定來回？",
+              "listeningTip": "「かたみち（單程）」同「おうふく（來回）」，買單程答「片道で」就得。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>片道<rt>かたみち</rt></ruby>でよろしいですか。",
+              "plainJa": "片道でよろしいですか。",
+              "romaji": "Katamichi de yoroshii desu ka?",
+              "cantonese": "買單程飛可以嗎？",
+              "listeningTip": "站員預設你買單程時會咁確認，係就答「はい（係）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>片道<rt>かたみち</rt></ruby>？<ruby>往復<rt>おうふく</rt></ruby>？",
+              "plainJa": "片道？往復？",
+              "romaji": "Katamichi? Ōfuku?",
+              "cantonese": "單程定來回？",
+              "listeningTip": "繁忙時段車站窗口好快手，捉住「かたみち／おうふく」兩個關鍵字即可。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -90,7 +168,33 @@
           "plainJa": "指定席と自由席、どちらになさいますか。",
           "romaji": "Shiteiseki to jiyūseki, dochira ni nasaimasu ka?",
           "cantonese": "指定席同自由席，請問要邊種？",
-          "listeningTip": "捉住「していせき（指定席／劃位）」同「じゆうせき（自由席）」。"
+          "listeningTip": "捉住「していせき（指定席／劃位）」同「じゆうせき（自由席）」。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>指定席<rt>していせき</rt></ruby>と<ruby>自由席<rt>じゆうせき</rt></ruby>、どちらになさいますか。",
+              "plainJa": "指定席と自由席、どちらになさいますか。",
+              "romaji": "Shiteiseki to jiyūseki, dochira ni nasaimasu ka?",
+              "cantonese": "指定席同自由席，請問要邊種？",
+              "listeningTip": "捉住「していせき（指定席／劃位）」同「じゆうせき（自由席）」。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "お<ruby>席<rt>せき</rt></ruby>は<ruby>指定<rt>してい</rt></ruby>にされますか、<ruby>自由<rt>じゆう</rt></ruby>にされますか。",
+              "plainJa": "お席は指定にされますか、自由にされますか。",
+              "romaji": "O-seki wa shitei ni saremasu ka, jiyū ni saremasu ka?",
+              "cantonese": "座位想揀劃位定自由座呀？",
+              "listeningTip": "省咗個「席」字，只講「してい（指定）」同「じゆう（自由）」，意思相同。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>指定席<rt>していせき</rt></ruby>でよろしいですか。",
+              "plainJa": "指定席でよろしいですか。",
+              "romaji": "Shiteiseki de yoroshii desu ka?",
+              "cantonese": "要指定席（劃位）好嗎？",
+              "listeningTip": "搭全車指定席列車或熱門班次時，職員常直接問要唔要指定席。"
+            }
+          ]
         },
         {
           "style": "確認要買特急券",
@@ -98,7 +202,33 @@
           "plainJa": "特急券が必要です。",
           "romaji": "Tokkyūken ga hitsuyō desu.",
           "cantonese": "需要另外買特急券。",
-          "listeningTip": "聽到「とっきゅうけん（特急券）」加「ひつよう（需要）」，即係要補買特急飛。"
+          "listeningTip": "聽到「とっきゅうけん（特急券）」加「ひつよう（需要）」，即係要補買特急飛。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>特急券<rt>とっきゅうけん</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。",
+              "plainJa": "特急券が必要です。",
+              "romaji": "Tokkyūken ga hitsuyō desu.",
+              "cantonese": "需要另外買特急券。",
+              "listeningTip": "聽到「とっきゅうけん（特急券）」加「ひつよう（需要）」，即係要補買特急飛。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>別<rt>べつ</rt></ruby>に<ruby>特急料金<rt>とっきゅうりょうきん</rt></ruby>がかかりますよ。",
+              "plainJa": "別に特急料金がかかりますよ。",
+              "romaji": "Betsu ni tokkyū ryōkin ga kakarimasu yo.",
+              "cantonese": "要另外加收特急費㗎。",
+              "listeningTip": "「とっきゅうりょうきん（特急費用）」＋「かかります（需要收費）」＝要加錢。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "これは<ruby>特急<rt>とっきゅう</rt></ruby>なので<ruby>追加<rt>ついか</rt></ruby>が<ruby>要<rt>い</rt></ruby>ります。",
+              "plainJa": "これは特急なので追加が要ります。",
+              "romaji": "Kore wa tokkyū nanode tsuika ga irimasu.",
+              "cantonese": "呢架係特急，要補買附加票。",
+              "listeningTip": "聽到「ついか（追加）」＋「いります（需要）」即係唔可以齋拍普通 IC 卡上車。"
+            }
+          ]
         },
         {
           "style": "唔使另買特急券",
@@ -106,7 +236,33 @@
           "plainJa": "乗車券だけで乗れます。",
           "romaji": "Jōshaken dake de noremasu.",
           "cantonese": "淨係用普通車票（或拍 IC 卡）就搭得。",
-          "listeningTip": "「じょうしゃけん（普通車票）」＋「だけ（淨係）」，代表唔使加錢。"
+          "listeningTip": "「じょうしゃけん（普通車票）」＋「だけ（淨係）」，代表唔使加錢。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>乗車券<rt>じょうしゃけん</rt></ruby>だけで<ruby>乗<rt>の</rt></ruby>れます。",
+              "plainJa": "乗車券だけで乗れます。",
+              "romaji": "Jōshaken dake de noremasu.",
+              "cantonese": "淨係用普通車票（或拍 IC 卡）就搭得。",
+              "listeningTip": "「じょうしゃけん（普通車票）」＋「だけ（淨係）」，代表唔使加錢。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>特急券<rt>とっきゅうけん</rt></ruby>はいりませんよ。そのまま<ruby>乗<rt>の</rt></ruby>れます。",
+              "plainJa": "特急券はいりませんよ。そのまま乗れます。",
+              "romaji": "Tokkyūken wa irimasen yo. Sono mama noremasu.",
+              "cantonese": "唔使特急券㗎，就咁上車就搭得。",
+              "listeningTip": "「いりません（唔需要）」＋「そのまま（就咁）」＝放心直接上車！"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "ICカードだけで<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "plainJa": "ICカードだけで大丈夫です。",
+              "romaji": "IC kādo dake de daijōbu desu.",
+              "cantonese": "淨係拍 IC 卡就得喇。",
+              "listeningTip": "聽到「だけで大丈夫（淨係咁就OK）」，即係唔使額外買飛。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -166,7 +322,33 @@
           "plainJa": "三番線です。",
           "romaji": "San-bansen desu.",
           "cantonese": "係 3 號月台。",
-          "listeningTip": "「〜ばんせん（〜番線）」就係幾號月台，捉住前面個數字就明。"
+          "listeningTip": "「〜ばんせん（〜番線）」就係幾號月台，捉住前面個數字就明。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>三番線<rt>さんばんせん</rt></ruby>です。",
+              "plainJa": "三番線です。",
+              "romaji": "San-bansen desu.",
+              "cantonese": "係 3 號月台。",
+              "listeningTip": "「〜ばんせん（〜番線）」就係幾號月台，捉住前面個數字就明。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>三番<rt>さんばん</rt></ruby>ホームから<ruby>出<rt>で</rt></ruby>ますよ。",
+              "plainJa": "三番ホームから出ますよ。",
+              "romaji": "San-ban hōmu kara demasu yo.",
+              "cantonese": "喺 3 號月台開出㗎。",
+              "listeningTip": "除咗「番線」，站員亦好常講「ホーム（Home＝月台）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "あちらの<ruby>三番<rt>さんばん</rt></ruby>です。",
+              "plainJa": "あちらの三番です。",
+              "romaji": "Achira no san-ban desu.",
+              "cantonese": "嗰邊 3 號（月台）。",
+              "listeningTip": "閘口繁忙時好快講完，捉住數字「いち・に・さん…」再睇指示牌最穩陣。"
+            }
+          ]
         },
         {
           "style": "說明要轉車",
@@ -174,7 +356,33 @@
           "plainJa": "途中で乗り換えが必要です。",
           "romaji": "Tochū de norikae ga hitsuyō desu.",
           "cantonese": "中途需要轉車。",
-          "listeningTip": "「のりかえ（乗り換え）」係轉車，聽到就知無直達，要睇清楚轉車站。"
+          "listeningTip": "「のりかえ（乗り換え）」係轉車，聽到就知無直達，要睇清楚轉車站。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えが<ruby>必要<rt>ひつよう</rt></ruby>です。",
+              "plainJa": "途中で乗り換えが必要です。",
+              "romaji": "Tochū de norikae ga hitsuyō desu.",
+              "cantonese": "中途需要轉車。",
+              "listeningTip": "「のりかえ（乗り換え）」係轉車，聽到就知無直達，要睇清楚轉車站。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>で<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えてくださいね。",
+              "plainJa": "次の駅で乗り換えてくださいね。",
+              "romaji": "Tsugi no eki de norikaete kudasai ne.",
+              "cantonese": "記得喺下一個站轉車呀。",
+              "listeningTip": "「つぎのえき（下一個站）」＋「のりかえて（轉車）」，非常實用。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>直通<rt>ちょくつう</rt></ruby>じゃないので<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えです。",
+              "plainJa": "直通じゃないので乗り換えです。",
+              "romaji": "Chokutsū ja nai node norikae desu.",
+              "cantonese": "唔係直達車，要轉車。",
+              "listeningTip": "「ちょくつうじゃない（唔係直達）」＝中途要落車轉另一班。"
+            }
+          ]
         },
         {
           "style": "指引巴士站牌",
@@ -182,7 +390,33 @@
           "plainJa": "二番のりばから出ます。",
           "romaji": "Ni-ban noriba kara demasu.",
           "cantonese": "由 2 號乘車處（站牌）開出。",
-          "listeningTip": "巴士站通常叫「〜ばんのりば（〜號乘車處）」。"
+          "listeningTip": "巴士站通常叫「〜ばんのりば（〜號乘車處）」。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>二番<rt>にばん</rt></ruby>のりばから<ruby>出<rt>で</rt></ruby>ます。",
+              "plainJa": "二番のりばから出ます。",
+              "romaji": "Ni-ban noriba kara demasu.",
+              "cantonese": "由 2 號乘車處（站牌）開出。",
+              "listeningTip": "巴士站通常叫「〜ばんのりば（〜號乘車處）」。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>外<rt>そと</rt></ruby>の<ruby>二番<rt>にばん</rt></ruby>バス<ruby>停<rt>てい</rt></ruby>から<ruby>乗<rt>の</rt></ruby>れますよ。",
+              "plainJa": "外の二番バス停から乗れますよ。",
+              "romaji": "Soto no ni-ban basutei kara noremasu yo.",
+              "cantonese": "喺外面 2 號巴士站可以上車㗎。",
+              "listeningTip": "「バスてい（巴士停）」就係巴士站，「そと（外面）」代表行出車站外面。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>二番<rt>にばん</rt></ruby>のりばです。",
+              "plainJa": "二番のりばです。",
+              "romaji": "Ni-ban noriba desu.",
+              "cantonese": "係 2 號站牌。",
+              "listeningTip": "最精簡講法，直接搵地下或柱上寫住「2番」嘅牌就啱。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -242,7 +476,33 @@
           "plainJa": "残高が不足しています。",
           "romaji": "Zandaka ga fusoku shite imasu.",
           "cantonese": "張卡餘額唔夠。",
-          "listeningTip": "「ざんだか（餘額）」＋「ふそく（不足）」，聽到就知要去增值機入錢。"
+          "listeningTip": "「ざんだか（餘額）」＋「ふそく（不足）」，聽到就知要去增值機入錢。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>残高<rt>ざんだか</rt></ruby>が<ruby>不足<rt>ふそく</rt></ruby>しています。",
+              "plainJa": "残高が不足しています。",
+              "romaji": "Zandaka ga fusoku shite imasu.",
+              "cantonese": "張卡餘額唔夠。",
+              "listeningTip": "「ざんだか（餘額）」＋「ふそく（不足）」，聽到就知要去增值機入錢。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "チャージが<ruby>足<rt>た</rt></ruby>りないみたいですね。",
+              "plainJa": "チャージが足りないみたいですね。",
+              "romaji": "Chāji ga tarinai mitai desu ne.",
+              "cantonese": "好似餘額唔夠錢喎。",
+              "listeningTip": "「たりない（唔夠）」係口語高頻詞，聽到「チャージ＋たりない」即係要入錢。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>残高<rt>ざんだか</rt></ruby><ruby>不足<rt>ぶそく</rt></ruby>ですね。",
+              "plainJa": "残高不足ですね。",
+              "romaji": "Zandaka busoku desu ne.",
+              "cantonese": "餘額不足呀。",
+              "listeningTip": "閘機螢幕亦會直接顯示紅字「残高不足」。"
+            }
+          ]
         },
         {
           "style": "指引去增值／精算機",
@@ -250,7 +510,33 @@
           "plainJa": "あちらの精算機でチャージしてください。",
           "romaji": "Achira no seisanki de chāji shite kudasai.",
           "cantonese": "請去嗰邊部補票機（精算機）增值。",
-          "listeningTip": "「チャージ（Charge）」就係增值，「せいさんき」係黃色或粉紅色補票機。"
+          "listeningTip": "「チャージ（Charge）」就係增值，「せいさんき」係黃色或粉紅色補票機。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "あちらの<ruby>精算機<rt>せいさんき</rt></ruby>でチャージしてください。",
+              "plainJa": "あちらの精算機でチャージしてください。",
+              "romaji": "Achira no seisanki de chāji shite kudasai.",
+              "cantonese": "請去嗰邊部補票機（精算機）增值。",
+              "listeningTip": "「チャージ（Charge）」就係增值，「せいさんき」係黃色或粉紅色補票機。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "そこの<ruby>機械<rt>きかい</rt></ruby>で<ruby>千円<rt>せんえん</rt></ruby>ほど<ruby>入<rt>い</rt></ruby>れてください。",
+              "plainJa": "そこの機械で千円ほど入れてください。",
+              "romaji": "Soko no kikai de sen-en hodo irete kudasai.",
+              "cantonese": "唔該喺嗰邊部機入返一千円左右。",
+              "listeningTip": "「きかい（機器）」＋「いれて（放入去）」，指叫你去部機入錢增值。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "あそこでチャージできますよ。",
+              "plainJa": "あそこでチャージできますよ。",
+              "romaji": "Asoko de chāji dekimasu yo.",
+              "cantonese": "嗰邊可以增值呀。",
+              "listeningTip": "捉住「チャージできます（可以增值）」，跟住站員指嘅方向行就啱。"
+            }
+          ]
         },
         {
           "style": "解釋不能使用 IC 卡",
@@ -258,7 +544,33 @@
           "plainJa": "この区間はICカードが使えません。",
           "romaji": "Kono kukan wa IC kādo ga tsukaemasen.",
           "cantonese": "呢段路線唔可以用 IC 卡。",
-          "listeningTip": "跨區或去郊區細站有時唔支援拍卡，站員會幫你用現金補票。"
+          "listeningTip": "跨區或去郊區細站有時唔支援拍卡，站員會幫你用現金補票。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "この<ruby>区間<rt>くかん</rt></ruby>はICカードが<ruby>使<rt>つか</rt></ruby>えません。",
+              "plainJa": "この区間はICカードが使えません。",
+              "romaji": "Kono kukan wa IC kādo ga tsukaemasen.",
+              "cantonese": "呢段路線唔可以用 IC 卡。",
+              "listeningTip": "跨區或去郊區細站有時唔支援拍卡，站員會幫你用現金補票。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "ここはSuicaに<ruby>対応<rt>たいおう</rt></ruby>していないんです。",
+              "plainJa": "ここはSuicaに対応していないんです。",
+              "romaji": "Koko wa Suica ni taiō shite inai n desu.",
+              "cantonese": "呢度未支援用 Suica（交通卡）㗎。",
+              "listeningTip": "「たいおうしていない（唔支援）」，聽到就知要改用現金買紙飛或補票。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>現金<rt>げんきん</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "現金でお願いします。",
+              "romaji": "Genkin de onegai shimasu.",
+              "cantonese": "唔該用現金補票。",
+              "listeningTip": "站員計完車資後通常直接講「げんきんで（用現金）」。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -315,7 +627,11 @@
       "type": "listening",
       "promptCantonese": "售票員問「何枚ですか」，佢想知咩？",
       "audioText": "何枚ですか。",
-      "options": ["買幾多張飛", "去邊個站", "幾點開車"],
+      "options": [
+        "買幾多張飛",
+        "去邊個站",
+        "幾點開車"
+      ],
       "answerIndex": 0,
       "explanation": "「なんまい」係問薄片物件（如車票）有幾多張。"
     },
@@ -324,7 +640,11 @@
       "type": "listening",
       "promptCantonese": "你問站員需唔需要買特急券，佢答呢句，代表咩意思？",
       "audioText": "乗車券だけで乗れます。",
-      "options": ["淨係用普通車票就搭得，唔使另買特急券", "一定要買特急券", "呢架車唔停嗰個站"],
+      "options": [
+        "淨係用普通車票就搭得，唔使另買特急券",
+        "一定要買特急券",
+        "呢架車唔停嗰個站"
+      ],
       "answerIndex": 0,
       "explanation": "「乗車券（普通車票）」＋「だけ（淨係）」＋「乗れます（搭得）」，代表唔使額外加錢。"
     },
@@ -333,7 +653,11 @@
       "type": "listening",
       "promptCantonese": "問巴士站牌時聽到「二番のりばから出ます」，你應該去邊度等車？",
       "audioText": "二番のりばから出ます。",
-      "options": ["2 號巴士站牌（乘車處）", "2 號電車月台", "2 號出口"],
+      "options": [
+        "2 號巴士站牌（乘車處）",
+        "2 號電車月台",
+        "2 號出口"
+      ],
       "answerIndex": 0,
       "explanation": "巴士乘車處通常叫「〜番のりば（〜ばんのりば）」。"
     },
@@ -382,7 +706,11 @@
       "promptCantonese": "請將以下字塊排成：「唔該，請問去機場嘅巴士喺幾號站牌上車？」",
       "targetPlainJa": "すみません、空港行きのバスは何番のりばですか。",
       "targetRomaji": "Sumimasen, kūkō-yuki no basu wa nan-ban noriba desu ka?",
-      "blocks": ["空港行きのバスは", "すみません、", "何番のりばですか。"]
+      "blocks": [
+        "空港行きのバスは",
+        "すみません、",
+        "何番のりばですか。"
+      ]
     },
     {
       "id": "stat_q08",
@@ -390,7 +718,100 @@
       "promptCantonese": "請將以下字塊排成：「唔該，請問搭呢架車需唔需要另外買特急券？」",
       "targetPlainJa": "すみません、この電車は特急券が必要ですか。",
       "targetRomaji": "Sumimasen, kono densha wa tokkyūken ga hitsuyō desu ka?",
-      "blocks": ["特急券が必要ですか。", "すみません、", "この電車は"]
+      "blocks": [
+        "特急券が必要ですか。",
+        "すみません、",
+        "この電車は"
+      ]
+    },
+    {
+      "id": "stat_q09",
+      "type": "listening",
+      "promptCantonese": "問站員喺邊度上車，佢用口語答呢句，你應該去邊？",
+      "audioText": "三番ホームから出ますよ。",
+      "options": [
+        "3 號月台",
+        "3 號出口",
+        "第 3 卡車廂"
+      ],
+      "answerIndex": 0,
+      "explanation": "除咗「番線」，日本車站亦好常叫月台做「ホーム（Home）」，「三番ホーム」即 3 號月台。"
+    },
+    {
+      "id": "stat_q10",
+      "type": "listening",
+      "promptCantonese": "拍 IC 卡出唔到閘，站員睇完張卡講呢句，代表咩問題？",
+      "audioText": "チャージが足りないみたいですね。",
+      "options": [
+        "張卡過咗期",
+        "張卡餘額唔夠，要去增值",
+        "呢個站唔收紙飛"
+      ],
+      "answerIndex": 1,
+      "explanation": "「チャージ（增值額／餘額）」＋「足りない（唔夠）」，去精算機入返錢就出到閘。"
+    },
+    {
+      "id": "stat_q11",
+      "type": "listening",
+      "promptCantonese": "搭車前問使唔使另外買特急券，站員答呢句，即係點？",
+      "audioText": "特急券はいりませんよ。そのまま乗れます。",
+      "options": [
+        "一定要補買特急券",
+        "呢班車已經停駛",
+        "唔使特急券，就咁上車就搭得"
+      ],
+      "answerIndex": 2,
+      "explanation": "「いりません（唔需要）」＋「そのまま乗れます（就咁搭得）」，可以放心直接上車。"
+    },
+    {
+      "id": "stat_q12",
+      "type": "listening",
+      "promptCantonese": "買車票時聽到站員簡短問「片道でよろしいですか」，佢確認緊咩？",
+      "audioText": "片道でよろしいですか。",
+      "options": [
+        "確認係咪買單程飛",
+        "確認係咪要指定席",
+        "確認係咪坐過站"
+      ],
+      "answerIndex": 0,
+      "explanation": "「片道（かたみち）」係單程，「よろしいですか」係確認「可以嗎？」。"
+    },
+    {
+      "id": "stat_q13",
+      "type": "response",
+      "promptCantonese": "你想搵地方幫 Suica 西瓜卡增值，應該點問站員？",
+      "audioText": "何かお困りですか。",
+      "options": [
+        "すみません、乗り越しました。",
+        "すみません、Suicaのチャージはどこですか。",
+        "自由席でお願いします。"
+      ],
+      "answerIndex": 1,
+      "explanation": "「チャージ（Charge）」就係增值，「〜はどこですか」係問「喺邊度？」。"
+    },
+    {
+      "id": "stat_q14",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該，請問去熊本嘅車喺幾號月台？」",
+      "targetPlainJa": "すみません、熊本行きは何番線ですか。",
+      "targetRomaji": "Sumimasen, Kumamoto-yuki wa nan-bansen desu ka?",
+      "blocks": [
+        "何番線ですか。",
+        "すみません、",
+        "熊本行きは"
+      ]
+    },
+    {
+      "id": "stat_q15",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該，我用張卡過唔到閘。」",
+      "targetPlainJa": "すみません、カードで通れません。",
+      "targetRomaji": "Sumimasen, kādo de tōremasen.",
+      "blocks": [
+        "通れません。",
+        "カードで",
+        "すみません、"
+      ]
     }
   ]
 }

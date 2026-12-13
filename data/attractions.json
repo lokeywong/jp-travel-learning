@@ -14,7 +14,33 @@
           "plainJa": "入場券は何枚ですか。",
           "romaji": "Nyūjōken wa nan-mai desu ka?",
           "cantonese": "請問入場券要幾多張？",
-          "listeningTip": "捉住「なんまい（幾多張）」就知問緊張數。"
+          "listeningTip": "捉住「なんまい（幾多張）」就知問緊張數。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>入場券<rt>にゅうじょうけん</rt></ruby>は<ruby>何枚<rt>なんまい</rt></ruby>ですか。",
+              "plainJa": "入場券は何枚ですか。",
+              "romaji": "Nyūjōken wa nan-mai desu ka?",
+              "cantonese": "請問入場券要幾多張？",
+              "listeningTip": "捉住「なんまい（幾多張）」就知問緊張數。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "チケットは<ruby>何枚<rt>なんまい</rt></ruby>ご<ruby>入用<rt>にゅうよう</rt></ruby>ですか。",
+              "plainJa": "チケットは何枚ご入用ですか。",
+              "romaji": "Chiketto wa nan-mai go-nyūyō desu ka?",
+              "cantonese": "請問門票需要幾多張呀？",
+              "listeningTip": "「チケット（Ticket）」＋「なんまい（幾多張）」，意思同問入場券一樣。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>何枚<rt>なんまい</rt></ruby>ですか。",
+              "plainJa": "何枚ですか。",
+              "romaji": "Nan-mai desu ka?",
+              "cantonese": "請問要幾多張？",
+              "listeningTip": "排隊人多時售票員會直接簡短問「なんまいですか」。"
+            }
+          ]
         },
         {
           "style": "人數確認問法",
@@ -22,7 +48,33 @@
           "plainJa": "大人何名様ですか。",
           "romaji": "Otona nan-mei-sama desu ka?",
           "cantonese": "請問成人有幾多位？",
-          "listeningTip": "「おとな（大人／成人）」＋「なんめいさま（幾多位）」＝成人幾多位。"
+          "listeningTip": "「おとな（大人／成人）」＋「なんめいさま（幾多位）」＝成人幾多位。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby><ruby>何名様<rt>なんめいさま</rt></ruby>ですか。",
+              "plainJa": "大人何名様ですか。",
+              "romaji": "Otona nan-mei-sama desu ka?",
+              "cantonese": "請問成人有幾多位？",
+              "listeningTip": "「おとな（大人／成人）」＋「なんめいさま（幾多位）」＝成人幾多位。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby>の<ruby>方<rt>かた</rt></ruby>は<ruby>何人<rt>なんにん</rt></ruby>ですか。",
+              "plainJa": "大人の方は何人ですか。",
+              "romaji": "Otona no kata wa nan-nin desu ka?",
+              "cantonese": "請問成人有幾多個呀？",
+              "listeningTip": "口語會講「なんにん（幾人）」代替「なんめいさま」，意思完全一樣。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>大人<rt>おとな</rt></ruby>お<ruby>二人<rt>ふたり</rt></ruby>ですか。",
+              "plainJa": "大人お二人ですか。",
+              "romaji": "Otona o-futari desu ka?",
+              "cantonese": "係咪兩位成人？",
+              "listeningTip": "兩個人行埋櫃檯時，職員通常直接估「おふたりですか（兩位嗎）」。"
+            }
+          ]
         },
         {
           "style": "確認指定入場時段",
@@ -30,7 +82,33 @@
           "plainJa": "何時の回になさいますか。",
           "romaji": "Nan-ji no kai ni nasaimasu ka?",
           "cantonese": "請問你想揀幾點嗰場（時段）入場？",
-          "listeningTip": "「なんじのかい（幾點嘅場次）」代表熱門景點要揀指定時間入場。"
+          "listeningTip": "「なんじのかい（幾點嘅場次）」代表熱門景點要揀指定時間入場。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>何時<rt>なんじ</rt></ruby>の<ruby>回<rt>かい</rt></ruby>になさいますか。",
+              "plainJa": "何時の回になさいますか。",
+              "romaji": "Nan-ji no kai ni nasaimasu ka?",
+              "cantonese": "請問你想揀幾點嗰場（時段）入場？",
+              "listeningTip": "「なんじのかい（幾點嘅場次）」代表熱門景點要揀指定時間入場。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "どの<ruby>時間帯<rt>じかんたい</rt></ruby>がよろしいですか。",
+              "plainJa": "どの時間帯がよろしいですか。",
+              "romaji": "Dono jikantai ga yoroshii desu ka?",
+              "cantonese": "請問你想要邊個時段呀？",
+              "listeningTip": "「じかんたい（時間帶）」就係入場時段，指住螢幕時間表都可以溝通。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>二時<rt>にじ</rt></ruby>でいいですか。",
+              "plainJa": "次の二時でいいですか。",
+              "romaji": "Tsugi no ni-ji de ii desu ka?",
+              "cantonese": "下一場兩點鐘 OK 唔 OK？",
+              "listeningTip": "職員有時會直接建議最近嗰一場，啱時間答「はい、お願いします」就得。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -90,7 +168,33 @@
           "plainJa": "予約画面を見せてください。",
           "romaji": "Yoyaku gamen o misete kudasai.",
           "cantonese": "請俾我睇下預約畫面。",
-          "listeningTip": "「よやくがめん（預約畫面）」＋「みせて（俾我睇）」＝打開手機憑證。"
+          "listeningTip": "「よやくがめん（預約畫面）」＋「みせて（俾我睇）」＝打開手機憑證。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>予約<rt>よやく</rt></ruby><ruby>画面<rt>がめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。",
+              "plainJa": "予約画面を見せてください。",
+              "romaji": "Yoyaku gamen o misete kudasai.",
+              "cantonese": "請俾我睇下預約畫面。",
+              "listeningTip": "「よやくがめん（預約畫面）」＋「みせて（俾我睇）」＝打開手機憑證。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "スマホの<ruby>予約<rt>よやく</rt></ruby>メールをお<ruby>見<rt>み</rt></ruby>せいただけますか。",
+              "plainJa": "スマホの予約メールをお見せいただけますか。",
+              "romaji": "Sumaho no yoyaku mēru o o-mise itadakemasu ka?",
+              "cantonese": "可唔可以俾我睇下手機封確認電郵？",
+              "listeningTip": "「スマホ（手機）」＋「メール（Email）」即係叫你開確認信畫面。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>予約<rt>よやく</rt></ruby><ruby>番号<rt>ばんごう</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "予約番号をお願いします。",
+              "romaji": "Yoyaku bangō o onegai shimasu.",
+              "cantonese": "唔該提供預約編號。",
+              "listeningTip": "「よやくばんごう（預約號碼）」，將手機顯示編號嗰頁遞過去最清楚。"
+            }
+          ]
         },
         {
           "style": "要求掃描 QR Code",
@@ -98,7 +202,33 @@
           "plainJa": "QRコードをこちらにかざしてください。",
           "romaji": "Kyūāru kōdo o kochira ni kazashite kudasai.",
           "cantonese": "請將 QR Code 擺喺呢度掃一掃。",
-          "listeningTip": "聽到「QRコード」就將手機二維碼對準掃描器。"
+          "listeningTip": "聽到「QRコード」就將手機二維碼對準掃描器。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "QRコードをこちらに<ruby>かざして<rt>かざして</rt></ruby>ください。",
+              "plainJa": "QRコードをこちらにかざしてください。",
+              "romaji": "Kyūāru kōdo o kochira ni kazashite kudasai.",
+              "cantonese": "請將 QR Code 擺喺呢度掃一掃。",
+              "listeningTip": "聽到「QRコード」就將手機二維碼對準掃描器。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "QRコードを<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>りますね。",
+              "plainJa": "QRコードを読み取りますね。",
+              "romaji": "Kyūāru kōdo o yomitorimasu ne.",
+              "cantonese": "我幫你掃一掃個 QR Code 呀。",
+              "listeningTip": "「よみとります（掃描讀取）」，職員會拎起掃描槍對住你部手機。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "こちらにピッとしてください。",
+              "plainJa": "こちらにピッとしてください。",
+              "romaji": "Kochira ni pitto shite kudasai.",
+              "cantonese": "喺呢度「嗶」一聲掃一掃就得。",
+              "listeningTip": "日本人好常用擬聲詞「ピッと（嗶一聲）」指掃碼或拍卡，超貼地！"
+            }
+          ]
         },
         {
           "style": "遞上實體票",
@@ -106,7 +236,33 @@
           "plainJa": "こちらが入場券になります。",
           "romaji": "Kochira ga nyūjōken ni narimasu.",
           "cantonese": "呢張就係你嘅入場券。",
-          "listeningTip": "代表換票完成，拎好實體飛就可以入場。"
+          "listeningTip": "代表換票完成，拎好實體飛就可以入場。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "こちらが<ruby>入場券<rt>にゅうじょうけん</rt></ruby>になります。",
+              "plainJa": "こちらが入場券になります。",
+              "romaji": "Kochira ga nyūjōken ni narimasu.",
+              "cantonese": "呢張就係你嘅入場券。",
+              "listeningTip": "代表換票完成，拎好實體飛就可以入場。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "はい、チケットお<ruby>渡<rt>わた</rt></ruby>ししますね。",
+              "plainJa": "はい、チケットお渡ししますね。",
+              "romaji": "Hai, chiketto o-watashi shimasu ne.",
+              "cantonese": "好，張門票俾返你啦。",
+              "listeningTip": "「おわたし（交給你）」，接過實體飛講聲多謝就可以行去入口。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "どうぞ、ごゆっくりお<ruby>楽<rt>たの</rt></ruby>しみください。",
+              "plainJa": "どうぞ、ごゆっくりお楽しみください。",
+              "romaji": "Dōzo, go-yukkuri o-tanoshimi kudasai.",
+              "cantonese": "請慢用／祝你玩得開心！",
+              "listeningTip": "景點遞完門票必講「おたのしみください（請盡情享受）」。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -158,7 +314,33 @@
           "plainJa": "はい、本日は通常どおり運行しています。",
           "romaji": "Hai, honjitsu wa tsūjō-dōri unkō shite imasu.",
           "cantonese": "有呀，今日照常開船／行駛。",
-          "listeningTip": "「つうじょうどおり（照常）」＋「うんこう（運行）」，即係今日有開。"
+          "listeningTip": "「つうじょうどおり（照常）」＋「うんこう（運行）」，即係今日有開。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "はい、<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>通常<rt>つうじょう</rt></ruby>どおり<ruby>運行<rt>うんこう</rt></ruby>しています。",
+              "plainJa": "はい、本日は通常どおり運行しています。",
+              "romaji": "Hai, honjitsu wa tsūjō-dōri unkō shite imasu.",
+              "cantonese": "有呀，今日照常開船／行駛。",
+              "listeningTip": "「つうじょうどおり（照常）」＋「うんこう（運行）」，即係今日有開。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "はい、<ruby>今日<rt>きょう</rt></ruby>は<ruby>普通<rt>ふつう</rt></ruby>に<ruby>出<rt>で</rt></ruby>ていますよ。",
+              "plainJa": "はい、今日は普通に出ていますよ。",
+              "romaji": "Hai, kyō wa futsū ni dete imasu yo.",
+              "cantonese": "有呀，今日照常有開出㗎。",
+              "listeningTip": "口語會講「ふつうに（平常地）」＋「でています（開出緊）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "はい、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですよ。",
+              "plainJa": "はい、大丈夫ですよ。",
+              "romaji": "Hai, daijōbu desu yo.",
+              "cantonese": "有呀，無問題（照常開）。",
+              "listeningTip": "親切簡短回覆，聽到「はい、大丈夫」就安心去排隊買飛。"
+            }
+          ]
         },
         {
           "style": "因天氣停航／暫停",
@@ -166,7 +348,33 @@
           "plainJa": "天候のため、本日は中止です。",
           "romaji": "Tenkō no tame, honjitsu wa chūshi desu.",
           "cantonese": "因為天氣關係，今日暫停行駛。",
-          "listeningTip": "聽到「ちゅうし（中止）」就代表今日取消、無開。"
+          "listeningTip": "聽到「ちゅうし（中止）」就代表今日取消、無開。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>天候<rt>てんこう</rt></ruby>のため、<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>です。",
+              "plainJa": "天候のため、本日は中止です。",
+              "romaji": "Tenkō no tame, honjitsu wa chūshi desu.",
+              "cantonese": "因為天氣關係，今日暫停行駛。",
+              "listeningTip": "聽到「ちゅうし（中止）」就代表今日取消、無開。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>雨<rt>あめ</rt></ruby>で<ruby>増水<rt>ぞうすい</rt></ruby>しているので、<ruby>今<rt>いま</rt></ruby>は<ruby>止<rt>と</rt></ruby>まっています。",
+              "plainJa": "雨で増水しているので、今は止まっています。",
+              "romaji": "Ame de zōsui shite iru node, ima wa tomatte imasu.",
+              "cantonese": "因為落雨水位升咗，依家暫時停開。",
+              "listeningTip": "捉住「あめ（雨）」同「とまっています（停咗）」，遊船同纜車好常咁解釋。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "すみません、<ruby>今日<rt>きょう</rt></ruby>はお<ruby>休<rt>やす</rt></ruby>みです。",
+              "plainJa": "すみません、今日はお休みです。",
+              "romaji": "Sumimasen, kyō wa o-yasumi desu.",
+              "cantonese": "唔好意思，今日休息／無開。",
+              "listeningTip": "「おやすみ（休息）」即係今日關閉或停航。"
+            }
+          ]
         },
         {
           "style": "告知關門／最後入場時間",
@@ -174,7 +382,33 @@
           "plainJa": "五時までです。最終入場は四時半です。",
           "romaji": "Go-ji made desu. Saishū nyūjō wa yo-ji han desu.",
           "cantonese": "開到五點，最後入場時間係四點半。",
-          "listeningTip": "「さいしゅうにゅうじょう（最終入場）」後面個時間就係截飛時間。"
+          "listeningTip": "「さいしゅうにゅうじょう（最終入場）」後面個時間就係截飛時間。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>五時<rt>ごじ</rt></ruby>までです。<ruby>最終<rt>さいしゅう</rt></ruby><ruby>入場<rt>にゅうじょう</rt></ruby>は<ruby>四時半<rt>よじはん</rt></ruby>です。",
+              "plainJa": "五時までです。最終入場は四時半です。",
+              "romaji": "Go-ji made desu. Saishū nyūjō wa yo-ji han desu.",
+              "cantonese": "開到五點，最後入場時間係四點半。",
+              "listeningTip": "「さいしゅうにゅうじょう（最終入場）」後面個時間就係截飛時間。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>受付<rt>うけつけ</rt></ruby>は<ruby>四時半<rt>よじはん</rt></ruby>までなのでお<ruby>気<rt>き</rt></ruby>をつけください。",
+              "plainJa": "受付は四時半までなのでお気をつけください。",
+              "romaji": "Uketsuke wa yo-ji han made nanode o-ki o tsuke kudasai.",
+              "cantonese": "售票／入場受理到四點半咋，要留意時間呀。",
+              "listeningTip": "「うけつけ（受付）」指賣飛或入場截止，好多景點會比關門早半小時截人。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>夕方<rt>ゆうがた</rt></ruby><ruby>五時<rt>ごじ</rt></ruby>で<ruby>閉<rt>し</rt></ruby>まります。",
+              "plainJa": "夕方五時で閉まります。",
+              "romaji": "Yūgata go-ji de shimarimasu.",
+              "cantonese": "傍晚五點關門。",
+              "listeningTip": "「しまります（關門）」前面嘅點數就係閉館時間。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -234,7 +468,33 @@
           "plainJa": "はい、フラッシュなしなら大丈夫です。",
           "romaji": "Hai, furasshu nashi nara daijōbu desu.",
           "cantonese": "可以呀，唔開閃光燈就無問題。",
-          "listeningTip": "「フラッシュなし（無閃光燈）」＋「大丈夫（OK）」，記得熄閃光燈。"
+          "listeningTip": "「フラッシュなし（無閃光燈）」＋「大丈夫（OK）」，記得熄閃光燈。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "はい、フラッシュなしなら<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "plainJa": "はい、フラッシュなしなら大丈夫です。",
+              "romaji": "Hai, furasshu nashi nara daijōbu desu.",
+              "cantonese": "可以呀，唔開閃光燈就無問題。",
+              "listeningTip": "「フラッシュなし（無閃光燈）」＋「大丈夫（OK）」，記得熄閃光燈。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "はい、<ruby>撮<rt>と</rt></ruby>っていただいて<ruby>構<rt>かま</rt></ruby>いませんよ。",
+              "plainJa": "はい、撮っていただいて構いませんよ。",
+              "romaji": "Hai, totte itadaite kamaimasen yo.",
+              "cantonese": "可以呀，歡迎影相無問題。",
+              "listeningTip": "「かまいません（唔介意／無所謂）」＝完全可以放心影。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "はい、いいですよ。",
+              "plainJa": "はい、いいですよ。",
+              "romaji": "Hai, ii desu yo.",
+              "cantonese": "好呀，可以影。",
+              "listeningTip": "最簡單直接嘅同意答覆。"
+            }
+          ]
         },
         {
           "style": "禁止影相",
@@ -242,15 +502,67 @@
           "plainJa": "申し訳ありませんが、撮影禁止です。",
           "romaji": "Mōshiwake arimasen ga, satsuei kinshi desu.",
           "cantonese": "唔好意思，呢度唔准影相。",
-          "listeningTip": "「さつえいきんし（撮影禁止）」係美術館同寺廟內殿常見提示。"
+          "listeningTip": "「さつえいきんし（撮影禁止）」係美術館同寺廟內殿常見提示。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>申<rt>もう</rt></ruby>し<ruby>訳<rt>わけ</rt></ruby>ありませんが、<ruby>撮影<rt>さつえい</rt></ruby><ruby>禁止<rt>きんし</rt></ruby>です。",
+              "plainJa": "申し訳ありませんが、撮影禁止です。",
+              "romaji": "Mōshiwake arimasen ga, satsuei kinshi desu.",
+              "cantonese": "唔好意思，呢度唔准影相。",
+              "listeningTip": "「さつえいきんし（撮影禁止）」係美術館同寺廟內殿常見提示。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "すみません、この<ruby>中<rt>なか</rt></ruby>は<ruby>写真<rt>しゃしん</rt></ruby>をご<ruby>遠慮<rt>えんりょ</rt></ruby>ください。",
+              "plainJa": "すみません、この中は写真をご遠慮ください。",
+              "romaji": "Sumimasen, kono naka wa shashin o go-enryo kudasai.",
+              "cantonese": "唔好意思，入面請唔好影相。",
+              "listeningTip": "日本人委婉拒絕會用「ごえんりょください（請克制／請勿）」，聽到即係唔准。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "ここは<ruby>写真<rt>しゃしん</rt></ruby>NGです。",
+              "plainJa": "ここは写真NGです。",
+              "romaji": "Koko wa shashin enujī desu.",
+              "cantonese": "呢度唔可以影相（NG）。",
+              "listeningTip": "日本口語超常用「NG（エヌジー）」代表唔可以／禁止。"
+            }
+          ]
         },
         {
           "style": "提醒保留票尾再入場",
-          "rubyHtml": "<ruby>チケット<rt>ちけっと</rt></ruby>を<ruby>見<rt>み</rt></ruby>せていただければ<ruby>再入場<rt>さいにゅうじょう</rt></ruby>できます。",
+          "rubyHtml": "チケットを<ruby>見<rt>み</rt></ruby>せていただければ<ruby>再入場<rt>さいにゅうじょう</rt></ruby>できます。",
           "plainJa": "チケットを見せていただければ再入場できます。",
           "romaji": "Chiketto o misete itadakereba sainyūjō dekimasu.",
           "cantonese": "只要出示返張門票就可以再入場。",
-          "listeningTip": "「さいにゅうじょう（再入場）」＋「できます（可以）」，記得袋好張票尾。"
+          "listeningTip": "「さいにゅうじょう（再入場）」＋「できます（可以）」，記得袋好張票尾。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "チケットを<ruby>見<rt>み</rt></ruby>せていただければ<ruby>再入場<rt>さいにゅうじょう</rt></ruby>できます。",
+              "plainJa": "チケットを見せていただければ再入場できます。",
+              "romaji": "Chiketto o misete itadakereba sainyūjō dekimasu.",
+              "cantonese": "只要出示返張門票就可以再入場。",
+              "listeningTip": "「さいにゅうじょう（再入場）」＋「できます（可以）」，記得袋好張票尾。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>半券<rt>はんけん</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていれば、また<ruby>入<rt>はい</rt></ruby>れますよ。",
+              "plainJa": "半券を持っていれば、また入れますよ。",
+              "romaji": "Hanken o motte ireba, mata hairemasu yo.",
+              "cantonese": "只要留返張票尾，就可以再入返嚟㗎。",
+              "listeningTip": "「はんけん（半券）」指撕剩嘅票尾，「またはいれます（可以再入）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>当日<rt>とうじつ</rt></ruby>なら<ruby>何度<rt>なんど</rt></ruby>でもOKです。",
+              "plainJa": "当日なら何度でもOKです。",
+              "romaji": "Tōjitsu nara nando demo ōkē desu.",
+              "cantonese": "即日之內出入幾多次都 OK。",
+              "listeningTip": "「とうじつ（即日）」＋「なんどでも（幾多次都得）」，好易明。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -310,7 +622,33 @@
           "plainJa": "はい、いいですよ。お撮りしますね。",
           "romaji": "Hai, ii desu yo. O-tori shimasu ne.",
           "cantonese": "好呀，無問題，我幫你哋影啦。",
-          "listeningTip": "聽到「いいですよ（好呀）」就遞部手機或相機俾對方。"
+          "listeningTip": "聽到「いいですよ（好呀）」就遞部手機或相機俾對方。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "はい、いいですよ。お<ruby>撮<rt>と</rt></ruby>りしますね。",
+              "plainJa": "はい、いいですよ。お撮りしますね。",
+              "romaji": "Hai, ii desu yo. O-tori shimasu ne.",
+              "cantonese": "好呀，無問題，我幫你哋影啦。",
+              "listeningTip": "聽到「いいですよ（好呀）」就遞部手機或相機俾對方。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "もちろんです！こちらでよろしいですか。",
+              "plainJa": "もちろんです！こちらでよろしいですか。",
+              "romaji": "Mochiron desu! Kochira de yoroshii desu ka?",
+              "cantonese": "梗係得啦！撳呢粒掣影係咪？",
+              "listeningTip": "「もちろん（當然）」，對方接過手機可能會順手確認快門掣位置。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "はい、<ruby>喜<rt>よろこ</rt></ruby>んで！",
+              "plainJa": "はい、喜んで！",
+              "romaji": "Hai, yorokonde!",
+              "cantonese": "好呀，樂意效勞！",
+              "listeningTip": "景點工作人員好常講「よろこんで（樂意）」，代表好樂意幫手。"
+            }
+          ]
         },
         {
           "style": "倒數影相口令",
@@ -318,7 +656,33 @@
           "plainJa": "はい、撮りますよ。いち、に、さん！",
           "romaji": "Hai, torimasu yo. Ichi, ni, san!",
           "cantonese": "好，影喇喎！一、二、三！",
-          "listeningTip": "「とりますよ（影喇喎）」後面跟住數「いち、に、さん（1、2、3）」或「はい、チーズ」。"
+          "listeningTip": "「とりますよ（影喇喎）」後面跟住數「いち、に、さん（1、2、3）」。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "はい、<ruby>撮<rt>と</rt></ruby>りますよ。いち、に、さん！",
+              "plainJa": "はい、撮りますよ。いち、に、さん！",
+              "romaji": "Hai, torimasu yo. Ichi, ni, san!",
+              "cantonese": "好，影喇喎！一、二、三！",
+              "listeningTip": "「とりますよ（影喇喎）」後面跟住數「いち、に、さん（1、2、3）」。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "いきますよ〜、はい、チーズ！",
+              "plainJa": "いきますよ〜、はい、チーズ！",
+              "romaji": "Ikimasu yo, hai, chīzu!",
+              "cantonese": "影喇喎～笑呀（Cheese）！",
+              "listeningTip": "「いきますよ（嚟喇喎）」配「はい、チーズ（Cheese）」係日本最經典影相口令。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "もう<ruby>一枚<rt>いちまい</rt></ruby>とりますね！",
+              "plainJa": "もう一枚とりますね！",
+              "romaji": "Mō ichi-mai torimasu ne!",
+              "cantonese": "我再幫你哋多影一張呀！",
+              "listeningTip": "熱心嘅日本人好多時會多影一張或直橫各一張，「もういちまい」＝再多一張。"
+            }
+          ]
         },
         {
           "style": "影完交還確認",
@@ -326,7 +690,33 @@
           "plainJa": "どうぞ。これで大丈夫ですか。",
           "romaji": "Dōzo. Kore de daijōbu desu ka?",
           "cantonese": "俾返你，睇下呢張 OK 唔 OK？",
-          "listeningTip": "對方遞返部機俾你問「大丈夫ですか」，睇完無問題就笑住講「ありがとうございます」。"
+          "listeningTip": "對方遞返部機俾你問「大丈夫ですか」，睇完無問題就笑住講「ありがとうございます」。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "どうぞ。これで<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか。",
+              "plainJa": "どうぞ。これで大丈夫ですか。",
+              "romaji": "Dōzo. Kore de daijōbu desu ka?",
+              "cantonese": "俾返你，睇下呢張 OK 唔 OK？",
+              "listeningTip": "對方遞返部機俾你問「大丈夫ですか」，睇完無問題就笑住講「ありがとうございます」。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "いかがでしょうか。ご<ruby>確認<rt>かくにん</rt></ruby>ください。",
+              "plainJa": "いかがでしょうか。ご確認ください。",
+              "romaji": "Ikaga deshō ka? Go-kakunin kudasai.",
+              "cantonese": "睇下影得點樣？請確認一下。",
+              "listeningTip": "「いかが（點樣）」＋「かくにん（確認）」，係景點職員常用禮貌講法。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "こんな<ruby>感<rt>かん</rt></ruby>じでどうですか。",
+              "plainJa": "こんな感じでどうですか。",
+              "romaji": "Konna kanji de dō desu ka?",
+              "cantonese": "影成咁樣得唔得呀？",
+              "listeningTip": "日本途人幫手影完最常講「こんな感じ（咁嘅感覺）でどうですか」。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -377,7 +767,11 @@
       "type": "listening",
       "promptCantonese": "售票員問「何時の回になさいますか」，佢問緊咩？",
       "audioText": "何時の回になさいますか。",
-      "options": ["想揀幾點嗰場時段入場", "成人有幾多位", "想唔想買套票"],
+      "options": [
+        "想揀幾點嗰場時段入場",
+        "成人有幾多位",
+        "想唔想買套票"
+      ],
       "answerIndex": 0,
       "explanation": "「なんじのかい（幾點嘅場次）」係問你想預約邊個時間段入場。"
     },
@@ -386,7 +780,11 @@
       "type": "listening",
       "promptCantonese": "你問碼頭職員今日有冇開船，佢答呢句，代表咩意思？",
       "audioText": "天候のため、本日は中止です。",
-      "options": ["因為天氣關係，今日暫停開船", "今日照常開船", "下一班船五點開"],
+      "options": [
+        "因為天氣關係，今日暫停開船",
+        "今日照常開船",
+        "下一班船五點開"
+      ],
       "answerIndex": 0,
       "explanation": "「天候（天氣）」＋「中止（暫停／取消）」代表今日無開。"
     },
@@ -435,7 +833,11 @@
       "promptCantonese": "請將以下字塊排成：「唔該兩位成人。」",
       "targetPlainJa": "大人二人お願いします。",
       "targetRomaji": "Otona futari onegai shimasu.",
-      "blocks": ["お願いします。", "大人", "二人"]
+      "blocks": [
+        "お願いします。",
+        "大人",
+        "二人"
+      ]
     },
     {
       "id": "attr_q07",
@@ -443,7 +845,11 @@
       "promptCantonese": "請將以下字塊排成：「唔該，請問今日有冇開船？」",
       "targetPlainJa": "すみません、今日は船は出ていますか。",
       "targetRomaji": "Sumimasen, kyō wa fune wa dete imasu ka?",
-      "blocks": ["船は出ていますか。", "すみません、", "今日は"]
+      "blocks": [
+        "船は出ていますか。",
+        "すみません、",
+        "今日は"
+      ]
     },
     {
       "id": "attr_q08",
@@ -451,7 +857,100 @@
       "promptCantonese": "請將以下字塊排成：「唔好意思，可唔可以幫我哋影張相？」",
       "targetPlainJa": "すみません、写真を撮っていただけませんか。",
       "targetRomaji": "Sumimasen, shashin o totte itadakemasen ka?",
-      "blocks": ["撮っていただけませんか。", "すみません、", "写真を"]
+      "blocks": [
+        "撮っていただけませんか。",
+        "すみません、",
+        "写真を"
+      ]
+    },
+    {
+      "id": "attr_q09",
+      "type": "listening",
+      "promptCantonese": "電子票換飛時聽到職員講呢句，佢想你做咩？",
+      "audioText": "こちらにピッとしてください。",
+      "options": [
+        "將 QR Code 擺喺掃描器度「嗶」一聲掃一掃",
+        "去隔離排現金隊",
+        "熄咗手機閃光燈"
+      ],
+      "answerIndex": 0,
+      "explanation": "日本人超常用擬聲詞「ピッと（嗶一聲）」示意掃 QR Code 或拍卡。"
+    },
+    {
+      "id": "attr_q10",
+      "type": "listening",
+      "promptCantonese": "喺美術館問可唔可以影相，職員答呢句，代表咩意思？",
+      "audioText": "すみません、この中は写真をご遠慮ください。",
+      "options": [
+        "唔開閃光燈就可以影",
+        "入面唔准影相",
+        "只可以用手機影相"
+      ],
+      "answerIndex": 1,
+      "explanation": "日文「ご遠慮ください（請克制／請勿）」係委婉但明確嘅禁止提示，代表入面唔可以影相。"
+    },
+    {
+      "id": "attr_q11",
+      "type": "listening",
+      "promptCantonese": "問職員可唔可以中途出去再入場，佢答呢句，你要留意咩？",
+      "audioText": "半券を持っていれば、また入れますよ。",
+      "options": [
+        "唔可以再入場",
+        "要另外補錢先入得返",
+        "只要留住票尾就可以再入場"
+      ],
+      "answerIndex": 2,
+      "explanation": "「半券（はんけん）」係票尾，「また入れます（可以再入返嚟）」，千祈唔好掉咗張飛！"
+    },
+    {
+      "id": "attr_q12",
+      "type": "listening",
+      "promptCantonese": "問下一班遊船幾點前要買飛，聽到呢句代表咩？",
+      "audioText": "受付は四時半までなのでお気をつけください。",
+      "options": [
+        "售票／入場受理到四點半就截止",
+        "四點半先開始開門",
+        "今日因落雨已經停航"
+      ],
+      "answerIndex": 0,
+      "explanation": "「受付（うけつけ）」指接待／售票截止，四點半之後就買唔到飛或入唔到場。"
+    },
+    {
+      "id": "attr_q13",
+      "type": "response",
+      "promptCantonese": "你喺網上買咗電子飛，行到換票櫃檯想換實體門票，應該講邊句？",
+      "audioText": "いらっしゃいませ。",
+      "options": [
+        "今日は何時までですか。",
+        "すみません、ネットで予約しました。チケットに引き換えたいです。",
+        "すみません、ここで写真を撮ってもいいですか。"
+      ],
+      "answerIndex": 1,
+      "explanation": "「ネットで予約しました（網上預約咗）」＋「引き換えたいです（想兌換）」最準確。"
+    },
+    {
+      "id": "attr_q14",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該，請問呢度可唔可以影相？」",
+      "targetPlainJa": "すみません、ここで写真を撮ってもいいですか。",
+      "targetRomaji": "Sumimasen, koko de shashin o totte mo ii desu ka?",
+      "blocks": [
+        "写真を撮っても",
+        "すみません、",
+        "いいですか。",
+        "ここで"
+      ]
+    },
+    {
+      "id": "attr_q15",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「請問今日營業到幾點？」",
+      "targetPlainJa": "今日は何時までですか。",
+      "targetRomaji": "Kyō wa nan-ji made desu ka?",
+      "blocks": [
+        "何時までですか。",
+        "今日は"
+      ]
     }
   ]
 }

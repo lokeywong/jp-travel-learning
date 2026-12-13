@@ -9,12 +9,38 @@
       "situation": "未到入住時間：先寄存行李",
       "staffVariants": [
         {
-          "style": "常見敬語",
+          "style": "詢問寄存行李",
           "rubyHtml": "<ruby>荷物<rt>にもつ</rt></ruby>をお<ruby>預<rt>あず</rt></ruby>かりしましょうか。",
           "plainJa": "荷物をお預かりしましょうか。",
           "romaji": "Nimotsu o o-azukari shimashō ka?",
           "cantonese": "請問幫你寄存行李好唔好？",
-          "listeningTip": "捉住「にもつ（行李）」同「あずかり（寄存）」就知職員問緊寄存行李。"
+          "listeningTip": "捉住「にもつ（行李）」同「あずかり（寄存）」就知職員問緊寄存行李。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>荷物<rt>にもつ</rt></ruby>をお<ruby>預<rt>あず</rt></ruby>かりしましょうか。",
+              "plainJa": "荷物をお預かりしましょうか。",
+              "romaji": "Nimotsu o o-azukari shimashō ka?",
+              "cantonese": "請問幫你寄存行李好唔好？",
+              "listeningTip": "捉住「にもつ（行李）」同「あずかり（寄存）」就知職員問緊寄存行李。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "お<ruby>荷物<rt>にもつ</rt></ruby>、お<ruby>預<rt>あず</rt></ruby>かりしますね。",
+              "plainJa": "お荷物、お預かりしますね。",
+              "romaji": "O-nimotsu, o-azukari shimasu ne.",
+              "cantonese": "我幫你先寄存行李啦。",
+              "listeningTip": "見到你拖住篋企喺櫃檯，親切啲嘅職員會直接話「お預かりしますね」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "お<ruby>荷物<rt>にもつ</rt></ruby>のお<ruby>預<rt>あず</rt></ruby>かりですか。",
+              "plainJa": "お荷物のお預かりですか。",
+              "romaji": "O-nimotsu no o-azukari desu ka?",
+              "cantonese": "請問係要寄存行李嗎？",
+              "listeningTip": "好簡短嘅確認問法，直接答「はい（係）」就搞掂。"
+            }
+          ]
         },
         {
           "style": "確認拎返時間",
@@ -22,7 +48,33 @@
           "plainJa": "何時頃お戻りになりますか。",
           "romaji": "Nan-ji goro o-modori ni narimasu ka?",
           "cantonese": "請問大概幾點左右會返嚟？",
-          "listeningTip": "「なんじごろ（幾點左右）」加「もどり（返嚟）」，代表問你預計幾點返。"
+          "listeningTip": "「なんじごろ（幾點左右）」加「もどり（返嚟）」，代表問你預計幾點返。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>何時頃<rt>なんじごろ</rt></ruby>お<ruby>戻<rt>もど</rt></ruby>りになりますか。",
+              "plainJa": "何時頃お戻りになりますか。",
+              "romaji": "Nan-ji goro o-modori ni narimasu ka?",
+              "cantonese": "請問大概幾點左右會返嚟？",
+              "listeningTip": "「なんじごろ（幾點左右）」加「もどり（返嚟）」，代表問你預計幾點返。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "だいたい<ruby>何時<rt>なんじ</rt></ruby>くらいに<ruby>戻<rt>もど</rt></ruby>られますか。",
+              "plainJa": "だいたい何時くらいに戻られますか。",
+              "romaji": "Daitai nan-ji kurai ni modoraremasu ka?",
+              "cantonese": "大概幾點左右會返嚟呀？",
+              "listeningTip": "聽到「だいたい（大概）」＋「なんじ（幾點）」就係問大概時間。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>何時頃<rt>なんじごろ</rt></ruby>お<ruby>戻<rt>もど</rt></ruby>りですか。",
+              "plainJa": "何時頃お戻りですか。",
+              "romaji": "Nan-ji goro o-modori desu ka?",
+              "cantonese": "大約幾點返？",
+              "listeningTip": "省去後面長敬語，節奏較快，核心依然係「なんじごろ（幾點左右）」。"
+            }
+          ]
         },
         {
           "style": "確認今日入住",
@@ -30,7 +82,33 @@
           "plainJa": "本日ご宿泊のご予定ですか。",
           "romaji": "Honjitsu go-shukuhaku no go-yotei desu ka?",
           "cantonese": "請問你係咪安排咗今日入住？",
-          "listeningTip": "「ほんじつ（今日）」同「しゅくはく（住宿）」係核心關鍵詞。"
+          "listeningTip": "「ほんじつ（今日）」同「しゅくはく（住宿）」係核心關鍵詞。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>本日<rt>ほんじつ</rt></ruby>ご<ruby>宿泊<rt>しゅくはく</rt></ruby>のご<ruby>予定<rt>よてい</rt></ruby>ですか。",
+              "plainJa": "本日ご宿泊のご予定ですか。",
+              "romaji": "Honjitsu go-shukuhaku no go-yotei desu ka?",
+              "cantonese": "請問你係咪安排咗今日入住？",
+              "listeningTip": "「ほんじつ（今日）」同「しゅくはく（住宿）」係核心關鍵詞。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>今日<rt>きょう</rt></ruby>からご<ruby>宿泊<rt>しゅくはく</rt></ruby>ですか。",
+              "plainJa": "今日からご宿泊ですか。",
+              "romaji": "Kyō kara go-shukuhaku desu ka?",
+              "cantonese": "請問係今日開始住嗎？",
+              "listeningTip": "用口語啲嘅「きょう（今日）」代替「ほんじつ」，更易聽得明。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>本日<rt>ほんじつ</rt></ruby>チェックインですか。",
+              "plainJa": "本日チェックインですか。",
+              "romaji": "Honjitsu chekkuin desu ka?",
+              "cantonese": "係今日 Check-in 嗎？",
+              "listeningTip": "直接用英文外來語「チェックイン（Check-in）」，聽到即明。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -85,12 +163,38 @@
       "situation": "辦理入住 Check-in、確認姓名與護照",
       "staffVariants": [
         {
-          "style": "常見敬語",
+          "style": "確認預約姓名",
           "rubyHtml": "<ruby>予約<rt>よやく</rt></ruby>のお<ruby>名前<rt>なまえ</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけますか。",
           "plainJa": "予約のお名前を教えていただけますか。",
           "romaji": "Yoyaku no onamae o oshiete itadakemasu ka?",
           "cantonese": "請問可以話我知預約嘅名嗎？",
-          "listeningTip": "捉住「よやく（預約）」同「なまえ（名字）」就知要報名。"
+          "listeningTip": "捉住「よやく（預約）」同「なまえ（名字）」就知要報名。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>予約<rt>よやく</rt></ruby>のお<ruby>名前<rt>なまえ</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけますか。",
+              "plainJa": "予約のお名前を教えていただけますか。",
+              "romaji": "Yoyaku no onamae o oshiete itadakemasu ka?",
+              "cantonese": "請問可以話我知預約嘅名嗎？",
+              "listeningTip": "捉住「よやく（預約）」同「なまえ（名字）」就知要報名。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "お<ruby>名前<rt>なまえ</rt></ruby>をお<ruby>伺<rt>うかが</rt></ruby>いしてもよろしいですか。",
+              "plainJa": "お名前をお伺いしてもよろしいですか。",
+              "romaji": "Onamae o o-ukagai shite mo yoroshii desu ka?",
+              "cantonese": "請問可以點稱呼你（預約姓名）？",
+              "listeningTip": "高級酒店常用「おうかがい（詢問）」，總之聽到「おなまえ」就係問名。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "ご<ruby>予約<rt>よやく</rt></ruby>のお<ruby>名前<rt>なまえ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "ご予約のお名前をお願いします。",
+              "romaji": "Go-yoyaku no onamae o onegai shimasu.",
+              "cantonese": "唔該講下預約個名。",
+              "listeningTip": "商務酒店常見精簡句式，「おなまえをお願いします」＝請報姓名。"
+            }
+          ]
         },
         {
           "style": "要求出示護照",
@@ -98,7 +202,33 @@
           "plainJa": "パスポートを見せていただけますか。",
           "romaji": "Pasupōto o misete itadakemasu ka?",
           "cantonese": "請問可唔可以俾我睇下護照？",
-          "listeningTip": "聽到「パスポート（Passport 護照）」就遞護照出嚟。"
+          "listeningTip": "聽到「パスポート（Passport 護照）」就遞護照出嚟。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "パスポートを<ruby>見<rt>み</rt></ruby>せていただけますか。",
+              "plainJa": "パスポートを見せていただけますか。",
+              "romaji": "Pasupōto o misete itadakemasu ka?",
+              "cantonese": "請問可唔可以俾我睇下護照？",
+              "listeningTip": "聽到「パスポート（Passport 護照）」就遞護照出嚟。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "パスポートを<ruby>拝見<rt>はいけん</rt></ruby>してもよろしいですか。",
+              "plainJa": "パスポートを拝見してもよろしいですか。",
+              "romaji": "Pasupōto o haiken shite mo yoroshii desu ka?",
+              "cantonese": "請問方便俾我查閱一下護照嗎？",
+              "listeningTip": "「はいけん（拜見）」係「睇」嘅敬語，核心都係捉住「パスポート」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "パスポートをお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "パスポートをお願いします。",
+              "romaji": "Pasupōto o onegai shimasu.",
+              "cantonese": "唔該出示護照。",
+              "listeningTip": "最直接簡短嘅講法，有時亦會加「ご提示（ていじ）」。"
+            }
+          ]
         },
         {
           "style": "確認晚數",
@@ -106,7 +236,33 @@
           "plainJa": "何泊のご予定ですか。",
           "romaji": "Nan-paku no go-yotei desu ka?",
           "cantonese": "請問打算住幾多晚？",
-          "listeningTip": "「なんぱく（幾晚）」係問住宿晚數，用「〜はく」答。"
+          "listeningTip": "「なんぱく（幾晚）」係問住宿晚數，用「〜はく」答。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>何泊<rt>なんぱく</rt></ruby>のご<ruby>予定<rt>よてい</rt></ruby>ですか。",
+              "plainJa": "何泊のご予定ですか。",
+              "romaji": "Nan-paku no go-yotei desu ka?",
+              "cantonese": "請問打算住幾多晚？",
+              "listeningTip": "「なんぱく（幾晚）」係問住宿晚數，用「〜はく」答。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>何泊<rt>なんぱく</rt></ruby>されますか。",
+              "plainJa": "何泊されますか。",
+              "romaji": "Nan-paku saremasu ka?",
+              "cantonese": "請問住幾多晚呀？",
+              "listeningTip": "較口語自然嘅講法，同樣捉住開頭嘅「なんぱく（幾晚）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>二泊<rt>にはく</rt></ruby>でお<ruby>間違<rt>まちが</rt></ruby>いないですか。",
+              "plainJa": "二泊でお間違いないですか。",
+              "romaji": "Ni-haku de o-machigai nai desu ka?",
+              "cantonese": "住兩晚無錯係咪？",
+              "listeningTip": "職員睇到系統資料時會直接讀出晚數確認，「まちがいない」＝無錯。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -166,7 +322,33 @@
           "plainJa": "朝食は七時からです。",
           "romaji": "Chōshoku wa shichi-ji kara desu.",
           "cantonese": "早餐由七點開始。",
-          "listeningTip": "「ちょうしょく（早餐）」加「〜じから（由幾點開始）」，捉住時間數字就明。"
+          "listeningTip": "「ちょうしょく（早餐）」加「〜じから（由幾點開始）」，捉住時間數字就明。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>朝食<rt>ちょうしょく</rt></ruby>は<ruby>七時<rt>しちじ</rt></ruby>からです。",
+              "plainJa": "朝食は七時からです。",
+              "romaji": "Chōshoku wa shichi-ji kara desu.",
+              "cantonese": "早餐由七點開始。",
+              "listeningTip": "「ちょうしょく（早餐）」加「〜じから（由幾點開始）」，捉住時間數字就明。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>朝<rt>あさ</rt></ruby>ごはんは<ruby>七時<rt>しちじ</rt></ruby>から<ruby>開<rt>あ</rt></ruby>いていますよ。",
+              "plainJa": "朝ごはんは七時から開いていますよ。",
+              "romaji": "Asagohan wa shichi-ji kara aite imasu yo.",
+              "cantonese": "早餐餐廳由七點開始營業㗎。",
+              "listeningTip": "民宿或親切啲嘅職員會講「あさごはん（朝ごはん）」代替「ちょうしょく」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>七時<rt>しちじ</rt></ruby>スタートになります。",
+              "plainJa": "七時スタートになります。",
+              "romaji": "Shichi-ji sutāto ni narimasu.",
+              "cantonese": "七點鐘開始。",
+              "listeningTip": "聽到時間數字配「スタート（Start 開始）」就知幾點有得食。"
+            }
+          ]
         },
         {
           "style": "說明 Wi-Fi 密碼位置",
@@ -174,7 +356,33 @@
           "plainJa": "Wi-Fiのパスワードは紙に書いてあります。",
           "romaji": "Wi-Fi no pasuwādo wa kami ni kaite arimasu.",
           "cantonese": "Wi-Fi 密碼已經寫咗喺張紙上面。",
-          "listeningTip": "「パスワード（Password）」係密碼，「かみ（紙）」係紙。"
+          "listeningTip": "「パスワード（Password）」係密碼，「かみ（紙）」係紙。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "Wi-Fiのパスワードは<ruby>紙<rt>かみ</rt></ruby>に<ruby>書<rt>か</rt></ruby>いてあります。",
+              "plainJa": "Wi-Fiのパスワードは紙に書いてあります。",
+              "romaji": "Wi-Fi no pasuwādo wa kami ni kaite arimasu.",
+              "cantonese": "Wi-Fi 密碼已經寫咗喺張紙上面。",
+              "listeningTip": "「パスワード（Password）」係密碼，「かみ（紙）」係紙。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "パスワードはこちらの<ruby>案内<rt>あんない</rt></ruby>に<ruby>載<rt>の</rt></ruby>っていますよ。",
+              "plainJa": "パスワードはこちらの案内に載っていますよ。",
+              "romaji": "Pasuwādo wa kochira no annai ni notte imasu yo.",
+              "cantonese": "密碼寫咗喺呢張入住指南上面呀。",
+              "listeningTip": "「あんない（案内）」指館內說明紙或房卡套，「のっています」＝印咗喺上面。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "お<ruby>部屋<rt>へや</rt></ruby>のテレビにも<ruby>出<rt>で</rt></ruby>ています。",
+              "plainJa": "お部屋のテレビにも出ています。",
+              "romaji": "O-heya no terebi ni mo dete imasu.",
+              "cantonese": "間房部電視畫面都有顯示。",
+              "listeningTip": "日本商務酒店好常將 Wi-Fi 密碼顯示喺房內「テレビ（電視）」開機畫面。"
+            }
+          ]
         },
         {
           "style": "指引位置",
@@ -182,7 +390,33 @@
           "plainJa": "エレベーターはあちらです。",
           "romaji": "Erebētā wa achira desu.",
           "cantonese": "升降機喺嗰邊。",
-          "listeningTip": "「エレベーター（Elevator 升降機）」加「あちら（嗰邊）」，留意職員手勢。"
+          "listeningTip": "「エレベーター（Elevator 升降機）」加「あちら（嗰邊）」，留意職員手勢。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "エレベーターはあちらです。",
+              "plainJa": "エレベーターはあちらです。",
+              "romaji": "Erebētā wa achira desu.",
+              "cantonese": "升降機喺嗰邊。",
+              "listeningTip": "「エレベーター（Elevator 升降機）」加「あちら（嗰邊）」，留意職員手勢。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "エレベーターは<ruby>奥<rt>おく</rt></ruby>の<ruby>右<rt>みぎ</rt></ruby>にございます。",
+              "plainJa": "エレベーターは奥の右にございます。",
+              "romaji": "Erebētā wa oku no migi ni gozaimasu.",
+              "cantonese": "升降機喺入面右邊。",
+              "listeningTip": "捉住方向詞「おく（入面）」、「みぎ（右）」或「ひだり（左）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "あちらを<ruby>右<rt>みぎ</rt></ruby>です。",
+              "plainJa": "あちらを右です。",
+              "romaji": "Achira o migi desu.",
+              "cantonese": "嗰邊轉右就係。",
+              "listeningTip": "簡潔指路句，配合手勢一眼就明。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -242,7 +476,33 @@
           "plainJa": "部屋番号を教えていただけますか。",
           "romaji": "Heya bangō o oshiete itadakemasu ka?",
           "cantonese": "請問可以話我知房號嗎？",
-          "listeningTip": "聽到「へやばんごう（房號）」就報出你間房嘅號碼。"
+          "listeningTip": "聽到「へやばんごう（房號）」就報出你間房嘅號碼。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>部屋番号<rt>へやばんごう</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えていただけますか。",
+              "plainJa": "部屋番号を教えていただけますか。",
+              "romaji": "Heya bangō o oshiete itadakemasu ka?",
+              "cantonese": "請問可以話我知房號嗎？",
+              "listeningTip": "聽到「へやばんごう（房號）」就報出你間房嘅號碼。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "お<ruby>部屋<rt>へや</rt></ruby>の<ruby>番号<rt>ばんごう</rt></ruby>は<ruby>何番<rt>なんばん</rt></ruby>ですか。",
+              "plainJa": "お部屋の番号は何番ですか。",
+              "romaji": "O-heya no bangō wa nan-ban desu ka?",
+              "cantonese": "請問你房號係幾號呀？",
+              "listeningTip": "「なんばん（幾號）」非常直白，直接報數字或俾房卡套職員睇都得。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "お<ruby>部屋番号<rt>へやばんごう</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "お部屋番号をお願いします。",
+              "romaji": "O-heya bangō o onegai shimasu.",
+              "cantonese": "唔該講下房號。",
+              "listeningTip": "電話打去櫃檯求助時最常聽到嘅精簡問法。"
+            }
+          ]
         },
         {
           "style": "表示馬上拿／去睇",
@@ -250,7 +510,33 @@
           "plainJa": "はい、すぐお持ちします。",
           "romaji": "Hai, sugu o-mochi shimasu.",
           "cantonese": "好嘅，我即刻拎過嚟。",
-          "listeningTip": "「すぐ（即刻）」加「もちします（拎／帶去）」，代表職員會幫你拎。"
+          "listeningTip": "「すぐ（即刻）」加「もちします（拎／帶去）」，代表職員會幫你拎。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "はい、すぐお<ruby>持<rt>も</rt></ruby>ちします。",
+              "plainJa": "はい、すぐお持ちします。",
+              "romaji": "Hai, sugu o-mochi shimasu.",
+              "cantonese": "好嘅，我即刻拎過嚟。",
+              "listeningTip": "「すぐ（即刻）」加「もちします（拎／帶去）」，代表職員會幫你拎。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "かしこまりました、すぐお<ruby>部屋<rt>へや</rt></ruby>へお<ruby>届<rt>とど</rt></ruby>けします。",
+              "plainJa": "かしこまりました、すぐお部屋へお届けします。",
+              "romaji": "Kashikomarimashita, sugu o-heya e o-todoke shimasu.",
+              "cantonese": "明白，即刻送上你間房。",
+              "listeningTip": "「かしこまりました（收到／明白）」＋「おとどけ（送上門）」，代表你返房等就得。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "はい、<ruby>今<rt>いま</rt></ruby>すぐ<ruby>持<rt>も</rt></ruby>ってきますね。",
+              "plainJa": "はい、今すぐ持ってきますね。",
+              "romaji": "Hai, ima sugu motte kimasu ne.",
+              "cantonese": "好呀，即刻拎出嚟俾你。",
+              "listeningTip": "親切口語，「いますぐ（依家即刻）」代表等一陣就有。"
+            }
+          ]
         },
         {
           "style": "確認借用物品",
@@ -258,7 +544,33 @@
           "plainJa": "傘をお貸ししますね。",
           "romaji": "Kasa o o-kashi shimasu ne.",
           "cantonese": "借把遮俾你啦。",
-          "listeningTip": "「かさ（遮／雨傘）」同「かしします（借出）」係核心詞彙。"
+          "listeningTip": "「かさ（遮／雨傘）」同「かしします（借出）」係核心詞彙。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>傘<rt>かさ</rt></ruby>をお<ruby>貸<rt>か</rt></ruby>ししますね。",
+              "plainJa": "傘をお貸ししますね。",
+              "romaji": "Kasa o o-kashi shimasu ne.",
+              "cantonese": "借把遮俾你啦。",
+              "listeningTip": "「かさ（遮／雨傘）」同「かしします（借出）」係核心詞彙。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "こちらの<ruby>傘<rt>かさ</rt></ruby>をご<ruby>自由<rt>じゆう</rt></ruby>にお<ruby>使<rt>つか</rt></ruby>いください。",
+              "plainJa": "こちらの傘をご自由にお使いください。",
+              "romaji": "Kochira no kasa o go-jiyū ni o-tsukai kudasai.",
+              "cantonese": "呢把遮請隨便拎去用啦。",
+              "listeningTip": "「ごじゆうに（自由地）」＝免費隨便借用，用完擺返門口遮架就得。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "はい、こちらどうぞ。",
+              "plainJa": "はい、こちらどうぞ。",
+              "romaji": "Hai, kochira dōzo.",
+              "cantonese": "好，呢把請拎去用。",
+              "listeningTip": "職員遞嘢俾你時最常講「どうぞ（請）」，笑住講「ありがとうございます」就得。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -318,7 +630,33 @@
           "plainJa": "ルームキーをお願いします。",
           "romaji": "Rūmu-kī o onegai shimasu.",
           "cantonese": "唔該交返房卡。",
-          "listeningTip": "「ルームキー（Room key 房卡）」就係叫你遞返張房卡出嚟。"
+          "listeningTip": "「ルームキー（Room key 房卡）」就係叫你遞返張房卡出嚟。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "ルームキーをお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "ルームキーをお願いします。",
+              "romaji": "Rūmu-kī o onegai shimasu.",
+              "cantonese": "唔該交返房卡。",
+              "listeningTip": "「ルームキー（Room key 房卡）」就係叫你遞返張房卡出嚟。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>鍵<rt>かぎ</rt></ruby>をお<ruby>預<rt>あず</rt></ruby>かりいたします。",
+              "plainJa": "鍵をお預かりいたします。",
+              "romaji": "Kagi o o-azukari itashimasu.",
+              "cantonese": "我幫你收返房卡／鎖匙。",
+              "listeningTip": "傳統旅館或有鎖匙嘅酒店會講「かぎ（鍵／鎖匙）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "カードキーはこちらへどうぞ。",
+              "plainJa": "カードキーはこちらへどうぞ。",
+              "romaji": "Kādo-kī wa kochira e dōzo.",
+              "cantonese": "張房卡放呢邊（回收箱／托盤）就得。",
+              "listeningTip": "「カードキー（Card key）」係磁卡房卡，睇住職員指住個托盤放低就得。"
+            }
+          ]
         },
         {
           "style": "道謝送客",
@@ -326,7 +664,33 @@
           "plainJa": "ありがとうございました。お気をつけていってらっしゃいませ。",
           "romaji": "Arigatō gozaimashita. O-ki o tsukete itterasshaimase.",
           "cantonese": "多謝晒，請小心路上安全，慢走！",
-          "listeningTip": "聽到「きをつけて（小心）」同「いってらっしゃいませ」就知退房手續完成。"
+          "listeningTip": "聽到「きをつけて（小心）」同「いってらっしゃいませ」就知退房手續完成。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "ありがとうございました。お<ruby>気<rt>き</rt></ruby>をつけていってらっしゃいませ。",
+              "plainJa": "ありがとうございました。お気をつけていってらっしゃいませ。",
+              "romaji": "Arigatō gozaimashita. O-ki o tsukete itterasshaimase.",
+              "cantonese": "多謝晒，請小心路上安全，慢走！",
+              "listeningTip": "聽到「きをつけて（小心）」同「いってらっしゃいませ」就知退房手續完成。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "ご<ruby>利用<rt>りよう</rt></ruby>ありがとうございました。よいご<ruby>旅行<rt>りょこう</rt></ruby>を！",
+              "plainJa": "ご利用ありがとうございました。よいご旅行を！",
+              "romaji": "Go-riyō arigatō gozaimashita. Yoi go-ryokō o!",
+              "cantonese": "多謝惠顧，祝你旅途愉快！",
+              "listeningTip": "「よいごりょこうを」係「Have a nice trip!」，微笑點頭回應即可。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "ありがとうございました。お<ruby>気<rt>き</rt></ruby>をつけて！",
+              "plainJa": "ありがとうございました。お気をつけて！",
+              "romaji": "Arigatō gozaimashita. O-ki o tsukete!",
+              "cantonese": "多謝晒，路上小心！",
+              "listeningTip": "親切簡潔嘅道別語，退房完成就可以放心離開。"
+            }
+          ]
         },
         {
           "style": "確認行李寄存",
@@ -334,7 +698,33 @@
           "plainJa": "今日中にお取りに来ますか。",
           "romaji": "Kyōjū ni o-tori ni kimasu ka?",
           "cantonese": "請問你會唔會今日之內返嚟拎？",
-          "listeningTip": "「きょうじゅう（今日之內）」加「とりにきます（返嚟拎）」，代表問拎行李時間。"
+          "listeningTip": "「きょうじゅう（今日之內）」加「とりにきます（返嚟拎）」，代表問拎行李時間。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>今日中<rt>きょうじゅう</rt></ruby>にお<ruby>取<rt>と</rt></ruby>りに<ruby>来<rt>き</rt></ruby>ますか。",
+              "plainJa": "今日中にお取りに来ますか。",
+              "romaji": "Kyōjū ni o-tori ni kimasu ka?",
+              "cantonese": "請問你會唔會今日之內返嚟拎？",
+              "listeningTip": "「きょうじゅう（今日之內）」加「とりにきます（返嚟拎）」，代表問拎行李時間。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>本日中<rt>ほんじつちゅう</rt></ruby>のお<ruby>引<rt>ひ</rt></ruby>き<ruby>取<rt>と</rt></ruby>りでしょうか。",
+              "plainJa": "本日中のお引き取りでしょうか。",
+              "romaji": "Honjitsuchū no o-hikitori deshō ka?",
+              "cantonese": "請問係今日之內返嚟拎返嗎？",
+              "listeningTip": "「ひきとり（領取）」係較正式講法，核心同樣係「ほんじつちゅう（今日內）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>何時頃<rt>なんじごろ</rt></ruby><ruby>取<rt>と</rt></ruby>りに<ruby>来<rt>き</rt></ruby>ますか。",
+              "plainJa": "何時頃取りに来ますか。",
+              "romaji": "Nan-ji goro tori ni kimasu ka?",
+              "cantonese": "大約幾點返嚟拎？",
+              "listeningTip": "直接問大概拎返行李嘅時間，可以答「夕方（ゆうがた・傍晚）」或具體點數。"
+            }
+          ]
         }
       ],
       "touristVariations": [
@@ -391,7 +781,11 @@
       "type": "listening",
       "promptCantonese": "未到入住時間，職員對你講呢句，佢問緊咩？",
       "audioText": "荷物をお預かりしましょうか。",
-      "options": ["問幫唔幫你寄存行李", "叫你交回房卡", "問幾點食早餐"],
+      "options": [
+        "問幫唔幫你寄存行李",
+        "叫你交回房卡",
+        "問幾點食早餐"
+      ],
       "answerIndex": 0,
       "explanation": "「にもつ（行李）」＋「あずかり（寄存）」係問幫唔幫手寄存行李。"
     },
@@ -400,7 +794,11 @@
       "type": "listening",
       "promptCantonese": "辦理入住時聽到職員講呢句，佢想你做咩？",
       "audioText": "パスポートを見せていただけますか。",
-      "options": ["出示護照", "選擇冷氣溫度", "拎返寄存行李"],
+      "options": [
+        "出示護照",
+        "選擇冷氣溫度",
+        "拎返寄存行李"
+      ],
       "answerIndex": 0,
       "explanation": "聽到「パスポート（Passport）」就知職員想睇你嘅護照。"
     },
@@ -449,7 +847,11 @@
       "promptCantonese": "請將以下字塊排成：「唔該，我想辦理入住。」",
       "targetPlainJa": "すみません、チェックインをお願いします。",
       "targetRomaji": "Sumimasen, chekkuin o onegai shimasu.",
-      "blocks": ["チェックインを", "すみません、", "お願いします。"]
+      "blocks": [
+        "チェックインを",
+        "すみません、",
+        "お願いします。"
+      ]
     },
     {
       "id": "hotel_q07",
@@ -457,7 +859,11 @@
       "promptCantonese": "請將以下字塊排成：「唔該，我想辦理退房。」",
       "targetPlainJa": "すみません、チェックアウトをお願いします。",
       "targetRomaji": "Sumimasen, chekkuauto o onegai shimasu.",
-      "blocks": ["お願いします。", "チェックアウトを", "すみません、"]
+      "blocks": [
+        "お願いします。",
+        "チェックアウトを",
+        "すみません、"
+      ]
     },
     {
       "id": "hotel_q08",
@@ -465,7 +871,98 @@
       "promptCantonese": "請將以下字塊排成：「唔該，請俾正式收據我。」",
       "targetPlainJa": "領収書をください。",
       "targetRomaji": "Ryōshūsho o kudasai.",
-      "blocks": ["ください。", "領収書を"]
+      "blocks": [
+        "ください。",
+        "領収書を"
+      ]
+    },
+    {
+      "id": "hotel_q09",
+      "type": "listening",
+      "promptCantonese": "行去櫃檯未講嘢，親切嘅職員咁講，代表佢想點？",
+      "audioText": "お荷物、お預かりしますね。",
+      "options": [
+        "幫你先寄存行李",
+        "問你住幾多晚",
+        "提你七點食早餐"
+      ],
+      "answerIndex": 0,
+      "explanation": "「お荷物（にもつ）」係行李，「お預かりしますね」係親切講法嘅「我幫你寄存啦」。"
+    },
+    {
+      "id": "hotel_q10",
+      "type": "listening",
+      "promptCantonese": "辦理入住時聽到職員用較正式敬語講呢句，佢想你做咩？",
+      "audioText": "お名前をお伺いしてもよろしいですか。",
+      "options": [
+        "俾房卡佢",
+        "講出你嘅預約姓名",
+        "簽收行李牌"
+      ],
+      "answerIndex": 1,
+      "explanation": "「お名前（名字）」＋「お伺い（詢問）」，無論點包裝，聽到「おなまえ」就係報預約名。"
+    },
+    {
+      "id": "hotel_q11",
+      "type": "listening",
+      "promptCantonese": "問職員 Wi-Fi 密碼時佢咁答，你應該去邊度睇？",
+      "audioText": "お部屋のテレビにも出ています。",
+      "options": [
+        "升降機入面",
+        "大堂收銀處",
+        "間房部電視畫面"
+      ],
+      "answerIndex": 2,
+      "explanation": "日本商務酒店好常將 Wi-Fi 密碼顯示喺「お部屋のテレビ（房內電視）」開機畫面。"
+    },
+    {
+      "id": "hotel_q12",
+      "type": "listening",
+      "promptCantonese": "退房時聽到職員講「カードキーはこちらへどうぞ」，佢想你點做？",
+      "audioText": "カードキーはこちらへどうぞ。",
+      "options": [
+        "將磁卡房卡擺喺佢指嘅位置交還",
+        "免費拎走張房卡做紀念",
+        "用信用卡補交房費"
+      ],
+      "answerIndex": 0,
+      "explanation": "「カードキー（Card key）」即係房卡，「こちらへどうぞ」叫你交返／放入回收托盤。"
+    },
+    {
+      "id": "hotel_q13",
+      "type": "response",
+      "promptCantonese": "你間房部冷氣開唔到，想向櫃檯反映，應該講邊句？",
+      "audioText": "どうなさいましたか。",
+      "options": [
+        "すみません、朝食は何時からですか。",
+        "すみません、部屋のエアコンが動きません。",
+        "チェックアウトのあと、荷物を預けられますか。"
+      ],
+      "answerIndex": 1,
+      "explanation": "「エアコン（冷氣）」＋「動きません（唔識郁／唔運作）」最直接清楚。"
+    },
+    {
+      "id": "hotel_q14",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「請問退房之後，可唔可以暫存行李？」",
+      "targetPlainJa": "チェックアウトのあと、荷物を預けられますか。",
+      "targetRomaji": "Chekkuauto no ato, nimotsu o azukeraremasu ka?",
+      "blocks": [
+        "荷物を",
+        "預けられますか。",
+        "チェックアウトのあと、"
+      ]
+    },
+    {
+      "id": "hotel_q15",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「請問早餐由幾點開始？」",
+      "targetPlainJa": "朝食は何時からですか。",
+      "targetRomaji": "Chōshoku wa nan-ji kara desu ka?",
+      "blocks": [
+        "何時からですか。",
+        "朝食は"
+      ]
     }
   ]
 }

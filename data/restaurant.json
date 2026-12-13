@@ -531,7 +531,11 @@
       "type": "listening",
       "promptCantonese": "聽店員講呢句，佢問緊咩？",
       "audioText": "お何人ですか。",
-      "options": ["請問有幾多人？", "請問有無預約？", "請問幾點埋單？"],
+      "options": [
+        "請問有幾多人？",
+        "請問有無預約？",
+        "請問幾點埋單？"
+      ],
       "answerIndex": 0,
       "explanation": "就算店員用「お何人ですか」而唔係「何名様」，核心都係問人數。"
     },
@@ -540,7 +544,11 @@
       "type": "listening",
       "promptCantonese": "埋單時聽到店員講呢句，代表咩意思？",
       "audioText": "現金のみとなります。",
-      "options": ["只收現金", "可以用信用卡", "需要收據嗎"],
+      "options": [
+        "只收現金",
+        "可以用信用卡",
+        "需要收據嗎"
+      ],
       "answerIndex": 0,
       "explanation": "「現金（げんきん）」係現金，「のみ」係「只限」，即係唔收信用卡或 IC 卡。"
     },
@@ -589,7 +597,10 @@
       "promptCantonese": "請將以下字塊排成禮貌簡單嘅句子：「唔該，兩位。」",
       "targetPlainJa": "すみません、二人です。",
       "targetRomaji": "Sumimasen, futari desu.",
-      "blocks": ["二人です。", "すみません、"]
+      "blocks": [
+        "二人です。",
+        "すみません、"
+      ]
     },
     {
       "id": "rest_q07",
@@ -597,7 +608,11 @@
       "promptCantonese": "請將以下字塊排成句子：「唔該，請俾兩隻分食小碗我。」",
       "targetPlainJa": "すみません、取り皿を二枚ください。",
       "targetRomaji": "Sumimasen, torizara o ni-mai kudasai.",
-      "blocks": ["取り皿を", "二枚ください。", "すみません、"]
+      "blocks": [
+        "取り皿を",
+        "二枚ください。",
+        "すみません、"
+      ]
     },
     {
       "id": "rest_q08",
@@ -605,7 +620,99 @@
       "promptCantonese": "請將以下字塊排成句子：「請問可唔可以用 Suica（西瓜卡）？」",
       "targetPlainJa": "Suicaは使えますか。",
       "targetRomaji": "Suica wa tsukaemasu ka?",
-      "blocks": ["使えますか。", "Suicaは"]
+      "blocks": [
+        "使えますか。",
+        "Suicaは"
+      ]
+    },
+    {
+      "id": "rest_q09",
+      "type": "listening",
+      "promptCantonese": "入店排隊時聽到店員講呢句，佢問緊你咩？",
+      "audioText": "カウンター席でもよろしいですか。",
+      "options": [
+        "坐吧枱位可唔可以？",
+        "請用平板電腦落單",
+        "請問要唔要收據？"
+      ],
+      "answerIndex": 0,
+      "explanation": "「カウンター（Counter）」係吧枱位，「でもよろしいですか」即係問你接唔接受。"
+    },
+    {
+      "id": "rest_q10",
+      "type": "listening",
+      "promptCantonese": "落單時聽到店員講呢句，佢提醒你點做？",
+      "audioText": "タッチパネルでご注文ください。",
+      "options": [
+        "請直接向店員口頭落單",
+        "請用平板電腦落單",
+        "請先喺門口買食券"
+      ],
+      "answerIndex": 1,
+      "explanation": "「タッチパネル（Touch panel）」係平板電腦，「ご注文（ちゅうもん）」係點餐落單。"
+    },
+    {
+      "id": "rest_q11",
+      "type": "listening",
+      "promptCantonese": "叫咗好耐未上菜，問店員後佢咁答，代表咩意思？",
+      "audioText": "ただいまお作りしております。",
+      "options": [
+        "已經賣晒喇",
+        "即刻幫你換返啱嗰份",
+        "廚房依家整緊㗎喇"
+      ],
+      "answerIndex": 2,
+      "explanation": "捉住「お作り（整／製作）」就知道廚房仲煮緊，好快會上。"
+    },
+    {
+      "id": "rest_q12",
+      "type": "response",
+      "promptCantonese": "你唔食蔥，點拉麵時想講「唔該，請走蔥」，應該揀邊句？",
+      "audioText": "ご注文はお決まりですか。",
+      "options": [
+        "すみません、お水をください。",
+        "すみません、ネギぬきでお願いします。",
+        "すみません、これはまだですか。"
+      ],
+      "answerIndex": 1,
+      "explanation": "「食物名＋ぬき（抜き）」即係走某樣配料，走蔥就係「ネギぬき」。"
+    },
+    {
+      "id": "rest_q13",
+      "type": "response",
+      "promptCantonese": "店員問你飲凍定熱，你想點凍飲而且要少冰，應該點答？",
+      "audioText": "アイスとホット、どちらになさいますか。",
+      "options": [
+        "アイスで、氷少なめでお願いします。",
+        "すみません、お会計お願いします。",
+        "はい、予約した陳です。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「アイス（Iced 凍）」＋「氷少なめ（こおりすくなめ・少冰）」係超實用飲品要求。"
+    },
+    {
+      "id": "rest_q14",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該，請問呢個仲未嚟嘅？」（催單用）",
+      "targetPlainJa": "すみません、これはまだですか。",
+      "targetRomaji": "Sumimasen, kore wa mada desu ka?",
+      "blocks": [
+        "まだですか。",
+        "すみません、",
+        "これは"
+      ]
+    },
+    {
+      "id": "rest_q15",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該埋單。」",
+      "targetPlainJa": "すみません、お会計お願いします。",
+      "targetRomaji": "Sumimasen, o-kaikei onegaishimasu.",
+      "blocks": [
+        "お願いします。",
+        "お会計",
+        "すみません、"
+      ]
     }
   ]
 }
