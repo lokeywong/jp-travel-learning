@@ -2020,6 +2020,379 @@ body.hide-romaji .romaji-text {
   margin-top: 4px;
 }
 
+/* 1) 收合式字卡設定條與抽屜 */
+.flashcard-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flashcard-toolbar__summary {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.flashcard-toolbar__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flashcard-toolbar__toggle {
+  flex-shrink: 0;
+  color: var(--fuji-blue-dark);
+  font-weight: 700;
+}
+
+.flashcard-toolbar__btn {
+  padding: 0 12px;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+}
+
+.flashcard-toolbar__shuffle {
+  min-width: 44px;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+/* 字卡本輪清單面板 */
+.flashcard-deck-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--fuji-blue-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.flashcard-deck-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--fuji-blue-dark);
+}
+
+.flashcard-deck-panel__close {
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.flashcard-deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.flashcard-deck-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-washi);
+}
+
+.flashcard-deck-row.is-current {
+  border-color: var(--fuji-blue);
+  background: var(--fuji-blue-bg);
+}
+
+.flashcard-deck-row__jump {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.flashcard-deck-row__num {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flashcard-deck-row.is-current .flashcard-deck-row__num {
+  background: var(--fuji-blue);
+  border-color: var(--fuji-blue);
+  color: #FFFFFF;
+}
+
+.flashcard-deck-row__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.flashcard-deck-row__word {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.8;
+}
+
+.flashcard-deck-row__sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+/* 字卡底部 上一張 / 翻開 / 下一張 導覽列 */
+.flashcard-nav-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.flashcard-nav-footer .btn {
+  padding: 0 10px;
+  font-size: 0.88rem;
+}
+
+.flashcard-drawer {
+  background: var(--bg-card);
+  border: 1px solid var(--fuji-blue-border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flashcard-drawer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flashcard-drawer__row--col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.flashcard-drawer__label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+/* 2) 點整張字卡翻面互動區 */
+.flashcard-tap-surface {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  padding: 20px 12px 14px;
+  background: linear-gradient(180deg, rgba(250, 247, 242, 0.45) 0%, rgba(238, 243, 247, 0.35) 100%);
+  border: 1.5px dashed var(--fuji-blue-border);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.flashcard-tap-surface:active {
+  transform: scale(0.99);
+}
+
+.flashcard-tap-cue {
+  margin-top: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--fuji-blue-bg);
+  color: var(--fuji-blue-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.flashcard-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.flashcard-example__speak {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.84rem;
+}
+
+/* 3) 精簡單行掃讀生字清單 */
+.vocab-compact-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: -6px 4px -4px;
+}
+
+.vocab-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vocab-compact-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.vocab-compact-item.is-in-book {
+  border-color: var(--sakura-border);
+}
+
+.vocab-compact-item.is-expanded {
+  border-color: var(--fuji-blue-border);
+}
+
+.vocab-compact-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 4px;
+}
+
+.vocab-compact-row__main {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vocab-compact-row__top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vocab-compact-row__word {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.85;
+}
+
+.vocab-compact-row__meaning {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.vocab-compact-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.vocab-compact-row__romaji {
+  margin-top: 0;
+  font-size: 0.76rem;
+}
+
+.vocab-compact-row__tag {
+  color: var(--wood);
+  font-weight: 600;
+}
+
+.vocab-compact-row__inbook {
+  color: var(--sakura-dark);
+  font-weight: 700;
+}
+
+.vocab-compact-row__done {
+  color: var(--matcha);
+  font-weight: 700;
+}
+
+.vocab-compact-row__chevron {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--fuji-blue);
+}
+
+.vocab-compact-row__btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vocab-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1rem;
+  border-radius: 12px;
+}
+
+.vocab-compact-detail {
+  padding: 10px 12px 12px;
+  border-top: 1px dashed var(--border-subtle);
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vocab-compact-detail__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
 /* ==========================================================================
    Bottom Navigation Bar
    ========================================================================== */
@@ -2034,10 +2407,10 @@ body.hide-romaji .romaji-text {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-subtle);
-  padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
   box-shadow: 0 -4px 16px rgba(47, 43, 40, 0.04);
 }
 
@@ -2049,12 +2422,14 @@ body.hide-romaji .romaji-text {
   justify-content: center;
   gap: 2px;
   min-height: 52px;
+  padding: 4px 2px;
   border: none;
   border-radius: 14px;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -2064,21 +2439,21 @@ body.hide-romaji .romaji-text {
 }
 
 .nav-icon {
-  font-size: 1.24rem;
+  font-size: 1.2rem;
   line-height: 1;
 }
 
 .nav-badge {
   position: absolute;
-  top: 4px;
-  right: calc(50% - 26px);
-  min-width: 19px;
-  height: 19px;
+  top: 3px;
+  right: calc(50% - 24px);
+  min-width: 18px;
+  height: 18px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--sakura);
   color: #FFFFFF;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -2148,13 +2523,19 @@ body.hide-romaji .romaji-text {
   }
 
   .bottom-nav {
-    max-width: 560px;
+    max-width: 640px;
     left: 50%;
     transform: translateX(-50%);
     bottom: 14px;
+    padding: 6px 10px;
+    gap: 4px;
     border: 1px solid var(--border-subtle);
     border-radius: 22px;
     box-shadow: var(--shadow-md);
+  }
+
+  .nav-item {
+    font-size: 0.8rem;
   }
 
   .app-shell {
