@@ -55,6 +55,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -67,6 +68,7 @@ body {
     radial-gradient(circle at 88% 12%, rgba(91, 123, 154, 0.06) 0%, transparent 42%);
   line-height: 1.6;
   min-height: 100dvh;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -2402,16 +2404,16 @@ body.hide-romaji .romaji-text {
   left: 0;
   right: 0;
   bottom: 0;
+  width: 100%;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #FFFFFF;
   border-top: 1px solid var(--border-subtle);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
-  box-shadow: 0 -4px 16px rgba(47, 43, 40, 0.04);
+  box-shadow: 0 -4px 16px rgba(47, 43, 40, 0.06);
+  touch-action: manipulation;
 }
 
 .nav-item {
@@ -2421,15 +2423,20 @@ body.hide-romaji .romaji-text {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: 52px;
-  padding: 4px 2px;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  margin: 0;
+  padding: 5px 2px;
   border: none;
-  border-radius: 14px;
+  border-radius: 12px;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
+  touch-action: manipulation;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -2439,25 +2446,34 @@ body.hide-romaji .romaji-text {
 }
 
 .nav-icon {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   line-height: 1;
+  pointer-events: none;
+}
+
+.nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 
 .nav-badge {
   position: absolute;
   top: 3px;
-  right: calc(50% - 24px);
+  right: 4px;
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
   border-radius: var(--radius-pill);
   background: var(--sakura);
   color: #FFFFFF;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
 /* ==========================================================================
@@ -2525,6 +2541,8 @@ body.hide-romaji .romaji-text {
   .bottom-nav {
     max-width: 640px;
     left: 50%;
+    right: auto;
+    -webkit-transform: translateX(-50%);
     transform: translateX(-50%);
     bottom: 14px;
     padding: 6px 10px;
@@ -2538,6 +2556,10 @@ body.hide-romaji .romaji-text {
     font-size: 0.8rem;
   }
 
+  .nav-badge {
+    right: 12px;
+  }
+
   .app-shell {
     padding-bottom: 102px;
   }
@@ -2548,6 +2570,33 @@ body.hide-romaji .romaji-text {
 }
 
 @media (max-width: 420px) {
+  .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .segmented__btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .flashcard-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .flashcard-toolbar__summary {
+    flex: 1 1 100%;
+  }
+
+  .flashcard-toolbar__btn {
+    flex: 1;
+  }
+
   .stats-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
