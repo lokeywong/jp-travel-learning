@@ -1,7 +1,7 @@
 {
   "scenarioId": "hotel",
   "title": "酒店櫃檯",
-  "subtitle": "入住、寄存行李、退房",
+  "subtitle": "入住、付款升房、寄存、退房",
   "icon": "🏨",
   "dialogues": [
     {
@@ -803,6 +803,390 @@
           "meaning": "房卡、房間鎖匙"
         }
       ]
+    },
+    {
+      "id": "hotel_06",
+      "situation": "櫃檯付款與繳交酒店稅／住宿稅（現金／信用卡）",
+      "staffVariants": [
+        {
+          "style": "收取住宿稅／酒店稅",
+          "rubyHtml": "<ruby>宿泊税<rt>しゅくはくぜい</rt></ruby>として<ruby>二百円<rt>にひゃくえん</rt></ruby>いただきます。",
+          "plainJa": "宿泊税として二百円いただきます。",
+          "romaji": "Shukuhakuzei toshite ni-hyaku-en itadakimasu.",
+          "cantonese": "住宿稅方面，需要收返二百円。",
+          "listeningTip": "捉住「しゅくはくぜい（住宿稅）」同銀碼，東京、大阪、京都、福岡等城市入住時好常見。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>宿泊税<rt>しゅくはくぜい</rt></ruby>として<ruby>二百円<rt>にひゃくえん</rt></ruby>いただきます。",
+              "plainJa": "宿泊税として二百円いただきます。",
+              "romaji": "Shukuhakuzei toshite ni-hyaku-en itadakimasu.",
+              "cantonese": "住宿稅方面，需要收返二百円。",
+              "listeningTip": "捉住「しゅくはくぜい（住宿稅）」同銀碼，東京、大阪、京都、福岡等城市入住時好常見。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>別<rt>べつ</rt></ruby>に<ruby>宿泊税<rt>しゅくはくぜい</rt></ruby>が<ruby>一人<rt>ひとり</rt></ruby><ruby>二百円<rt>にひゃくえん</rt></ruby>かかります。",
+              "plainJa": "別に宿泊税が一人二百円かかります。",
+              "romaji": "Betsu ni shukuhakuzei ga hitori ni-hyaku-en kakarimasu.",
+              "cantonese": "另外每人要交二百円住宿稅。",
+              "listeningTip": "「べつに（另外）」＋「かかります（需要收取）」，代表就算網上俾咗房費都要另交稅。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>宿泊税<rt>しゅくはくぜい</rt></ruby>は<ruby>二百円<rt>にひゃくえん</rt></ruby>です。",
+              "plainJa": "宿泊税は二百円です。",
+              "romaji": "Shukuhakuzei wa ni-hyaku-en desu.",
+              "cantonese": "住宿稅係二百円。",
+              "listeningTip": "直接報出稅金金額，好多酒店會同步指住價目牌或者收銀機畫面。"
+            }
+          ]
+        },
+        {
+          "style": "詢問櫃檯付款方式",
+          "rubyHtml": "お<ruby>支払<rt>しはら</rt></ruby>いはいかがなさいますか。",
+          "plainJa": "お支払いはいかがなさいますか。",
+          "romaji": "O-shiharai wa ikaga nasaimasu ka?",
+          "cantonese": "請問你想用邊種方式付款？",
+          "listeningTip": "聽到「おしはらい（付款）」就知職員問你用現金、信用卡定電子支付俾錢。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "お<ruby>支払<rt>しはら</rt></ruby>いはいかがなさいますか。",
+              "plainJa": "お支払いはいかがなさいますか。",
+              "romaji": "O-shiharai wa ikaga nasaimasu ka?",
+              "cantonese": "請問你想用邊種方式付款？",
+              "listeningTip": "聽到「おしはらい（付款）」就知職員問你用現金、信用卡定電子支付俾錢。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>現金<rt>げんきん</rt></ruby>とカード、どちらでお<ruby>支払<rt>しはら</rt></ruby>いですか。",
+              "plainJa": "現金とカード、どちらでお支払いですか。",
+              "romaji": "Genkin to kādo, dochira de o-shiharai desu ka?",
+              "cantonese": "請問用現金定信用卡俾錢？",
+              "listeningTip": "「げんきん（現金）」同「カード（卡）」係最關鍵兩個字。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "カードですか、<ruby>現金<rt>げんきん</rt></ruby>ですか。",
+              "plainJa": "カードですか、現金ですか。",
+              "romaji": "Kādo desu ka, genkin desu ka?",
+              "cantonese": "拍卡定現金？",
+              "listeningTip": "最直接二選一問法，答「カードで」或者「現金で」就得。"
+            }
+          ]
+        },
+        {
+          "style": "確認現場付款／只收稅項",
+          "rubyHtml": "<ruby>現地決済<rt>げんちけっさい</rt></ruby>のご<ruby>予約<rt>よやく</rt></ruby>ですので、こちらでお<ruby>支払<rt>しはら</rt></ruby>いをお<ruby>願<rt>ねが</rt></ruby>いします。",
+          "plainJa": "現地決済のご予約ですので、こちらでお支払いをお願いします。",
+          "romaji": "Genchi kessai no go-yoyaku desu node, kochira de o-shiharai o onegai shimasu.",
+          "cantonese": "你嘅預約係現場付款，麻煩喺呢度俾錢。",
+          "listeningTip": "「げんちけっさい（現地決濟）」即係到酒店櫃檯先找數（未網上扣款）。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>現地決済<rt>げんちけっさい</rt></ruby>のご<ruby>予約<rt>よやく</rt></ruby>ですので、こちらでお<ruby>支払<rt>しはら</rt></ruby>いをお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "現地決済のご予約ですので、こちらでお支払いをお願いします。",
+              "romaji": "Genchi kessai no go-yoyaku desu node, kochira de o-shiharai o onegai shimasu.",
+              "cantonese": "你嘅預約係現場付款，麻煩喺呢度俾錢。",
+              "listeningTip": "「げんちけっさい（現地決濟）」即係到酒店櫃檯先找數（未網上扣款）。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "お<ruby>部屋代<rt>へやだい</rt></ruby>はお<ruby>支払<rt>しはら</rt></ruby>い<ruby>済<rt>ず</rt></ruby>みですので、<ruby>税金<rt>ぜいきん</rt></ruby>だけお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "お部屋代はお支払い済みですので、税金だけお願いします。",
+              "romaji": "O-heyadai wa o-shiharai-zumi desu node, zeikin dake onegai shimasu.",
+              "cantonese": "房費你已經俾咗喇，只需要喺度交稅就得。",
+              "listeningTip": "「おしはらいずみ（已付款）」＋「ぜいきんだけ（淨係稅金）」，聽到就唔使驚被重複扣房費。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>入湯税<rt>にゅうとうぜい</rt></ruby>だけ<ruby>現金<rt>げんきん</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "plainJa": "入湯税だけ現金でお願いします。",
+              "romaji": "Nyūtōzei dake genkin de onegai shimasu.",
+              "cantonese": "淨係溫泉入湯稅麻煩用現金俾。",
+              "listeningTip": "住溫泉旅館時常見，「にゅうとうぜい（入湯稅）」有時只收現金。"
+            }
+          ]
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "問可唔可以用卡俾錢",
+          "rubyHtml": "カードで<ruby>払<rt>はら</rt></ruby>えますか。",
+          "plainJa": "カードで払えますか。",
+          "romaji": "Kādo de haraemasu ka?",
+          "cantonese": "請問可唔可以用信用卡俾錢？",
+          "politeNote": "「払えますか（はらえますか）」解「可唔可以俾錢？」，交房費或酒店稅都啱用。"
+        },
+        {
+          "variationTag": "用現金付款",
+          "rubyHtml": "<ruby>現金<rt>げんきん</rt></ruby>で<ruby>払<rt>はら</rt></ruby>います。",
+          "plainJa": "現金で払います。",
+          "romaji": "Genkin de haraimasu.",
+          "cantonese": "我用現金俾。",
+          "politeNote": "交幾百円住宿稅或入湯稅時講呢句，簡單又自然。"
+        },
+        {
+          "variationTag": "問總共幾多錢",
+          "rubyHtml": "<ruby>全部<rt>ぜんぶ</rt></ruby>でいくらですか。",
+          "plainJa": "全部でいくらですか。",
+          "romaji": "Zenbu de ikura desu ka?",
+          "cantonese": "請問總共幾多錢？",
+          "politeNote": "想確認連稅總額時用「全部で（ぜんぶで・加埋總共）」。"
+        },
+        {
+          "variationTag": "確認網上已經俾咗房費",
+          "rubyHtml": "ネットでもう<ruby>払<rt>はら</rt></ruby>いました。",
+          "plainJa": "ネットでもう払いました。",
+          "romaji": "Netto de mō haraimashita.",
+          "cantonese": "我喺網上已經俾咗錢。",
+          "politeNote": "如果唔肯定係咪重複收房費，講呢句再出示訂房確認畫面俾職員核對。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "宿泊税",
+          "kana": "しゅくはくぜい",
+          "romaji": "shukuhakuzei",
+          "meaning": "住宿稅／酒店稅（東京、大阪、京都、福岡等地入住時徵收）"
+        },
+        {
+          "word": "入湯税",
+          "kana": "にゅうとうぜい",
+          "romaji": "nyūtōzei",
+          "meaning": "溫泉入湯稅（溫泉酒店常於櫃檯另收）"
+        },
+        {
+          "word": "現地決済",
+          "kana": "げんちけっさい",
+          "romaji": "genchi kessai",
+          "meaning": "現場付款（到酒店櫃檯才找數）"
+        },
+        {
+          "word": "お支払い",
+          "kana": "おしはらい",
+          "romaji": "o-shiharai",
+          "meaning": "付款、結帳"
+        },
+        {
+          "word": "現金",
+          "kana": "げんきん",
+          "romaji": "genkin",
+          "meaning": "現金"
+        },
+        {
+          "word": "税金",
+          "kana": "ぜいきん",
+          "romaji": "zeikin",
+          "meaning": "稅金、稅項"
+        }
+      ]
+    },
+    {
+      "id": "hotel_07",
+      "situation": "升級房型（Upgrade）與確認床型（單床／雙床／大床）",
+      "staffVariants": [
+        {
+          "style": "確認原訂房型與床型",
+          "rubyHtml": "ツインルームのご<ruby>予約<rt>よやく</rt></ruby>でお<ruby>間違<rt>まちが</rt></ruby>いないですか。",
+          "plainJa": "ツインルームのご予約でお間違いないですか。",
+          "romaji": "Tsuin-rūmu no go-yoyaku de o-machigai nai desu ka?",
+          "cantonese": "請問你預訂嘅係雙床房（兩張單人床），無錯嗎？",
+          "listeningTip": "「ツイン（Twin）」係兩張單人床；「ダブル（Double）」係一張雙人大床，Check-in 時要聽清楚。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "ツインルームのご<ruby>予約<rt>よやく</rt></ruby>でお<ruby>間違<rt>まちが</rt></ruby>いないですか。",
+              "plainJa": "ツインルームのご予約でお間違いないですか。",
+              "romaji": "Tsuin-rūmu no go-yoyaku de o-machigai nai desu ka?",
+              "cantonese": "請問你預訂嘅係雙床房（兩張單人床），無錯嗎？",
+              "listeningTip": "「ツイン（Twin）」係兩張單人床；「ダブル（Double）」係一張雙人大床，Check-in 時要聽清楚。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "ベッドが<ruby>二<rt>ふた</rt></ruby>つのツインルームでよろしいですね。",
+              "plainJa": "ベッドが二つのツインルームでよろしいですね。",
+              "romaji": "Beddo ga futatsu no tsuin-rūmu de yoroshii desu ne.",
+              "cantonese": "係兩張床嘅雙床房，啱唔啱呀？",
+              "listeningTip": "「ベッドがふたつ（兩張床）」清楚確認床數，無錯就答「はい」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "シングルルームの<ruby>禁煙<rt>きんえん</rt></ruby>ですね。",
+              "plainJa": "シングルルームの禁煙ですね。",
+              "romaji": "Shinguru-rūmu no kin'en desu ne.",
+              "cantonese": "係禁煙單人房（單床房），無錯嗎？",
+              "listeningTip": "「シングル（Single）」係單人／單床房，「きんえん（禁煙）」係禁煙房。"
+            }
+          ]
+        },
+        {
+          "style": "說明升級房型與補差額",
+          "rubyHtml": "<ruby>一泊<rt>いっぱく</rt></ruby><ruby>三千円<rt>さんぜんえん</rt></ruby>の<ruby>追加料金<rt>ついかりょうきん</rt></ruby>でアップグレードできます。",
+          "plainJa": "一泊三千円の追加料金でアップグレードできます。",
+          "romaji": "Ippaku san-zen-en no tsuika ryōkin de appugurēdo dekimasu.",
+          "cantonese": "每晚加三千円差額就可以幫你升級房型。",
+          "listeningTip": "捉住「いっぱく（每晚）」、「ついかりょうきん（額外差額）」同「アップグレード（升級）」。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>一泊<rt>いっぱく</rt></ruby><ruby>三千円<rt>さんぜんえん</rt></ruby>の<ruby>追加料金<rt>ついかりょうきん</rt></ruby>でアップグレードできます。",
+              "plainJa": "一泊三千円の追加料金でアップグレードできます。",
+              "romaji": "Ippaku san-zen-en no tsuika ryōkin de appugurēdo dekimasu.",
+              "cantonese": "每晚加三千円差額就可以幫你升級房型。",
+              "listeningTip": "捉住「いっぱく（每晚）」、「ついかりょうきん（額外差額）」同「アップグレード（升級）」。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "プラス<ruby>三千円<rt>さんぜんえん</rt></ruby>で、もっと<ruby>広<rt>ひろ</rt></ruby>いダブルルームに<ruby>変更<rt>へんこう</rt></ruby>できますよ。",
+              "plainJa": "プラス三千円で、もっと広いダブルルームに変更できますよ。",
+              "romaji": "Purasu san-zen-en de, motto hiroi daburu-rūmu ni henkō dekimasu yo.",
+              "cantonese": "加三千円就可以幫你轉去大啲嘅雙人大床房呀。",
+              "listeningTip": "「プラス（Plus 加收）」＋「ひろい（寬敞）」＋「へんこうできます（可以更改）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>追加<rt>ついか</rt></ruby><ruby>三千円<rt>さんぜんえん</rt></ruby>でアップグレードできます。",
+              "plainJa": "追加三千円でアップグレードできます。",
+              "romaji": "Tsuika san-zen-en de appugurēdo dekimasu.",
+              "cantonese": "加三千円就升級到。",
+              "listeningTip": "如果覺得價錢合理想升房，可以答「それでお願いします（好，唔該照咁辦）」。"
+            }
+          ]
+        },
+        {
+          "style": "告知滿房無法升級／換房",
+          "rubyHtml": "あいにく<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>満室<rt>まんしつ</rt></ruby>のため、<ruby>変更<rt>へんこう</rt></ruby>が<ruby>難<rt>むずか</rt></ruby>しいです。",
+          "plainJa": "あいにく本日は満室のため、変更が難しいです。",
+          "romaji": "Ainiku honjitsu wa manshitsu no tame, henkō ga muzukashii desu.",
+          "cantonese": "唔好意思，今日已經滿房，比較難幫你轉房。",
+          "listeningTip": "聽到「まんしつ（滿室／滿房）」＋「むずかしい（有困難）」，就係婉轉表示今日無房可轉。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "あいにく<ruby>本日<rt>ほんじつ</rt></ruby>は<ruby>満室<rt>まんしつ</rt></ruby>のため、<ruby>変更<rt>へんこう</rt></ruby>が<ruby>難<rt>むずか</rt></ruby>しいです。",
+              "plainJa": "あいにく本日は満室のため、変更が難しいです。",
+              "romaji": "Ainiku honjitsu wa manshitsu no tame, henkō ga muzukashii desu.",
+              "cantonese": "唔好意思，今日已經滿房，比較難幫你轉房。",
+              "listeningTip": "聽到「まんしつ（滿室／滿房）」＋「むずかしい（有困難）」，就係婉轉表示今日無房可轉。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "すみません、<ruby>今日<rt>きょう</rt></ruby>はいっぱいで<ruby>空<rt>あ</rt></ruby>いている<ruby>部屋<rt>へや</rt></ruby>がないんです。",
+              "plainJa": "すみません、今日はいっぱいで空いている部屋がないんです。",
+              "romaji": "Sumimasen, kyō wa ippai de aite iru heya ga nain desu.",
+              "cantonese": "唔好意思呀，今日爆滿，已經無空房喇。",
+              "listeningTip": "「いっぱい（滿晒）」＋「あいているへやがない（無空房）」，點頭答「わかりました（明白）」即可。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>満室<rt>まんしつ</rt></ruby>です。",
+              "plainJa": "今日は満室です。",
+              "romaji": "Kyō wa manshitsu desu.",
+              "cantonese": "今日滿房。",
+              "listeningTip": "「まんしつ」係日本酒店櫃檯最常聽到嘅滿房用語。"
+            }
+          ]
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "問可唔可以升級房型",
+          "rubyHtml": "すみません、<ruby>部屋<rt>へや</rt></ruby>のアップグレードはできますか。",
+          "plainJa": "すみません、部屋のアップグレードはできますか。",
+          "romaji": "Sumimasen, heya no appugurēdo wa dekimasu ka?",
+          "cantonese": "唔該，請問可唔可以升級房型？",
+          "politeNote": "「アップグレード（Upgrade）」係日本酒店通用外來語，加「できますか」就禮貌又清楚。"
+        },
+        {
+          "variationTag": "問升級要加幾多錢",
+          "rubyHtml": "<ruby>追加料金<rt>ついかりょうきん</rt></ruby>はいくらですか。",
+          "plainJa": "追加料金はいくらですか。",
+          "romaji": "Tsuika ryōkin wa ikura desu ka?",
+          "cantonese": "請問額外差額係幾多錢？",
+          "politeNote": "問完價錢如果唔想升級，可以禮貌答「そのままにします（咁維持原狀好喇）」。"
+        },
+        {
+          "variationTag": "想轉雙床房（兩張單人床）",
+          "rubyHtml": "ツインルームに<ruby>変更<rt>へんこう</rt></ruby>できますか。",
+          "plainJa": "ツインルームに変更できますか。",
+          "romaji": "Tsuin-rūmu ni henkō dekimasu ka?",
+          "cantonese": "請問可唔可以轉做雙床房（兩張單人床）？",
+          "politeNote": "將「ツインルーム」換成「シングルルーム（單床房）」或「ダブルルーム（雙人大床房）」就變成轉其他房型。"
+        },
+        {
+          "variationTag": "問有無禁煙雙人大床房",
+          "rubyHtml": "<ruby>禁煙<rt>きんえん</rt></ruby>のダブルルームはありますか。",
+          "plainJa": "禁煙のダブルルームはありますか。",
+          "romaji": "Kin'en no daburu-rūmu wa arimasu ka?",
+          "cantonese": "請問有無禁煙嘅雙人大床房？",
+          "politeNote": "日本酒店常見床型：シングル（單人單床）、セミダブル（小型雙人床）、ダブル（大床）、ツイン（兩張單人床）、トリプル（三人房）。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "シングルルーム",
+          "kana": "しんぐるるーむ",
+          "romaji": "shinguru-rūmu",
+          "meaning": "單人房／單床房（一張單人床）"
+        },
+        {
+          "word": "ツインルーム",
+          "kana": "ついんるーむ",
+          "romaji": "tsuin-rūmu",
+          "meaning": "雙床房（兩張單人床）"
+        },
+        {
+          "word": "ダブルルーム",
+          "kana": "だぶるるーむ",
+          "romaji": "daburu-rūmu",
+          "meaning": "雙人大床房（一張雙人大床）"
+        },
+        {
+          "word": "セミダブル",
+          "kana": "せみだぶる",
+          "romaji": "semi-daburu",
+          "meaning": "小型雙人床房／半雙人床（日本商務酒店常見，床較窄）"
+        },
+        {
+          "word": "トリプルルーム",
+          "kana": "とりぷるるーむ",
+          "romaji": "toripuru-rūmu",
+          "meaning": "三人房（三張床）"
+        },
+        {
+          "word": "アップグレード",
+          "kana": "あっぷぐれーど",
+          "romaji": "appugurēdo",
+          "meaning": "升級房型（Upgrade）"
+        },
+        {
+          "word": "追加料金",
+          "kana": "ついかりょうきん",
+          "romaji": "tsuika ryōkin",
+          "meaning": "額外費用、補差額"
+        },
+        {
+          "word": "変更",
+          "kana": "へんこう",
+          "romaji": "henkō",
+          "meaning": "更改、轉換"
+        },
+        {
+          "word": "禁煙／喫煙",
+          "kana": "きんえん／きつえん",
+          "romaji": "kin'en / kitsuen",
+          "meaning": "禁煙房／吸煙房"
+        },
+        {
+          "word": "満室",
+          "kana": "まんしつ",
+          "romaji": "manshitsu",
+          "meaning": "滿房、爆滿"
+        }
+      ]
     }
   ],
   "quizzes": [
@@ -1135,6 +1519,121 @@
         {
           "rubyHtml": "<ruby>朝食<rt>ちょうしょく</rt></ruby>は",
           "romaji": "Chōshoku wa"
+        }
+      ]
+    },
+    {
+      "id": "hotel_q16",
+      "type": "listening",
+      "promptCantonese": "辦理入住時，職員同你講呢句，佢係收緊咩費用？",
+      "audioText": "宿泊税として二百円いただきます。",
+      "options": [
+        "每晚加收三千円房型升級費",
+        "需要繳交二百円住宿稅（酒店稅）",
+        "寄存行李需要二百円手續費"
+      ],
+      "answerIndex": 1,
+      "explanation": "「宿泊税（しゅくはくぜい）」係日本多數旅遊城市徵收嘅酒店住宿稅，通常喺櫃檯另交。",
+      "audioRubyHtml": "<ruby>宿泊税<rt>しゅくはくぜい</rt></ruby>として<ruby>二百円<rt>にひゃくえん</rt></ruby>いただきます。",
+      "audioRomaji": "Shukuhakuzei toshite ni-hyaku-en itadakimasu."
+    },
+    {
+      "id": "hotel_q17",
+      "type": "listening",
+      "promptCantonese": "你問可唔可以升房，職員答呢句，代表咩意思？",
+      "audioText": "一泊三千円の追加料金でアップグレードできます。",
+      "options": [
+        "每晚加三千円差額就可以升級房型",
+        "今日已經滿房，唔可以轉房",
+        "免費幫你升級做雙床房"
+      ],
+      "answerIndex": 0,
+      "explanation": "「一泊（いっぱく）」係每晚，「追加料金（ついかりょうきん）」係額外差額，「アップグレードできます」係可以升級。",
+      "audioRubyHtml": "<ruby>一泊<rt>いっぱく</rt></ruby><ruby>三千円<rt>さんぜんえん</rt></ruby>の<ruby>追加料金<rt>ついかりょうきん</rt></ruby>でアップグレードできます。",
+      "audioRomaji": "Ippaku san-zen-en no tsuika ryōkin de appugurēdo dekimasu."
+    },
+    {
+      "id": "hotel_q18",
+      "type": "response",
+      "promptCantonese": "交住宿稅時，職員問你用咩方式付款，你想問可唔可以用信用卡俾錢，應該講邊句？",
+      "audioText": "現金とカード、どちらでお支払いですか。",
+      "options": [
+        "カードで払えますか。",
+        "傘を借りられますか。",
+        "大浴場はどこですか。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「カードで払えますか（はらえますか）」意思係「請問可唔可以用卡俾錢？」。",
+      "audioRubyHtml": "<ruby>現金<rt>げんきん</rt></ruby>とカード、どちらでお<ruby>支払<rt>しはら</rt></ruby>いですか。",
+      "audioRomaji": "Genkin to kādo, dochira de o-shiharai desu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "カードで<ruby>払<rt>はら</rt></ruby>えますか。",
+          "romaji": "Kādo de haraemasu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>傘<rt>かさ</rt></ruby>を<ruby>借<rt>か</rt></ruby>りられますか。",
+          "romaji": "Kasa o kariraremasu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>大浴場<rt>だいよくじょう</rt></ruby>はどこですか。",
+          "romaji": "Daiyokujō wa doko desu ka?"
+        }
+      ]
+    },
+    {
+      "id": "hotel_q19",
+      "type": "response",
+      "promptCantonese": "你想將房間轉成「雙床房（兩張單人床）」，應該點同櫃檯職員講？",
+      "audioText": "お部屋のご希望はありますか。",
+      "options": [
+        "シングルルームに変更できますか。",
+        "ツインルームに変更できますか。",
+        "ダブルルームに変更できますか。"
+      ],
+      "answerIndex": 1,
+      "explanation": "「ツインルーム（Twin room）」先係兩張單人床嘅雙床房；シングル係單床房，ダブル係一張雙人大床房。",
+      "audioRubyHtml": "お<ruby>部屋<rt>へや</rt></ruby>のご<ruby>希望<rt>きぼう</rt></ruby>はありますか。",
+      "audioRomaji": "O-heya no go-kibō wa arimasu ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "シングルルームに<ruby>変更<rt>へんこう</rt></ruby>できますか。",
+          "romaji": "Shinguru-rūmu ni henkō dekimasu ka?"
+        },
+        {
+          "rubyHtml": "ツインルームに<ruby>変更<rt>へんこう</rt></ruby>できますか。",
+          "romaji": "Tsuin-rūmu ni henkō dekimasu ka?"
+        },
+        {
+          "rubyHtml": "ダブルルームに<ruby>変更<rt>へんこう</rt></ruby>できますか。",
+          "romaji": "Daburu-rūmu ni henkō dekimasu ka?"
+        }
+      ]
+    },
+    {
+      "id": "hotel_q20",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「請問可唔可以升級房型？」",
+      "targetPlainJa": "部屋のアップグレードはできますか。",
+      "targetRomaji": "Heya no appugurēdo wa dekimasu ka?",
+      "blocks": [
+        "アップグレードは",
+        "できますか。",
+        "部屋の"
+      ],
+      "targetRubyHtml": "<ruby>部屋<rt>へや</rt></ruby>のアップグレードはできますか。",
+      "blockDetails": [
+        {
+          "rubyHtml": "アップグレードは",
+          "romaji": "appugurēdo wa"
+        },
+        {
+          "rubyHtml": "できますか。",
+          "romaji": "dekimasu ka?"
+        },
+        {
+          "rubyHtml": "<ruby>部屋<rt>へや</rt></ruby>の",
+          "romaji": "Heya no"
         }
       ]
     }

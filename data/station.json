@@ -1,7 +1,7 @@
 {
   "scenarioId": "station",
   "title": "車站買票",
-  "subtitle": "買車票、指定席、問月台",
+  "subtitle": "買票、網上換實體票、問月台",
   "icon": "🚉",
   "dialogues": [
     {
@@ -649,6 +649,192 @@
           "meaning": "坐過咗站"
         }
       ]
+    },
+    {
+      "id": "stat_05",
+      "situation": "網上買票／預約後兌換實體車票（換飛／取票）",
+      "staffVariants": [
+        {
+          "style": "要求出示預約編號／QR Code／護照",
+          "rubyHtml": "<ruby>予約番号<rt>よやくばんごう</rt></ruby>とパスポートをお<ruby>見<rt>み</rt></ruby>せいただけますか。",
+          "plainJa": "予約番号とパスポートをお見せいただけますか。",
+          "romaji": "Yoyaku bangō to pasupōto o o-mise itadakemasu ka?",
+          "cantonese": "請問可以出示預約編號同護照嗎？",
+          "listeningTip": "捉住「よやくばんごう（預約編號）」同「パスポート（護照）」，打開訂票確認電郵或憑證俾職員睇。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "<ruby>予約番号<rt>よやくばんごう</rt></ruby>とパスポートをお<ruby>見<rt>み</rt></ruby>せいただけますか。",
+              "plainJa": "予約番号とパスポートをお見せいただけますか。",
+              "romaji": "Yoyaku bangō to pasupōto o o-mise itadakemasu ka?",
+              "cantonese": "請問可以出示預約編號同護照嗎？",
+              "listeningTip": "捉住「よやくばんごう（預約編號）」同「パスポート（護照）」，打開訂票確認電郵或憑證俾職員睇。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "QRコードか、お<ruby>支払<rt>しはら</rt></ruby>いのクレジットカードはありますか。",
+              "plainJa": "QRコードか、お支払いのクレジットカードはありますか。",
+              "romaji": "Kyūāru kōdo ka, o-shiharai no kurejitto kādo wa arimasu ka?",
+              "cantonese": "請問有冇 QR Code 或者當時俾錢張信用卡呀？",
+              "listeningTip": "喺 JR 官網買飛，換實體票時好多時需要出示當時「お支払いのクレジットカード（付款信用卡）」。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>予約画面<rt>よやくがめん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。",
+              "plainJa": "予約画面を見せてください。",
+              "romaji": "Yoyaku gamen o misete kudasai.",
+              "cantonese": "請俾我睇下預約畫面。",
+              "listeningTip": "「よやくがめん（預約畫面）」＝直接遞上手機確認頁或 QR Code。"
+            }
+          ]
+        },
+        {
+          "style": "指引去綠色窗口／售票機取票",
+          "rubyHtml": "あちらの<ruby>指定席券売機<rt>していせきけんばいき</rt></ruby>で<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>れます。",
+          "plainJa": "あちらの指定席券売機で受け取れます。",
+          "romaji": "Achira no shiteiseki kenbaiki de uketoremasu.",
+          "cantonese": "你可以去嗰邊部指定席售票機拎實體票。",
+          "listeningTip": "「していせきけんばいき（指定席售票機）」通常支援掃 QR Code 或插信用卡自己印飛，唔使排長龍。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "あちらの<ruby>指定席券売機<rt>していせきけんばいき</rt></ruby>で<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>れます。",
+              "plainJa": "あちらの指定席券売機で受け取れます。",
+              "romaji": "Achira no shiteiseki kenbaiki de uketoremasu.",
+              "cantonese": "你可以去嗰邊部指定席售票機拎實體票。",
+              "listeningTip": "「していせきけんばいき（指定席售票機）」通常支援掃 QR Code 或插信用卡自己印飛，唔使排長龍。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "みどりの<ruby>窓口<rt>まどぐち</rt></ruby>で<ruby>切符<rt>きっぷ</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えてくださいね。",
+              "plainJa": "みどりの窓口で切符に引き換えてくださいね。",
+              "romaji": "Midori no madoguchi de kippu ni hikikaete kudasai ne.",
+              "cantonese": "麻煩去綠色窗口（人工售票處）換返實體車票呀。",
+              "listeningTip": "「みどりのまどぐち（綠色窗口）」係 JR 人工櫃檯，「ひきかえて（兌換）」即係換實體飛。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "あの<ruby>機械<rt>きかい</rt></ruby>で<ruby>発券<rt>はっけん</rt></ruby>できますよ。",
+              "plainJa": "あの機械で発券できますよ。",
+              "romaji": "Ano kikai de hakken dekimasu yo.",
+              "cantonese": "嗰部機就可以印飛／出票呀。",
+              "listeningTip": "「はっけん（發券）」即係將網上預約印出做實體紙本車票。"
+            }
+          ]
+        },
+        {
+          "style": "交出實體車票與入閘提醒",
+          "rubyHtml": "こちらが<ruby>切符<rt>きっぷ</rt></ruby>になります。<ruby>二枚<rt>にまい</rt></ruby><ruby>重<rt>かさ</rt></ruby>ねて<ruby>改札<rt>かいさつ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れてください。",
+          "plainJa": "こちらが切符になります。二枚重ねて改札に入れてください。",
+          "romaji": "Kochira ga kippu ni narimasu. Ni-mai kasanete kaisatsu ni irete kudasai.",
+          "cantonese": "呢張就係你嘅實體車票，麻煩兩張疊埋一齊放入閘機。",
+          "listeningTip": "新幹線或特急通常有「乘車券＋特急券」兩張飛，「にまいかさねて（兩張疊埋）」入閘最常見。",
+          "phrasings": [
+            {
+              "label": "常見敬語",
+              "rubyHtml": "こちらが<ruby>切符<rt>きっぷ</rt></ruby>になります。<ruby>二枚<rt>にまい</rt></ruby><ruby>重<rt>かさ</rt></ruby>ねて<ruby>改札<rt>かいさつ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れてください。",
+              "plainJa": "こちらが切符になります。二枚重ねて改札に入れてください。",
+              "romaji": "Kochira ga kippu ni narimasu. Ni-mai kasanete kaisatsu ni irete kudasai.",
+              "cantonese": "呢張就係你嘅實體車票，麻煩兩張疊埋一齊放入閘機。",
+              "listeningTip": "新幹線或特急通常有「乘車券＋特急券」兩張飛，「にまいかさねて（兩張疊埋）」入閘最常見。"
+            },
+            {
+              "label": "口語／親切講法",
+              "rubyHtml": "<ruby>乗車券<rt>じょうしゃけん</rt></ruby>と<ruby>特急券<rt>とっきゅうけん</rt></ruby>、<ruby>二枚<rt>にまい</rt></ruby><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れてくださいね。",
+              "plainJa": "乗車券と特急券、二枚一緒に入れてくださいね。",
+              "romaji": "Jōshaken to tokkyūken, ni-mai issho ni irete kudasai ne.",
+              "cantonese": "乘車券同特急券，兩張一齊擺入去過閘呀。",
+              "listeningTip": "「いっしょにいれて（一齊放入去）」，過閘後記得喺出口位拎返出嚟嘅車票。"
+            },
+            {
+              "label": "簡短講法",
+              "rubyHtml": "<ruby>二枚<rt>にまい</rt></ruby><ruby>一緒<rt>いっしょ</rt></ruby>にどうぞ。",
+              "plainJa": "二枚一緒にどうぞ。",
+              "romaji": "Ni-mai issho ni dōzo.",
+              "cantonese": "兩張一齊入閘就得。",
+              "listeningTip": "站員遞飛時會順便舉起兩張票示意一齊放入閘機。"
+            }
+          ]
+        }
+      ],
+      "touristVariations": [
+        {
+          "variationTag": "網上買咗飛想拎實體票",
+          "rubyHtml": "すみません、ネットで<ruby>買<rt>か</rt></ruby>った<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りたいです。",
+          "plainJa": "すみません、ネットで買った切符を受け取りたいです。",
+          "romaji": "Sumimasen, netto de katta kippu o uketoritai desu.",
+          "cantonese": "唔該，我想拎返喺網上買咗嘅實體車票。",
+          "politeNote": "「受け取りたいです（うけとりたいです）」係「想領取」，喺綠色窗口或服務台講呢句最標準。"
+        },
+        {
+          "variationTag": "出示 QR Code／憑證換實體飛（如 JR Pass）",
+          "rubyHtml": "すみません、これを<ruby>切符<rt>きっぷ</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えたいです。",
+          "plainJa": "すみません、これを切符に引き換えたいです。",
+          "romaji": "Sumimasen, kore o kippu ni hikikaetai desu.",
+          "cantonese": "唔該，我想將呢個換成實體車票。",
+          "politeNote": "喺旅行社平台買咗 JR Pass 或特急券電子憑證，遞出手機畫面或紙本憑證講呢句最直接。"
+        },
+        {
+          "variationTag": "問網上預約車票喺邊度拎",
+          "rubyHtml": "ネット<ruby>予約<rt>よやく</rt></ruby>の<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りはどこですか。",
+          "plainJa": "ネット予約の受け取りはどこですか。",
+          "romaji": "Netto yoyaku no uketori wa doko desu ka?",
+          "cantonese": "請問網上預約嘅車票喺邊度拎？",
+          "politeNote": "大站好多售票機同窗口，問站員「受け取りはどこですか」最快搵到啱嘅機或櫃檯。"
+        },
+        {
+          "variationTag": "唔識用售票機印飛求助",
+          "rubyHtml": "すみません、<ruby>発券<rt>はっけん</rt></ruby>の<ruby>仕方<rt>しかた</rt></ruby>がわかりません。",
+          "plainJa": "すみません、発券の仕方がわかりません。",
+          "romaji": "Sumimasen, hakken no shikata ga wakarimasen.",
+          "cantonese": "唔該，我唔識點用部機印飛／出票。",
+          "politeNote": "「仕方（しかた）」解方法，售票機附近通常有站員巡邏，講呢句就會即刻幫你操作。"
+        }
+      ],
+      "keywords": [
+        {
+          "word": "受け取り",
+          "kana": "うけとり",
+          "romaji": "uketori",
+          "meaning": "領取、取票"
+        },
+        {
+          "word": "引き換え",
+          "kana": "ひきかえ",
+          "romaji": "hikikae",
+          "meaning": "兌換（將電子憑證換成實體票）"
+        },
+        {
+          "word": "発券",
+          "kana": "はっけん",
+          "romaji": "hakken",
+          "meaning": "出票、印出實體車票"
+        },
+        {
+          "word": "予約番号",
+          "kana": "よやくばんごう",
+          "romaji": "yoyaku bangō",
+          "meaning": "預約編號"
+        },
+        {
+          "word": "みどりの窓口",
+          "kana": "みどりのまどぐち",
+          "romaji": "midori no madoguchi",
+          "meaning": "JR 綠色窗口（人工售票與換票櫃檯）"
+        },
+        {
+          "word": "指定席券売機",
+          "kana": "していせきけんばいき",
+          "romaji": "shiteiseki kenbaiki",
+          "meaning": "指定席售票機（支援掃碼或插卡領取網購車票）"
+        },
+        {
+          "word": "改札",
+          "kana": "かいさつ",
+          "romaji": "kaisatsu",
+          "meaning": "入閘機、檢票口"
+        }
+      ]
     }
   ],
   "quizzes": [
@@ -981,6 +1167,97 @@
         {
           "rubyHtml": "すみません、",
           "romaji": "Sumimasen,"
+        }
+      ]
+    },
+    {
+      "id": "stat_q16",
+      "type": "listening",
+      "promptCantonese": "你問站員網上買嘅飛喺邊度拎，佢咁答，即係叫你去邊度？",
+      "audioText": "あちらの指定席券売機で受け取れます。",
+      "options": [
+        "去嗰邊部指定席售票機自助取票",
+        "去 3 號月台直接搵車長補票",
+        "去黃色精算機幫西瓜卡增值"
+      ],
+      "answerIndex": 0,
+      "explanation": "「指定席券売機（していせきけんばいき）」係可印網購飛嘅售票機，「受け取れます」係可以領取。",
+      "audioRubyHtml": "あちらの<ruby>指定席券売機<rt>していせきけんばいき</rt></ruby>で<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>れます。",
+      "audioRomaji": "Achira no shiteiseki kenbaiki de uketoremasu."
+    },
+    {
+      "id": "stat_q17",
+      "type": "listening",
+      "promptCantonese": "換完實體新幹線／特急車票，站員對你講呢句，提醒你入閘時點做？",
+      "audioText": "二枚重ねて改札に入れてください。",
+      "options": [
+        "只係需要放特急券入閘，乘車券自己袋住",
+        "將兩張實體飛疊埋一齊放入閘機",
+        "去綠色窗口再換多一次票"
+      ],
+      "answerIndex": 1,
+      "explanation": "「二枚重ねて（にまいかさねて）」係兩張疊埋一齊，「改札（かいさつ）」係入閘機。",
+      "audioRubyHtml": "<ruby>二枚<rt>にまい</rt></ruby><ruby>重<rt>かさ</rt></ruby>ねて<ruby>改札<rt>かいさつ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れてください。",
+      "audioRomaji": "Ni-mai kasanete kaisatsu ni irete kudasai."
+    },
+    {
+      "id": "stat_q18",
+      "type": "response",
+      "promptCantonese": "你喺網上買咗 JR 車票，行去櫃檯想拎返實體票，應該講邊句？",
+      "audioText": "いらっしゃいませ。ご用件は何でしょうか。",
+      "options": [
+        "すみません、ネットで買った切符を受け取りたいです。",
+        "すみません、乗り越しました。",
+        "すみません、Suicaのチャージはどこですか。"
+      ],
+      "answerIndex": 0,
+      "explanation": "「ネットで買った切符を受け取りたいです」清楚講明「想拎返網上買嘅車票」。",
+      "audioRubyHtml": "いらっしゃいませ。ご<ruby>用件<rt>ようけん</rt></ruby>は<ruby>何<rt>なん</rt></ruby>でしょうか。",
+      "audioRomaji": "Irasshaimase. Go-yōken wa nan deshō ka?",
+      "optionDetails": [
+        {
+          "rubyHtml": "すみません、ネットで<ruby>買<rt>か</rt></ruby>った<ruby>切符<rt>きっぷ</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>りたいです。",
+          "romaji": "Sumimasen, netto de katta kippu o uketoritai desu."
+        },
+        {
+          "rubyHtml": "すみません、<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>しました。",
+          "romaji": "Sumimasen, norikoshimashita."
+        },
+        {
+          "rubyHtml": "すみません、Suicaのチャージはどこですか。",
+          "romaji": "Sumimasen, Suica no chāji wa doko desu ka?"
+        }
+      ]
+    },
+    {
+      "id": "stat_q19",
+      "type": "reorder",
+      "promptCantonese": "請將以下字塊排成：「唔該，我想將呢個換成實體車票。」",
+      "targetPlainJa": "すみません、これを切符に引き換えたいです。",
+      "targetRomaji": "Sumimasen, kore o kippu ni hikikaetai desu.",
+      "blocks": [
+        "切符に",
+        "すみません、",
+        "引き換えたいです。",
+        "これを"
+      ],
+      "targetRubyHtml": "すみません、これを<ruby>切符<rt>きっぷ</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えたいです。",
+      "blockDetails": [
+        {
+          "rubyHtml": "<ruby>切符<rt>きっぷ</rt></ruby>に",
+          "romaji": "kippu ni"
+        },
+        {
+          "rubyHtml": "すみません、",
+          "romaji": "Sumimasen,"
+        },
+        {
+          "rubyHtml": "<ruby>引<rt>ひ</rt></ruby>き<ruby>換<rt>か</rt></ruby>えたいです。",
+          "romaji": "hikikaetai desu."
+        },
+        {
+          "rubyHtml": "これを",
+          "romaji": "kore o"
         }
       ]
     }
