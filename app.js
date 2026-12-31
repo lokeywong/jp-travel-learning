@@ -549,21 +549,37 @@
     if (quiz.vocabId && state.vocabById[quiz.vocabId]) {
       return [state.vocabById[quiz.vocabId]];
     }
-    const haystack = [
-      quiz.audioText || '',
-      quiz.targetPlainJa || '',
-      quiz.explanation || '',
-      ...(Array.isArray(quiz.options) ? quiz.options : []),
-    ].join(' ');
+
+    // 只從該題真正的日文正解／語音原文配對相關詞語，絕不從錯誤干擾選項配對
+    let coreJa = '';
+    if (quiz.type === 'response') {
+      coreJa = Array.isArray(quiz.options) ? String(quiz.options[quiz.answerIndex] || '') : '';
+    } else if (quiz.type === 'reorder') {
+      coreJa = String(quiz.targetPlainJa || '');
+    } else {
+      coreJa = String(quiz.audioText || '');
+    }
+    if (!coreJa.trim()) return [];
 
     const scVocab = state.vocabCatalog.filter((v) => v.scenario.scenarioId === scenario.scenarioId);
+    // 若知道來源 dialogueId，優先檢查該對話本身嘅重點單字
+    const orderedVocab = quiz.dialogueId
+      ? [
+          ...scVocab.filter((v) => v.dialogueId === quiz.dialogueId),
+          ...scVocab.filter((v) => v.dialogueId !== quiz.dialogueId),
+        ]
+      : scVocab;
+
     const matched = [];
-    for (const v of scVocab) {
+    const seenWords = new Set();
+    for (const v of orderedVocab) {
+      if (seenWords.has(v.word)) continue;
       const parts = v.word
         .split('／')
         .map((s) => s.replace(/[～〜]/g, '').trim())
         .filter((s) => s.length >= 2 || /[\u4e00-\u9faf]/.test(s));
-      if (parts.some((p) => haystack.includes(p))) {
+      if (parts.some((p) => coreJa.includes(p))) {
+        seenWords.add(v.word);
         matched.push(v);
       }
       if (matched.length >= 3) break;
@@ -810,9 +826,10 @@
               scenario: sc,
               quiz: {
                 id: `dyn_listen_${dlg.id}_${svIdx}_${phIdx}`,
+                dialogueId: dlg.id,
                 type: 'listening',
                 isDynamic: true,
-                promptCantonese: `聽當地人呢句「${ph.label || sv.style}」，佢意思係咩？`,
+                promptCantonese: '聽下面句日文，佢講緊咩意思？',
                 audioText: ph.plainJa,
                 audioRubyHtml: ph.rubyHtml || ph.plainJa,
                 audioRomaji: ph.romaji || '',
@@ -824,9 +841,8 @@
           });
         });
 
-        // 2) 情景回應題（由對話變化生成，附完整假名與羅馬拼音）
+        // 2) 情景回應題（由對話變化生成，附完整假名與羅馬拼音；不亂配無關語音）
         const touristVars = dlg.touristVariations || [];
-        const firstStaff = variants[0];
         touristVars.forEach((tv, tvIdx) => {
           if (!tv.plainJa || !tv.cantonese) return;
           const sameScResp = allTouristItems.filter((c) => c.scenarioId === sc.scenarioId && c.dialogueId !== dlg.id);
@@ -834,13 +850,6 @@
 
           const distractors = pickDistinctDistractorObjects([...sameScResp, ...otherScResp], [tv.plainJa], 2);
           if (distractors.length < 2) return;
-
-          const staffPool = firstStaff && Array.isArray(firstStaff.phrasings) && firstStaff.phrasings.length > 0
-            ? firstStaff.phrasings
-            : firstStaff
-            ? [firstStaff]
-            : [];
-          const pickedStaff = staffPool.length > 0 ? staffPool[tvIdx % staffPool.length] : null;
 
           const optionObjs = [
             { text: tv.plainJa, rubyHtml: tv.rubyHtml || tv.plainJa, romaji: tv.romaji || '' },
@@ -851,12 +860,13 @@
             scenario: sc,
             quiz: {
               id: `dyn_resp_${dlg.id}_${tvIdx}`,
+              dialogueId: dlg.id,
               type: 'response',
               isDynamic: true,
-              promptCantonese: `情境「${dlg.situation}」：想禮貌表達「${tv.cantonese}」，應該講邊句？`,
-              audioText: pickedStaff ? pickedStaff.plainJa : dlg.situation,
-              audioRubyHtml: pickedStaff ? (pickedStaff.rubyHtml || pickedStaff.plainJa) : '',
-              audioRomaji: pickedStaff ? (pickedStaff.romaji || '') : '',
+              promptCantonese: `想禮貌表達「${tv.cantonese}」，應該講邊句？`,
+              audioText: '',
+              audioRubyHtml: '',
+              audioRomaji: '',
               options: optionObjs.map((o) => o.text),
               optionDetails: optionObjs.map((o) => ({ rubyHtml: o.rubyHtml, romaji: o.romaji })),
               answerIndex: 0,
@@ -884,10 +894,11 @@
             scenario: sc,
             quiz: {
               id: `dyn_vocab_${dlg.id}_${kwIdx}`,
+              dialogueId: dlg.id,
               vocabId: getVocabId(dlg.id, kw.word),
               type: 'vocab',
               isDynamic: true,
-              promptCantonese: '聽呢個旅遊高頻關鍵詞，佢解咩意思？',
+              promptCantonese: '聽下面個詞語，佢講緊咩意思？',
               audioText: speechText,
               audioRubyHtml: buildWordRubyHtml(kw.word, kw.kana),
               audioRomaji: kw.romaji || '',
@@ -1929,8 +1940,9 @@
 
       const audioRuby = quiz.audioRubyHtml || quiz.rubyHtml || '';
       const audioRomaji = quiz.audioRomaji || quiz.romaji || '';
-      const showAudioTextNow = quiz.type === 'response' || item.answered || item.showHint;
+      const showAudioTextNow = item.answered || item.showHint;
 
+      // 只有「聽力理解」與「單字聽力」顯示播放區；「情景回應」由中文題幹直接作答，答完喺回饋區播正確回應語音
       const audioSection =
         quiz.type === 'listening' || quiz.type === 'vocab'
           ? `
@@ -1946,7 +1958,7 @@
                     `
                     : `
                       <div class="quiz-audio-box__placeholder">${
-                        quiz.type === 'vocab' ? '點擊播放聆聽單字讀音（或點「睇提示」顯示假名與拼音）' : '點擊播放聆聽當地人語音（或點「睇提示」顯示假名與拼音）'
+                        quiz.type === 'vocab' ? '點擊播放聆聽詞語讀音（或點「睇假名／拼音」提示）' : '點擊播放聆聽日文語音（或點「睇假名／拼音」提示）'
                       }</div>
                     `
                 }
@@ -1978,25 +1990,7 @@
               </div>
             </div>
           `
-          : `
-            <div class="quiz-audio-box">
-              <div class="quiz-audio-box__content">
-                <div style="font-size:0.78rem;color:var(--fuji-blue-dark);font-weight:600;margin-bottom:2px;">情境語音</div>
-                <div class="quiz-audio-box__text quiz-ja-ruby">${
-                  audioRuby ? sanitizeRubyHtml(audioRuby) : escapeHtml(quiz.audioText)
-                }</div>
-                ${audioRomaji ? `<div class="romaji-text">${escapeHtml(audioRomaji)}</div>` : ''}
-              </div>
-              <button
-                type="button"
-                class="btn btn--speak"
-                data-action="speak"
-                data-text="${escapeHtml(quiz.audioText)}"
-              >
-                🔊 播放語音
-              </button>
-            </div>
-          `;
+          : '';
 
       const optionLetters = ['A', 'B', 'C', 'D', 'E'];
       const optionsHtml = options
@@ -2319,7 +2313,15 @@
           }
         </div>
 
-        <h2 class="quiz-prompt">${quiz.promptRubyHtml ? sanitizeRubyHtml(quiz.promptRubyHtml) : escapeHtml(quiz.promptCantonese)}</h2>
+        <h2 class="quiz-prompt">${
+          quiz.type === 'listening'
+            ? '聽下面句日文，佢講緊咩意思？'
+            : quiz.type === 'vocab'
+            ? '聽下面個詞語，佢講緊咩意思？'
+            : quiz.promptRubyHtml
+            ? sanitizeRubyHtml(quiz.promptRubyHtml)
+            : escapeHtml(quiz.promptCantonese)
+        }</h2>
 
         ${bodyHtml}
         ${feedbackHtml}
@@ -2693,7 +2695,7 @@
     const promptHtml =
       q.mode === 'listen'
         ? `
-          <h2 class="quiz-prompt">聽呢個生字讀音，佢解咩意思？</h2>
+          <h2 class="quiz-prompt">聽下面個詞語，佢講緊咩意思？</h2>
           <div class="quiz-audio-box">
             <div class="quiz-audio-box__content">
               ${
@@ -2983,7 +2985,12 @@
   function maybeAutoSpeakCurrentQuiz(session) {
     if (!state.autoPlayQuizAudio || !session || session.completed) return;
     const item = session.entries[session.currentIndex];
-    if (item && item.quiz && item.quiz.audioText) {
+    if (
+      item &&
+      item.quiz &&
+      (item.quiz.type === 'listening' || item.quiz.type === 'vocab') &&
+      item.quiz.audioText
+    ) {
       speakJapanese(item.quiz.audioText, null);
     }
   }
