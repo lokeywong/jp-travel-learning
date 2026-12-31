@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF7F2" />
   <title>日本旅遊日文對答學習網</title>
-  <link rel="stylesheet" href="./style.css?v=20261216b" />
+  <link rel="stylesheet" href="./style.css?v=20261231a" />
 </head>
 <body>
   <div class="app-shell">
@@ -21,7 +21,7 @@
 
       <div class="header-inner">
         <div class="brand-row">
-          <button type="button" class="brand-btn" id="brand-home-btn" aria-label="返回首頁">
+          <button type="button" class="brand-btn" id="brand-home-btn" aria-label="開啟情景總覽">
             <span class="brand-emblem" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="32" height="32" rx="10" fill="#EEF3F7" />
@@ -70,13 +70,9 @@
       </div>
     </main>
 
-    <!-- 底部導覽列（iPad / 手機單手操作優先） -->
+    <!-- 底部導覽列（3 分頁極簡單手操作） -->
     <nav class="bottom-nav" aria-label="主要導覽">
-      <button type="button" class="nav-item is-active" data-nav="home">
-        <span class="nav-icon" aria-hidden="true">⛩️</span>
-        <span class="nav-label">首頁</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="learn">
+      <button type="button" class="nav-item is-active" data-nav="learn">
         <span class="nav-icon" aria-hidden="true">💬</span>
         <span class="nav-label">情景對答</span>
       </button>
@@ -87,12 +83,8 @@
       </button>
       <button type="button" class="nav-item" data-nav="quiz">
         <span class="nav-icon" aria-hidden="true">✍️</span>
-        <span class="nav-label">互動測驗</span>
-      </button>
-      <button type="button" class="nav-item" data-nav="review">
-        <span class="nav-icon" aria-hidden="true">📌</span>
-        <span class="nav-label">弱項重溫</span>
-        <span class="nav-badge" id="nav-review-badge" hidden></span>
+        <span class="nav-label">測驗</span>
+        <span class="nav-badge" id="nav-wrong-badge" hidden></span>
       </button>
     </nav>
   </div>
@@ -100,6 +92,6 @@
   <!-- 輕量提示 Toast -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js?v=20261216b" defer></script>
+  <script src="./app.js?v=20261231a" defer></script>
 </body>
 </html>
